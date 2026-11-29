@@ -1,8 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://alriksbilar.se/</loc><lastmod>2026-11-26</lastmod></url>
-  <url><loc>https://alriksbilar.se/artiklar/</loc><lastmod>2026-11-27</lastmod></url>
-  <url><loc>https://alriksbilar.se/privatleasing/</loc><lastmod>2026-11-26</lastmod></url>
+  <url><loc>https://alriksbilar.se/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://alriksbilar.se/artiklar/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://alriksbilar.se/privatleasing/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://alriksbilar.se/artiklar/kinas-biljattar-vikingar/</loc><lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://alriksbilar.se/img/artiklar/kinas-biljattar-vikingar/hero.jpg</image:loc></image:image></url>
   <url><loc>https://alriksbilar.se/artiklar/xc60-provkorning/</loc><lastmod>2026-11-27</lastmod>
     <image:image><image:loc>https://alriksbilar.se/img/artiklar/xc60-provkorning/hero.jpg</image:loc></image:image></url>
   <url><loc>https://alriksbilar.se/artiklar/volvo-ex40-provkorning/</loc><lastmod>2026-11-28</lastmod>
@@ -21,5 +23,4 @@
     <image:image><image:loc>https://alriksbilar.se/img/artiklar/trippeltest-laddhybrider/tre-framifran.jpg</image:loc></image:image></url>
   <url><loc>https://alriksbilar.se/artiklar/bmw-m3-elektrisk/</loc><lastmod>2026-11-18</lastmod>
     <image:image><image:loc>https://alriksbilar.se/img/hero-bmw-m3.jpg</image:loc></image:image></url>
-  <url><loc>https://alriksbilar.se/podd/varfor-blev-xc60-en-succe/</loc><lastmod>2026-11-27</lastmod></url>
 </urlset>

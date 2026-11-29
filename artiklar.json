@@ -1,6 +1,27 @@
 {
   "artiklar": [
     {
+      "slug": "kinas-biljattar-vikingar",
+      "rubrik": "Därför beter sig Kinas biljättar som vikingar",
+      "ingress": "Hemma i Kina rasar bilförsäljningen, priskriget har ätit upp vinsten och fabrikerna står halvtomma. Så vart tar man vägen? Felix Björklund och jag förklarar varför Europa har blivit Kinas livbåt.",
+      "datum": "2026-12-10",
+      "kategori": "Podd",
+      "bild": "/img/artiklar/kinas-biljattar-vikingar/hero.jpg",
+      "film": "FILM_ID",
+      "marken": [
+        "BYD",
+        "Chery",
+        "Geely",
+        "BMW",
+        "Volvo"
+      ],
+      "amnen": [
+        "Kina",
+        "elbil",
+        "podd"
+      ]
+    },
+    {
       "slug": "xc60-provkorning",
       "rubrik": "Nya Volvo XC60 – 100 000 kronor dyrare. Är den värd det?",
       "ingress": "Nästan 20 mil på el, men ingen snabbladdning – och elbilen EX60 kostar ungefär lika mycket. Jag har kört nya XC60 och räknat på allt.",
