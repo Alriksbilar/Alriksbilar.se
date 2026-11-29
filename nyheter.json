@@ -1,33 +1,38 @@
 {
-  "uppdaterad": "2026-11-27",
+  "uppdaterad": "2026-11-29",
+  "tema": "Nya bilar i världen",
   "nyheter": [
     {
-      "rubrik": "Däcken klarar kraven på en bil men inte på nästa – koll före tisdag",
-      "betyder": "Vinterdäckskravet gäller från 1 december med minst 3 mm mönsterdjup, men för tyngre fordon som husbilar över 3,5 ton krävs 5 mm. Däck märkta bara M+S godkänns inte längre, så den som köper begagnade vinterdäck bör kolla snöflingesymbolen innan pengarna byter ägare.",
-      "kalla": "Carup",
-      "url": "https://carup.se/fallan-lagliga-vinterdack-ar-olagliga-pa-en-annan-bil/",
-      "datum": "2026-11-27"
+      "rubrik": "BYD Han i ny generation – längre, bredare och upp till 697 hk",
+      "betyder": "Nya Han växer till 5 156 mm och får som starkast 520 kW, med upp till 875 km enligt kinesiska CLTC-normen. Priset är inte klart och BYD har inte sagt något om Europa – den nuvarande Han startar på 168 800 yuan i Kina, runt 230 000 kronor.",
+      "kalla": "CarNewsChina",
+      "url": "https://carnewschina.com/2026/11/22/next-generation-byd-han-rolls-off-production-line-ahead-of-guangzhou-auto-show/",
+      "datum": "2026-11-22",
+      "land": "🇨🇳 Kina"
     },
     {
-      "rubrik": "Ny elbil i butik – men en viktig säkerhetsfunktion kan tystna om ett år",
-      "betyder": "Nödlarmet eCall i nya Toyota bZ4X riskerar att sluta fungera när Telia stänger sitt sista 2G-nät i slutet av 2027, och någon lösning finns ännu inte. Fråga säljaren hur bilens uppkopplade funktioner klarar nätbytet – i ett liknande fall fick en Peugeot-köpare tillbaka 162 700 kronor.",
-      "kalla": "Carup",
-      "url": "https://carup.se/saljer-helt-ny-elbil-nodlarmet-kan-slockna-nasta-ar/",
-      "datum": "2026-11-26"
+      "rubrik": "Toyota tar hem Camry – från USA",
+      "betyder": "Den nya hybriden Camry börjar säljas i Japan den 23 december och byggs i USA, ett led i att minska Japans handelsöverskott mot USA. Den nya generationen erbjuds inte i Sverige, där Toyotas stora hybridsedan saknas i utbudet.",
+      "kalla": "Toyota",
+      "url": "https://global.toyota/en/newsroom/toyota/44987481.html",
+      "datum": "2026-11-25",
+      "land": "🇯🇵 Japan"
     },
     {
-      "rubrik": "Stor bilhandlare släpper kinesiskt bilmärke vid årsskiftet",
-      "betyder": "Hedin slutar sälja nya BYD-personbilar från årsskiftet men sköter service under en övergångsperiod. Garantier och redan lagda beställningar påverkas inte, men färre återförsäljare kan betyda längre väg till närmaste handlare.",
-      "kalla": "Carup",
-      "url": "https://carup.se/hedin-bil-slutar-salja-stort-bilmarke-det-stammer/",
-      "datum": "2026-11-26"
+      "rubrik": "Hyundais nya Kina-Ioniq kan byta batteri på minuter",
+      "betyder": "Konceptet Mercury förhandsvisar en liten el-SUV som väntas bli Hyundais billigaste bil i Kina från 2027, och en version får utbytbara batterier byggda på CATL:s teknik. Bilen är gjord för Kina, men visar hur utländska märken där lutar sig mot kinesisk teknik för att hålla nere priset.",
+      "kalla": "electrive.com",
+      "url": "https://www.electrive.com/2026/11/27/hyundai-unveils-compact-ioniq-suv-for-china-with-swappable-batteries/",
+      "datum": "2026-11-27",
+      "land": "🇨🇳 Kina"
     },
     {
-      "rubrik": "Fler bilar levererade – men förlusten växer ändå",
-      "betyder": "Polestar levererade 14 371 bilar under tredje kvartalet, en ökning med 1 procent, men intäkterna föll 14 procent och förlusten blev 403 miljoner dollar. Hård prispress gynnar köparen här och nu, men kan också slå mot andrahandsvärdet på bilarna.",
-      "kalla": "Just Auto",
-      "url": "https://www.just-auto.com/news/polestar-q3-loss-widens/",
-      "datum": "2026-11-26"
+      "rubrik": "Honda visar sjusitsiga Avancier – med nya H-märket och nästa generations hybrid",
+      "betyder": "Nya Avancier är knappt fem meter lång och är Hondas första hybrid med det nya H-märket. Den byggs för flera marknader med start i Japan och Australien 2027, men Europa är inte bekräftat – än så länge får svenska Honda-kunder hålla sig till CR-V.",
+      "kalla": "Gasgoo",
+      "url": "https://autonews.gasgoo.com/articles/market-industry/a-complete-guide-to-key-new-models-at-the-2026-guangzhou-auto-show-launches-pre-sales-and-debuts-2126558824345305089",
+      "datum": "2026-11-28",
+      "land": "🇨🇳 Kina"
     }
   ]
 }
