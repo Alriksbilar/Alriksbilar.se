@@ -1,6 +1,22 @@
 {
   "artiklar": [
     {
+      "slug": "frank-van-meel-bmw-m",
+      "rubrik": "2 000 hästkrafter – och den gick inte att köra",
+      "ingress": "Först byggde BMW M en elbil med 2 000 hästkrafter. Den gick inte att köra. Jag fick en oplanerad pratstund med M-chefen Frank van Meel – om arga kommentarer, Nordslingan och batterierna som dröjer.",
+      "datum": "2026-11-29",
+      "kategori": "Intervju",
+      "bild": "/img/artiklar/frank-van-meel-bmw-m/hero.jpg",
+      "film": "EdwnZQnKDZo",
+      "marken": [
+        "BMW"
+      ],
+      "amnen": [
+        "elbil",
+        "sportbil"
+      ]
+    },
+    {
       "slug": "xc60-provkorning",
       "rubrik": "Nya Volvo XC60 – 100 000 kronor dyrare. Är den värd det?",
       "ingress": "Nästan 20 mil på el, men ingen snabbladdning – och elbilen EX60 kostar ungefär lika mycket. Jag har kört nya XC60 och räknat på allt.",
