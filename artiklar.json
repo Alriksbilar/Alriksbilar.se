@@ -1,6 +1,22 @@
 {
   "artiklar": [
     {
+      "slug": "bensinskatten-hojs",
+      "rubrik": "Skatten på bensin dubblas över natten – och sedan kommer en höjning till",
+      "ingress": "I natt försvinner den tillfälliga skattesänkningen och skatten på en liter bensin går från 2,39 till 4,79 kronor. Vid pumpen blir det runt 3 kronor dyrare per liter – och fem veckor senare kommer nästa justering.",
+      "datum": "2026-11-30",
+      "kategori": "Nyhet",
+      "bild": "/img/artiklar/bensinskatten-hojs/hero.jpg",
+      "marken": [],
+      "amnen": [
+        "bränslepriser",
+        "skatt",
+        "elbil",
+        "elpris",
+        "bilekonomi"
+      ]
+    },
+    {
       "slug": "ladda-dar-det-ar-billigast",
       "rubrik": "Ladda där det är billigast!",
       "ingress": "Det finns en app som inte bara visar vilka laddare som är lediga, utan också vad det kostar att ladda. Läsare av Alriks Bilar kan prova den gratis i fyra månader!",
