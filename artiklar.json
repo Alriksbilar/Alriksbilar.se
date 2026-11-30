@@ -6,13 +6,14 @@
       "ingress": "Det finns en app som inte bara visar vilka laddare som är lediga, utan också vad det kostar att ladda. Läsare av Alriks Bilar kan prova den gratis i fyra månader!",
       "datum": "2026-11-30",
       "kategori": "Nyhet",
-      "bild": "/img/artiklar/ladda-dar-det-ar-billigast/hero.jpg",
+      "bild": "/img/artiklar/ladda-dar-det-ar-billigast/hero-v2.jpg",
       "marken": [],
       "amnen": [
         "elbil",
         "laddning",
         "app"
-      ]
+      ],
+      "uppdaterad": "2026-11-30"
     },
     {
       "slug": "vanta-med-ny-elbil",
