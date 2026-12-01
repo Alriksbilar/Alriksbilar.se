@@ -1,6 +1,30 @@
 {
   "artiklar": [
     {
+      "slug": "elbilar-billigare-i-danmark",
+      "rubrik": "Samma elbil – 100 000 kronor dyrare i Sverige",
+      "ingress": "I vårt grannland Danmark står exakt samma bil med en prislapp som är 100 000 kronor lägre. Samma motor, samma batteri, i stort sett samma utrustning – och full EU-garanti. Skillnaden är inte dansk subvention. Den är svensk prissättning.",
+      "datum": "2026-12-01",
+      "kategori": "Analys",
+      "bild": "/img/artiklar/elbilar-billigare-i-danmark/hero.jpg",
+      "film": "UbQrsPBK77c",
+      "marken": [
+        "Volkswagen",
+        "Kia",
+        "Renault",
+        "Toyota",
+        "Xpeng",
+        "BYD"
+      ],
+      "amnen": [
+        "elbil",
+        "bilpriser",
+        "bilekonomi",
+        "import",
+        "Danmark"
+      ]
+    },
+    {
       "slug": "bensinskatten-hojs",
       "rubrik": "Skatten på bensin dubblas över natten – och sedan kommer en höjning till",
       "ingress": "I natt försvinner den tillfälliga skattesänkningen och skatten på en liter bensin går från 2,39 till 4,79 kronor. Vid pumpen blir det runt 3 kronor dyrare per liter – och fem veckor senare kommer nästa justering.",
