@@ -1,6 +1,28 @@
 {
   "artiklar": [
     {
+      "slug": "emily-gt-forst-i-varlden",
+      "rubrik": "Jag körde Emily GT först i världen – den 9 december klubbas hon bort",
+      "ingress": "På Klaravik säljs grävmaskiner, skogsmaskiner och begagnade skåpbilar. Just nu ligger där också fyra elbilar som aldrig fick säljas, och en kamouflerad Saab 9-3 som bar deras teknik innan karossen fanns. Den 9 december klubbas Trollhättans sista stora ingenjörsprojekt. Jag var den första journalisten i världen som fick köra Emily GT. Det här är historien om henne.",
+      "datum": "2026-12-03",
+      "kategori": "Reportage",
+      "bild": "/img/artiklar/emily-gt-forst-i-varlden/hero.jpg",
+      "film": "9MfIbYNNViI",
+      "marken": [
+        "Saab",
+        "Nevs",
+        "Porsche"
+      ],
+      "amnen": [
+        "elbil",
+        "Saab",
+        "Trollhättan",
+        "auktion",
+        "Kina",
+        "prototyp"
+      ]
+    },
+    {
       "slug": "honda-alpha-indien",
       "rubrik": "Inte Kina – Honda bygger sin nya elbil i Indien",
       "ingress": "Honda bygger sin nya globala elbil i Indien. Priset motsvarar runt 200 000 kronor – och batteriet kan man hyra per kilometer.",
