@@ -151,18 +151,30 @@ async function startsidan(artiklar) {
     const extra = (b.extraBilder || []).filter(x => ok(x.src)).slice(0, 2).map(x => `<img src="${esc(x.src)}" alt="${esc(x.alt || "")}" loading="lazy" onerror="this.remove()">`).join("");
     const artikel = /^\/artiklar\//.test(b.artikel || "") ? b.artikel : "";
     s = fyll(s, "vbilKicker", esc([b.vecka ? `Vecka ${b.vecka}` : "", fmt(b.datum)].filter(Boolean).join(" · ") || "Varje onsdag"));
-    s = fyll(s, "vbilKort", `
-    <div class="vbil-media"><div class="vbil-bild">${bild}<div class="namn">${esc(b.marke || "")}<br>${esc(b.modell || "")}</div>${bild && b.bildkalla ? `<span class="credit">${esc(b.bildkalla)}</span>` : ""}</div>${extra ? `<div class="vbil-extra">${extra}</div>` : ""}</div>
-    <div class="vbil-text">
-      <h3>${artikel ? `<a href="${esc(artikel)}" style="color:inherit;text-decoration:none">${esc(b.rubrik)}</a>` : esc(b.rubrik)}</h3>
-      ${b.ingress ? `<p class="ingress">${esc(b.ingress)}</p>` : ""}
-      ${stycken}
+      const harArtikel = !!artikel;
+    const kortCitat = (t => {
+      const meningar = String(t || "").match(/[^.!?]+[.!?]+/g) || [String(t || "")];
+      let ut = meningar[0].trim();
+      if (ut.length < 60 && meningar[1] && (ut + " " + meningar[1].trim()).length <= 170) ut += " " + meningar[1].trim();
+      return ut;
+    })(b.alriksRad);
+    const lank = (inner, cls) => harArtikel ? `<a class="${cls}" href="${esc(artikel)}">${inner}</a>` : `<div class="${cls}">${inner}</div>`;
+    const kortHtml = `
+      <div class="vbil-topp">
+        ${lank(`${bild}<div class="namn">${esc(b.marke || "")}<br>${esc(b.modell || "")}</div>${bild && b.bildkalla ? `<span class="credit">${esc(b.bildkalla)}</span>` : ""}`, "vbil-bild")}
+        <div class="vbil-text">
+          <div class="vbil-markning">${esc([b.marke, b.modell].filter(Boolean).join(" "))}</div>
+          <h3>${harArtikel ? `<a href="${esc(artikel)}">${esc(b.rubrik)}</a>` : esc(b.rubrik)}</h3>
+          ${b.ingress ? `<p class="ingress">${esc(b.ingress)}</p>` : ""}
+          ${harArtikel ? "" : stycken}
+          ${b.vadBetyder ? `<div class="vbil-betyder"><b>Vad betyder det?</b>${esc(b.vadBetyder)}</div>` : ""}
+          ${harArtikel ? `<a class="btn yellow vbil-las" href="${esc(artikel)}">Läs hela artikeln →</a>` : ""}
+        </div>
+      </div>
       ${fakta ? `<dl class="vbil-fakta">${fakta}</dl>` : ""}
-      ${b.vadBetyder ? `<div class="vbil-betyder"><b>Vad betyder det?</b>${esc(b.vadBetyder)}</div>` : ""}
-      ${b.alriksRad ? `<div class="vbil-alrik"><img src="img/bakom-kameran.jpg" alt=""><div><b>Alrik:</b> <q>${esc(b.alriksRad)}</q></div></div>` : ""}
-      ${artikel ? `<a class="btn yellow vbil-las" href="${esc(artikel)}">Läs hela artikeln</a>` : ""}
-      ${kallor ? `<div class="vbil-kallor">Källor: ${kallor}</div>` : ""}
-    </div>`);
+      ${b.alriksRad ? `<div class="vbil-alrik"><img src="/img/bakom-kameran.jpg" alt=""><div><b>Alrik:</b> <q>${esc(harArtikel ? kortCitat : b.alriksRad)}</q>${harArtikel && kortCitat.length < String(b.alriksRad).trim().length ? ` <a href="${esc(artikel)}#kommentar">Läs hela kommentaren →</a>` : ""}</div></div>` : ""}
+      ${!harArtikel && kallor ? `<div class="vbil-kallor">Källor: ${kallor}</div>` : ""}`;
+    s = fyll(s, "vbilKort", kortHtml);
     s = visaElement(s, "veckansbil");
   }
 

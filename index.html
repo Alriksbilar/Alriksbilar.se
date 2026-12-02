@@ -444,32 +444,37 @@
   section[id],#top,#nyheter,#shortsWrap,#spellistorWrap,#parla{scroll-margin-top:84px}
   /* Veckans nya bil */
   .vbil{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .vbil-kort{display:grid;grid-template-columns:1.1fr 1fr;gap:0;background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 0 0 1px var(--line)}
-  @media (max-width:860px){.vbil-kort{grid-template-columns:1fr}}
-  .vbil-bild{position:relative;background:var(--teal);min-height:260px;display:flex;align-items:flex-end}
-  .vbil-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .vbil-kort{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+  .vbil-topp{display:grid;grid-template-columns:1.35fr 1fr;align-items:stretch}
+  @media (max-width:860px){.vbil-topp{grid-template-columns:1fr}}
+  .vbil-bild{position:relative;display:flex;align-items:flex-end;background:var(--teal);min-height:340px;overflow:hidden;color:inherit;text-decoration:none}
+  @media (max-width:860px){.vbil-bild{min-height:0;aspect-ratio:3/2}}
+  .vbil-bild img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+  a.vbil-bild:hover img{transform:scale(1.03)}
   .vbil-bild .namn{position:relative;margin:18px;font-weight:900;font-style:italic;font-size:clamp(1.6rem,3.4vw,2.6rem);color:var(--yellow);line-height:1;text-shadow:0 2px 0 var(--black)}
   .vbil-bild img + .namn{display:none}
   .vbil-bild .credit{position:absolute;right:8px;bottom:6px;font-size:.66rem;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:4px}
-  .vbil-media{display:flex;flex-direction:column;gap:6px;background:#fff}
-  .vbil-extra{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-  .vbil-extra img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
-  .vbil-text .vbil-las{display:inline-block;margin:4px 0 12px}
-  @media (min-width:861px){.vbil-media{align-self:start;position:sticky;top:96px}.vbil-media .vbil-bild{aspect-ratio:3/2;min-height:0}}
-  .vbil-text{padding:24px 26px 26px}
-  .vbil-text h3{font-size:clamp(1.35rem,2.4vw,1.8rem);margin:6px 0 10px}
-  .vbil-text .ingress{font-weight:600;margin:0 0 12px}
+  .vbil-text{padding:28px 30px;display:flex;flex-direction:column;justify-content:center}
+  .vbil-markning{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:700}
+  .vbil-text h3{font-size:clamp(1.4rem,2.5vw,1.95rem);margin:6px 0 12px;line-height:1.15}
+  .vbil-text h3 a{color:inherit;text-decoration:none}
+  .vbil-text h3 a:hover{text-decoration:underline;text-decoration-color:var(--yellow);text-decoration-thickness:3px}
+  .vbil-text .ingress{font-weight:600;font-size:1.05rem;margin:0 0 14px}
   .vbil-text p{margin:0 0 12px}
-  .vbil-fakta{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:14px 0}
-  .vbil-fakta div{background:var(--cream);border-radius:10px;padding:8px 11px}
-  .vbil-fakta dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
-  .vbil-fakta dd{margin:2px 0 0;font-weight:800;color:var(--black)}
-  .vbil-betyder{border-left:4px solid var(--yellow);padding:4px 0 4px 12px;margin:14px 0}
+  .vbil-text .vbil-las{align-self:flex-start;margin-top:6px}
+  .vbil-betyder{border-left:4px solid var(--yellow);padding:4px 0 4px 12px;margin:4px 0 14px}
   .vbil-betyder b{display:block;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--teal)}
-  .vbil-alrik{background:var(--black);color:#fff;border-radius:10px;padding:12px 14px;margin:14px 0;display:flex;gap:12px;align-items:flex-start}
-  .vbil-alrik img{width:44px;height:44px;border-radius:50%;flex:none;box-shadow:0 0 0 2px var(--yellow)}
+  .vbil-fakta{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0;padding:18px 20px;border-top:1px solid var(--line);background:var(--paper)}
+  @media (max-width:1000px){.vbil-fakta{grid-template-columns:repeat(3,1fr)}}
+  @media (max-width:560px){.vbil-fakta{grid-template-columns:repeat(2,1fr)}}
+  .vbil-fakta div{background:#fff;border-radius:10px;padding:8px 11px;box-shadow:0 0 0 1px var(--line)}
+  .vbil-fakta dt{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--teal)}
+  .vbil-fakta dd{margin:2px 0 0;font-weight:800;color:var(--black);line-height:1.3}
+  .vbil-alrik{background:var(--black);color:#fff;padding:16px 22px;display:flex;gap:14px;align-items:center}
+  .vbil-alrik img{width:48px;height:48px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 2px var(--yellow)}
   .vbil-alrik q{font-style:italic;quotes:"”" "”"}
-  .vbil-kallor{font-size:.8rem;color:var(--muted)}
+  .vbil-alrik a{color:var(--yellow);font-weight:700;white-space:nowrap}
+  .vbil-kallor{font-size:.8rem;color:var(--muted);padding:12px 22px}
   .vbil-kallor a{color:var(--teal)}
   /* Artiklar */
   .artiklar{padding:10px 0 50px}
@@ -1151,18 +1156,31 @@ hamtaInnehall('veckansbil').then(r => r.json()).then(b => {
   const bild = /^https?:\/\/|^\//.test(b.bild || '') ? `<img src="${esc(b.bild)}" alt="${esc((b.marke || '') + ' ' + (b.modell || ''))}" loading="lazy" onerror="this.remove()">` : '';
   const extra = (b.extraBilder || []).filter(x => /^https?:\/\/|^\//.test(x.src || '')).slice(0, 2).map(x => `<img src="${esc(x.src)}" alt="${esc(x.alt || '')}" loading="lazy" onerror="this.remove()">`).join('');
   const artikel = /^\/artiklar\//.test(b.artikel || '') ? b.artikel : '';
-  document.getElementById('vbilKort').innerHTML = `
-    <div class="vbil-media"><div class="vbil-bild">${bild}<div class="namn">${esc(b.marke || '')}<br>${esc(b.modell || '')}</div>${bild && b.bildkalla ? `<span class="credit">${esc(b.bildkalla)}</span>` : ''}</div>${extra ? `<div class="vbil-extra">${extra}</div>` : ''}</div>
-    <div class="vbil-text">
-      <h3>${artikel ? `<a href="${esc(artikel)}" style="color:inherit;text-decoration:none">${esc(b.rubrik)}</a>` : esc(b.rubrik)}</h3>
-      ${b.ingress ? `<p class="ingress">${esc(b.ingress)}</p>` : ''}
-      ${stycken}
-      ${fakta ? `<dl class="vbil-fakta">${fakta}</dl>` : ''}
-      ${b.vadBetyder ? `<div class="vbil-betyder"><b>Vad betyder det?</b>${esc(b.vadBetyder)}</div>` : ''}
-      ${b.alriksRad ? `<div class="vbil-alrik"><img src="img/bakom-kameran.jpg" alt=""><div><b>Alrik:</b> <q>${esc(b.alriksRad)}</q></div></div>` : ''}
-      ${artikel ? `<a class="btn yellow vbil-las" href="${esc(artikel)}">Läs hela artikeln</a>` : ''}
-      ${kallor ? `<div class="vbil-kallor">Källor: ${kallor}</div>` : ''}
-    </div>`;
+
+  const harArtikel = !!artikel;
+  const kortCitat = (t => {
+    const meningar = String(t || '').match(/[^.!?]+[.!?]+/g) || [String(t || '')];
+    let ut = meningar[0].trim();
+    if (ut.length < 60 && meningar[1] && (ut + ' ' + meningar[1].trim()).length <= 170) ut += ' ' + meningar[1].trim();
+    return ut;
+  })(b.alriksRad);
+  const lank = (inner, cls) => harArtikel ? `<a class="${cls}" href="${esc(artikel)}">${inner}</a>` : `<div class="${cls}">${inner}</div>`;
+  const kortHtml = `
+    <div class="vbil-topp">
+      ${lank(`${bild}<div class="namn">${esc(b.marke || '')}<br>${esc(b.modell || '')}</div>${bild && b.bildkalla ? `<span class="credit">${esc(b.bildkalla)}</span>` : ''}`, 'vbil-bild')}
+      <div class="vbil-text">
+        <div class="vbil-markning">${esc([b.marke, b.modell].filter(Boolean).join(' '))}</div>
+        <h3>${harArtikel ? `<a href="${esc(artikel)}">${esc(b.rubrik)}</a>` : esc(b.rubrik)}</h3>
+        ${b.ingress ? `<p class="ingress">${esc(b.ingress)}</p>` : ''}
+        ${harArtikel ? '' : stycken}
+        ${b.vadBetyder ? `<div class="vbil-betyder"><b>Vad betyder det?</b>${esc(b.vadBetyder)}</div>` : ''}
+        ${harArtikel ? `<a class="btn yellow vbil-las" href="${esc(artikel)}">Läs hela artikeln →</a>` : ''}
+      </div>
+    </div>
+    ${fakta ? `<dl class="vbil-fakta">${fakta}</dl>` : ''}
+    ${b.alriksRad ? `<div class="vbil-alrik"><img src="/img/bakom-kameran.jpg" alt=""><div><b>Alrik:</b> <q>${esc(harArtikel ? kortCitat : b.alriksRad)}</q>${harArtikel && kortCitat.length < String(b.alriksRad).trim().length ? ` <a href="${esc(artikel)}#kommentar">Läs hela kommentaren →</a>` : ''}</div></div>` : ''}
+    ${!harArtikel && kallor ? `<div class="vbil-kallor">Källor: ${kallor}</div>` : ''}`;
+  document.getElementById('vbilKort').innerHTML = kortHtml;
   document.getElementById('veckansbil').hidden = false;
 }).catch(() => {});
 
