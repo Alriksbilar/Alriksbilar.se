@@ -1,6 +1,29 @@
 {
   "artiklar": [
     {
+      "slug": "honda-alpha-indien",
+      "rubrik": "Inte Kina – Honda bygger sin nya elbil i Indien",
+      "ingress": "Honda bygger sin nya globala elbil i Indien. Priset motsvarar runt 200 000 kronor – och batteriet kan man hyra per kilometer.",
+      "datum": "2026-12-02",
+      "kategori": "Veckans nya bil",
+      "bild": "/img/artiklar/honda-alpha-indien/hero.jpg",
+      "marken": [
+        "Honda",
+        "Hyundai",
+        "Mahindra",
+        "Tata",
+        "Suzuki"
+      ],
+      "amnen": [
+        "elbil",
+        "Indien",
+        "Kina",
+        "SUV",
+        "bilpriser",
+        "nya bilar"
+      ]
+    },
+    {
       "slug": "elbilar-billigare-i-danmark",
       "rubrik": "Samma elbil – 100 000 kronor dyrare i Sverige",
       "ingress": "I vårt grannland Danmark står exakt samma bil med en prislapp som är 100 000 kronor lägre. Samma motor, samma batteri, i stort sett samma utrustning – och full EU-garanti. Skillnaden är inte dansk subvention. Den är svensk prissättning.",
