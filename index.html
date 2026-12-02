@@ -1173,7 +1173,7 @@ fetch('/artiklar.json').then(r => r.json()).then(d => {
   const dat = x => new Date(x.datum).toLocaleDateString('sv-SE',{day:'numeric',month:'long'});
   const f = all[0], sa = document.getElementById('senArt');
   sa.href = `/artiklar/${esc(f.slug)}/`;
-  sa.innerHTML = `<img src="${esc(f.bild)}" alt="" loading="lazy"><span><small>Senaste artikeln · ${esc(f.kategori)}</small><b>${esc(f.rubrik)}</b></span><span class="pil">Läs →</span>`;
+  sa.innerHTML = `<img src="${esc(f.bild)}" alt="" loading="lazy"><span><small>Senaste artikeln · ${dat(f)} · ${esc(f.kategori)}</small><b>${esc(f.rubrik)}</b></span><span class="pil">Läs →</span>`;
   sa.hidden = false;
   const fler = all.slice(1, 5), sf = document.getElementById('senArtFler');
   if (fler.length) {

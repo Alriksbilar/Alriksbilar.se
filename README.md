@@ -36,3 +36,7 @@ Efter att en ny artikel lagts in i `artiklar.json`: kör `python3 verktyg/seo.py
 ## Veckans nya bil
 
 Rutan "Veckans nya bil" på startsidan läser `veckansbil.json` via `/api/innehall/veckansbil` – uppdateras utan ny publicering hos Netlify (filen är undantagen i `netlify.toml`). Rutan syns bara när `"publicerad": true`. Fält: vecka, datum, marke, modell, rubrik, ingress, text (stycken separerade med tom rad), fakta [{etikett, varde}], vadBetyder, alriksRad, bild (officiell pressbild-URL eller /img/...), bildkalla, extraBilder [{src, alt}] (högst två mindre bilder under huvudbilden), artikel (valfri länk till en artikelsida, t.ex. /artiklar/honda-alpha-indien/, ger knappen "Läs hela artikeln"), kallor [{namn, url}], tidigare [{vecka, datum, marke, modell, rubrik}]. Utkastet tas fram av den schemalagda uppgiften på onsdagar och publiceras först när Alrik godkänt.
+
+## Förrendering (Google och länkförhandsvisningar)
+
+Vid varje publicering kör Netlify `node verktyg/forrendera.mjs` (build command i `netlify.toml`). Skriptet skriver in senaste filmen, filmrutnätet, artiklarna (med datum), Bilnytt, Veckans fråga, podden och Veckans nya bil direkt i `index.html`, och alla artikelkort med datum i `artiklar/index.html`. Då ser sökmotorer och delningsförhandsvisningar innehållet utan att köra JavaScript. JavaScriptet ersätter sedan med färskt innehåll som förut. Skriptet stoppar aldrig en publicering. Testa lokalt: `node verktyg/forrendera.mjs --test` (skriver till /tmp/forrendera).
