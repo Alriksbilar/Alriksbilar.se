@@ -1,6 +1,29 @@
 {
   "artiklar": [
     {
+      "slug": "emily-gt-bilen-som-byggdes-pa-sju-manader",
+      "rubrik": "Jag körde Emily GT först i världen – den 9 december klubbas hon bort",
+      "ingress": "På Klaravik säljs grävmaskiner, skogsmaskiner och begagnade skåpbilar. Just nu ligger där också fyra elbilar som aldrig fick säljas, och en kamouflerad Saab 9-3 som bar deras teknik innan karossen fanns.",
+      "datum": "2026-12-03",
+      "kategori": "Reportage",
+      "bild": "/img/artiklar/emily-gt-bilen-som-byggdes-pa-sju-manader/hero.jpg",
+      "film": "EMILYVIDEOID",
+      "marken": [
+        "Nevs",
+        "Saab",
+        "Porsche"
+      ],
+      "amnen": [
+        "Emily GT",
+        "Nevs",
+        "Saab",
+        "elbil",
+        "Trollhättan",
+        "auktion",
+        "prototyp"
+      ]
+    },
+    {
       "slug": "elbilar-billigare-i-danmark",
       "rubrik": "Samma elbil – 100 000 kronor dyrare i Sverige",
       "ingress": "I vårt grannland Danmark står exakt samma bil med en prislapp som är 100 000 kronor lägre. Samma motor, samma batteri, i stort sett samma utrustning – och full EU-garanti. Skillnaden är inte dansk subvention. Den är svensk prissättning.",
