@@ -40,3 +40,7 @@ Rutan "Veckans nya bil" på startsidan läser `veckansbil.json` via `/api/inneha
 ## Förrendering (Google och länkförhandsvisningar)
 
 Vid varje publicering kör Netlify `node verktyg/forrendera.mjs` (build command i `netlify.toml`). Skriptet skriver in senaste filmen, filmrutnätet, artiklarna (med datum), Bilnytt, Veckans fråga, podden och Veckans nya bil direkt i `index.html`, och alla artikelkort med datum i `artiklar/index.html`. Då ser sökmotorer och delningsförhandsvisningar innehållet utan att köra JavaScript. JavaScriptet ersätter sedan med färskt innehåll som förut. Skriptet stoppar aldrig en publicering. Testa lokalt: `node verktyg/forrendera.mjs --test` (skriver till /tmp/forrendera).
+
+## Leasingpuffen på startsidan
+
+Puffen i Bilnytt-rutan visar "Veckans leasingfynd": bilen i `leasing.json` med lägst månadshyra per 100 000 kr i nypris (hyra / bilpris × 100 000, samma mått som på /privatleasing/). Bilar utan `bilpris` räknas inte. Under 1 000 kr får den tillägget "under Alriks tumregel". Listan på /privatleasing/ sorteras fortfarande på verklig månadskostnad.
