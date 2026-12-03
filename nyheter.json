@@ -1,26 +1,33 @@
 {
-  "uppdaterad": "2026-12-02",
+  "uppdaterad": "2026-12-03",
   "nyheter": [
     {
-      "rubrik": "Varannan ny bil är nu en elbil – och laddhybriden tappar mark",
-      "betyder": "Elbilarna tog 53,5 procent av nybilsförsäljningen i november, mot 40 procent ett år tidigare, och totalt registrerades 24 343 nya personbilar – 16 procent fler än i fjol. Dagens våg av nya elbilar blir om några år ett större utbud av begagnade, vilket kan pressa priserna för den som köper elbil i andra hand.",
-      "kalla": "Mobility Sweden",
-      "url": "https://via.tt.se/pressmeddelande/4664062/elbilsrekord-i-november?lang=sv",
+      "rubrik": "Historiskt skifte i EU – bensinbilen har förlorat förstaplatsen",
+      "betyder": "Under de senaste tolv månaderna registrerades 2,6 miljoner nya elbilar i EU mot 2,5 miljoner bensinbilar – första gången elbilen vinner över ett helt år. Ju större volymer, desto fler begagnade elbilar på marknaden framöver, vilket kan göra en elbil i andra hand billigare att köpa.",
+      "kalla": "Ember",
+      "url": "https://ember-energy.org/latest-updates/fully-electric-cars-outsell-petrol-in-the-eu-over-a-whole-year-for-the-first-time/",
+      "datum": "2026-12-02"
+    },
+    {
+      "rubrik": "Elbilarna växer – men totalen rasar för svenska jätten",
+      "betyder": "Volvo sålde 150 919 bilar under september–november, 17 procent färre än året innan, medan elbilarna ökade med 28 procent och nu är 37 procent av försäljningen. Den som väntar på nya XC90, XC60 eller XC40 får sina bilar först de närmaste veckorna, och en trög uppstart för EX60 påverkar leveranserna i Europa.",
+      "kalla": "Volvo Cars",
+      "url": "https://www.volvocars.com/intl/media/press-releases/ED22C22650C11324/",
+      "datum": "2026-12-02"
+    },
+    {
+      "rubrik": "Ny kompakt elbil under 24 000 euro – och den laddar på 21 minuter",
+      "betyder": "Leapmotor B03 kan nu beställas i Europa från 23 400 euro, med 300 km räckvidd i basversionen och 390 km i den större. Svenskt pris är inte klart, men fler billiga elbilar i småbilsklassen ökar konkurrensen och kan ge köparna bättre förhandlingsläge.",
+      "kalla": "Stellantis/Leapmotor",
+      "url": "https://www.media.stellantis.com/em-en/leapmotor/press/leapmotor-opens-orders-for-the-new-b03-raising-the-bar-for-value-in-europe-s-compact-ev-segment",
       "datum": "2026-12-01"
     },
     {
-      "rubrik": "Elbilsfabriken som aldrig blev lönsam stänger – två modeller hamnar i limbo",
-      "betyder": "Ford slutar bygga elbilarna Explorer och Capri i Köln i juni 2028, och det är oklart om de byggs någon annanstans efter det. Den som köper eller leasar någon av dem har skäl att räkna extra på andrahandsvärdet, eftersom en modell utan efterträdare kan tappa mer i värde.",
+      "rubrik": "Kryphålet som kan rädda förbränningsmotorn efter 2035",
+      "betyder": "EU-parlamentet diskuterar en ny fordonsklass där bilar som bara körs på godkända biodrivmedel räknas som utsläppsfria, och enligt en studie från Fraunhofer ISI kan elbilarnas andel 2035 då stanna på 70–83 procent i stället för omkring 90. Inget är beslutat ännu, men för bilköpare betyder det att bensin- och dieselbilar kan få ett längre liv och att biodrivmedlens pris blir en viktig del av kalkylen.",
       "kalla": "electrive.com",
-      "url": "https://www.electrive.com/2026/12/01/ford-to-end-vehicle-production-in-cologne-by-2028/",
-      "datum": "2026-12-01"
-    },
-    {
-      "rubrik": "Nu räknar EU varje kinesisk hybrid som kommer in",
-      "betyder": "Sedan 1 december får bara 191 780 Kinabyggda hybrider och laddhybrider tullklareras i EU fram till juni 2027, varav 86 301 under december–februari, och populära modeller som BYD Seal U DM-i omfattas. Bilar som redan finns hos handlarna säljs som vanligt, men på sikt kan utbudet krympa och utrymmet för rabatter bli mindre.",
-      "kalla": "CarNewsChina",
-      "url": "https://carnewschina.com/2026/11/24/eu-to-cap-hybrid-car-imports-from-china-at-191780-from-december-2026-to-june-2027/",
-      "datum": "2026-11-24"
+      "url": "https://www.electrive.com/2026/11/30/fraunhofer-study-relaxing-current-co%E2%82%82-rules-reduces-electric-car-sales-in-2035/",
+      "datum": "2026-11-30"
     }
   ]
 }
