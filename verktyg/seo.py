@@ -114,11 +114,20 @@ skriv_jsonld(ROOT / "privatleasing" / "index.html", [
      "isPartOf": {"@id": WEBSITE["@id"]}, "author": {"@id": PERSON["@id"]}},
     brodsmulor(("Alriks Bilar", SITE + "/"), ("Privatleasing", SITE + "/privatleasing/")), WEBSITE, ORG, PERSON])
 
+# Bilkostnadskalkylatorn
+skriv_jsonld(ROOT / "bilkostnad" / "index.html", [
+    {"@type": "WebApplication", "@id": SITE + "/bilkostnad/", "url": SITE + "/bilkostnad/",
+     "name": "Vad kostar bilen per månad? Räkna själv", "applicationCategory": "FinanceApplication",
+     "operatingSystem": "Alla", "inLanguage": "sv-SE", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "SEK"},
+     "isPartOf": {"@id": WEBSITE["@id"]}, "author": {"@id": PERSON["@id"]}},
+    brodsmulor(("Alriks Bilar", SITE + "/"), ("Bilkostnad", SITE + "/bilkostnad/")), WEBSITE, ORG, PERSON])
+
 # Sitemap
 senast = max(a["datum"] for a in artiklar)
 rader = [f"  <url><loc>{SITE}/</loc><lastmod>{IDAG}</lastmod></url>",
          f"  <url><loc>{SITE}/artiklar/</loc><lastmod>{senast}</lastmod></url>",
-         f"  <url><loc>{SITE}/privatleasing/</loc><lastmod>{IDAG}</lastmod></url>"]
+         f"  <url><loc>{SITE}/privatleasing/</loc><lastmod>{IDAG}</lastmod></url>",
+         f"  <url><loc>{SITE}/bilkostnad/</loc><lastmod>{IDAG}</lastmod></url>"]
 for a in artiklar:
     bild = f"\n    <image:image><image:loc>{SITE}{a['bild']}</image:loc></image:image>" if a.get("bild") else ""
     rader.append(f"  <url><loc>{SITE}/artiklar/{a['slug']}/</loc><lastmod>{a.get('uppdaterad', a['datum'])}</lastmod>{bild}</url>")
