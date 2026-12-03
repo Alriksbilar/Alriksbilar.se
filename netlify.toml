@@ -1,5 +1,7 @@
 [build]
   publish = "."
+  # Bygger in startsidans rutor och artikellistan i HTML (för Google och länkförhandsvisningar). Stoppar aldrig publiceringen.
+  command = "node verktyg/forrendera.mjs"
   functions = "netlify/functions"
   # Hoppa över publicering när bara innehållsfilerna ändrats (de läses direkt från GitHub via /api/innehall).
   # Exit 0 = hoppa över, 1 = publicera. Sparar Netlify-krediter.

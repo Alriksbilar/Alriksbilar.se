@@ -1,33 +1,33 @@
 {
-  "uppdaterad": "2026-12-01",
+  "uppdaterad": "2026-12-03",
   "nyheter": [
     {
-      "rubrik": "Skattesmällen var inte hela höjningen – bolagen hann före",
-      "betyder": "Circle K och Preem höjde listpriset med 25 öre på bensin och 20 öre på diesel redan i måndags, innan skattehöjningen på cirka 3 kronor per liter slog till i dag. En 50-litersfyllning bensin hos Circle K kostade då redan 762 kronor – och skatten lägger på ungefär 150 kronor till.",
-      "kalla": "ON365 (Oskarshamns-Nytt)",
-      "url": "https://www.oskarshamns-nytt.se/bensin-och-diesel-blir-dyrare-har-ar-de-nya-priserna/",
+      "rubrik": "Historiskt skifte i EU – bensinbilen har förlorat förstaplatsen",
+      "betyder": "Under de senaste tolv månaderna registrerades 2,6 miljoner nya elbilar i EU mot 2,5 miljoner bensinbilar – första gången elbilen vinner över ett helt år. Ju större volymer, desto fler begagnade elbilar på marknaden framöver, vilket kan göra en elbil i andra hand billigare att köpa.",
+      "kalla": "Ember",
+      "url": "https://ember-energy.org/latest-updates/fully-electric-cars-outsell-petrol-in-the-eu-over-a-whole-year-for-the-first-time/",
+      "datum": "2026-12-02"
+    },
+    {
+      "rubrik": "Elbilarna växer – men totalen rasar för svenska jätten",
+      "betyder": "Volvo sålde 150 919 bilar under september–november, 17 procent färre än året innan, medan elbilarna ökade med 28 procent och nu är 37 procent av försäljningen. Den som väntar på nya XC90, XC60 eller XC40 får sina bilar först de närmaste veckorna, och en trög uppstart för EX60 påverkar leveranserna i Europa.",
+      "kalla": "Volvo Cars",
+      "url": "https://www.volvocars.com/intl/media/press-releases/ED22C22650C11324/",
+      "datum": "2026-12-02"
+    },
+    {
+      "rubrik": "Ny kompakt elbil under 24 000 euro – och den laddar på 21 minuter",
+      "betyder": "Leapmotor B03 kan nu beställas i Europa från 23 400 euro, med 300 km räckvidd i basversionen och 390 km i den större. Svenskt pris är inte klart, men fler billiga elbilar i småbilsklassen ökar konkurrensen och kan ge köparna bättre förhandlingsläge.",
+      "kalla": "Stellantis/Leapmotor",
+      "url": "https://www.media.stellantis.com/em-en/leapmotor/press/leapmotor-opens-orders-for-the-new-b03-raising-the-bar-for-value-in-europe-s-compact-ev-segment",
+      "datum": "2026-12-01"
+    },
+    {
+      "rubrik": "Kryphålet som kan rädda förbränningsmotorn efter 2035",
+      "betyder": "EU-parlamentet diskuterar en ny fordonsklass där bilar som bara körs på godkända biodrivmedel räknas som utsläppsfria, och enligt en studie från Fraunhofer ISI kan elbilarnas andel 2035 då stanna på 70–83 procent i stället för omkring 90. Inget är beslutat ännu, men för bilköpare betyder det att bensin- och dieselbilar kan få ett längre liv och att biodrivmedlens pris blir en viktig del av kalkylen.",
+      "kalla": "electrive.com",
+      "url": "https://www.electrive.com/2026/11/30/fraunhofer-study-relaxing-current-co%E2%82%82-rules-reduces-electric-car-sales-in-2035/",
       "datum": "2026-11-30"
-    },
-    {
-      "rubrik": "Elbilspremien kan vara på väg tillbaka – men ingen vet hur stor",
-      "betyder": "Den nya regeringens överenskommelse lovar en breddad elbilspremie och ett mål för hur stor del av nybilsförsäljningen som ska vara elbilar. Belopp, villkor och startdatum saknas ännu, så den som står i begrepp att köpa elbil vet inte om det lönar sig att vänta.",
-      "kalla": "Allt om Elbil",
-      "url": "https://alltomelbil.se/nya-regeringens-besked-breddad-elbilspremie-och-snabbare-elektrifiering",
-      "datum": "2026-11-30"
-    },
-    {
-      "rubrik": "Upp till 422 000 euro för att sluta – premiumjätten tömmer kontoren",
-      "betyder": "Mercedes erbjuder från i dag över 30 000 anställda utanför produktionen i Tyskland avgångsvederlag för att sänka kostnaderna efter svag försäljning i Kina. Det visar hur pressade även de dyra märkena är, och kostnadsjakten påverkar i förlängningen både modellutbud och prissättning.",
-      "kalla": "auto motor und sport",
-      "url": "https://www.auto-motor-und-sport.de/verkehr/bis-zu-422-000-euro-mercedes-startet-neues-abfindungsprogramm/",
-      "datum": "2026-11-28"
-    },
-    {
-      "rubrik": "Volvos kinesiska ägare flyttar in hos Ford – med en helt ny plattform",
-      "betyder": "Geely ska från 2028 bygga bilar på en helt ny plattform i Fords fabrik i Almussafes utanför Valencia och planerar 16 modeller i Europa till dess. Bilar byggda i EU omfattas inte av tullarna och hybridkvoterna för kinesisk import, vilket kan hålla nere priserna på Geelys bilar i Sverige.",
-      "kalla": "Diario Motor",
-      "url": "https://www.diariomotor.com/noticia/nueva-plataforma-geely-valencia/",
-      "datum": "2026-11-27"
     }
   ]
 }
