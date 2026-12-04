@@ -1,33 +1,33 @@
 {
-  "uppdaterad": "2026-12-03",
+  "uppdaterad": "2026-12-04",
   "nyheter": [
     {
-      "rubrik": "Historiskt skifte i EU – bensinbilen har förlorat förstaplatsen",
-      "betyder": "Under de senaste tolv månaderna registrerades 2,6 miljoner nya elbilar i EU mot 2,5 miljoner bensinbilar – första gången elbilen vinner över ett helt år. Ju större volymer, desto fler begagnade elbilar på marknaden framöver, vilket kan göra en elbil i andra hand billigare att köpa.",
-      "kalla": "Ember",
-      "url": "https://ember-energy.org/latest-updates/fully-electric-cars-outsell-petrol-in-the-eu-over-a-whole-year-for-the-first-time/",
-      "datum": "2026-12-02"
+      "rubrik": "Kinesiska jätten börjar bygga billiga elbilar inne i EU",
+      "betyder": "BYD:s nya fabrik i Ungern ska börja serietillverka i början av 2027, med plats för 300 000 bilar om året och små elbilar som Atto 2 på programmet. Bilar som byggs inom EU omfattas inte av EU:s extratullar på elbilar från Kina, vilket kan pressa priserna i småbilsklassen ytterligare.",
+      "kalla": "CarNewsChina",
+      "url": "https://carnewschina.com/2026/12/03/byd-chairman-met-hungarian-prime-minister-as-the-eu-plant-will-commence-production-shortly/",
+      "datum": "2026-12-03"
     },
     {
-      "rubrik": "Elbilarna växer – men totalen rasar för svenska jätten",
-      "betyder": "Volvo sålde 150 919 bilar under september–november, 17 procent färre än året innan, medan elbilarna ökade med 28 procent och nu är 37 procent av försäljningen. Den som väntar på nya XC90, XC60 eller XC40 får sina bilar först de närmaste veckorna, och en trög uppstart för EX60 påverkar leveranserna i Europa.",
-      "kalla": "Volvo Cars",
-      "url": "https://www.volvocars.com/intl/media/press-releases/ED22C22650C11324/",
-      "datum": "2026-12-02"
-    },
-    {
-      "rubrik": "Ny kompakt elbil under 24 000 euro – och den laddar på 21 minuter",
-      "betyder": "Leapmotor B03 kan nu beställas i Europa från 23 400 euro, med 300 km räckvidd i basversionen och 390 km i den större. Svenskt pris är inte klart, men fler billiga elbilar i småbilsklassen ökar konkurrensen och kan ge köparna bättre förhandlingsläge.",
-      "kalla": "Stellantis/Leapmotor",
-      "url": "https://www.media.stellantis.com/em-en/leapmotor/press/leapmotor-opens-orders-for-the-new-b03-raising-the-bar-for-value-in-europe-s-compact-ev-segment",
+      "rubrik": "Tre kronor dyrare per liter – så mycket mer kostar en full tank",
+      "betyder": "Den tillfälliga skattesänkningen på bensin och diesel försvann den 1 december, och bensinen kostar nu strax över 18 kronor litern och dieseln runt 23,50. En full tank blir ungefär 180 kronor dyrare, så den som kör mycket märker det direkt i plånboken.",
+      "kalla": "TT/TV4",
+      "url": "https://www.tv4.se/artikel/tt-261201-bensinpris1-fab49498/efter-jattehojningen-har-ar-nya-bensinpriset",
       "datum": "2026-12-01"
     },
     {
-      "rubrik": "Kryphålet som kan rädda förbränningsmotorn efter 2035",
-      "betyder": "EU-parlamentet diskuterar en ny fordonsklass där bilar som bara körs på godkända biodrivmedel räknas som utsläppsfria, och enligt en studie från Fraunhofer ISI kan elbilarnas andel 2035 då stanna på 70–83 procent i stället för omkring 90. Inget är beslutat ännu, men för bilköpare betyder det att bensin- och dieselbilar kan få ett längre liv och att biodrivmedlens pris blir en viktig del av kalkylen.",
+      "rubrik": "Mer än varannan ny bil i november gick på el",
+      "betyder": "24 343 nya personbilar registrerades i november, 16 procent fler än i fjol, och elbilarnas andel nådde rekordhöga 53,5 procent medan laddhybriderna backade. När elbilarna blir fler växer också utbudet av begagnade elbilar, vilket på sikt kan ge fler prisvärda alternativ.",
+      "kalla": "Mobility Sweden",
+      "url": "https://via.tt.se/pressmeddelande/4664062/elbilsrekord-i-november",
+      "datum": "2026-12-01"
+    },
+    {
+      "rubrik": "Efter nästan hundra år – tyska bilfabriken stänger för gott",
+      "betyder": "Ford slutar bygga bilar i Köln i juni 2028 och 2 300 jobb försvinner. Där tillverkas i dag elbilarna Explorer och Capri, och det är oklart var de ska byggas efter det. Ford pekar på höga kostnader i Tyskland och billigare kinesisk konkurrens.",
       "kalla": "electrive.com",
-      "url": "https://www.electrive.com/2026/11/30/fraunhofer-study-relaxing-current-co%E2%82%82-rules-reduces-electric-car-sales-in-2035/",
-      "datum": "2026-11-30"
+      "url": "https://electrive.com/2026/12/01/ford-to-end-vehicle-production-in-cologne-by-2028",
+      "datum": "2026-12-01"
     }
   ]
 }
