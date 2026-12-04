@@ -1,6 +1,28 @@
 {
   "artiklar": [
     {
+      "slug": "saab-arvet-under-klubban",
+      "rubrik": "Saab-arvet under klubban – intervjun som fick vänta",
+      "ingress": "Emily GT skulle föra Saab-andan vidare. Nu ligger hela projektet ute på auktion. I somras träffade jag Saabarna bakom bilen, i en intervju som inte kunde publiceras då. Nu kan den det.",
+      "datum": "2026-12-06",
+      "kategori": "Intervju",
+      "bild": "/img/artiklar/saab-arvet-under-klubban/hero.jpg",
+      "film": "rUQU9C0Klug",
+      "marken": [
+        "Nevs",
+        "Saab"
+      ],
+      "amnen": [
+        "Emily GT",
+        "Nevs",
+        "Saab",
+        "elbil",
+        "Trollhättan",
+        "auktion",
+        "intervju"
+      ]
+    },
+    {
       "slug": "podden-spotify-2026",
       "rubrik": "Spotify skickade ett betyg. Vi läste det två gånger.",
       "ingress": "I maj började Felix Björklund och jag spela in podden Varför? – Därför! Nu har Spotify gjort sin årssammanställning – och där stod något vi inte riktigt hade räknat med.",
