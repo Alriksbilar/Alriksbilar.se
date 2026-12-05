@@ -1,33 +1,38 @@
 {
-  "uppdaterad": "2026-12-04",
+  "uppdaterad": "2026-12-05",
+  "tema": "Utblick",
   "nyheter": [
     {
-      "rubrik": "Kinesiska jätten börjar bygga billiga elbilar inne i EU",
-      "betyder": "BYD:s nya fabrik i Ungern ska börja serietillverka i början av 2027, med plats för 300 000 bilar om året och små elbilar som Atto 2 på programmet. Bilar som byggs inom EU omfattas inte av EU:s extratullar på elbilar från Kina, vilket kan pressa priserna i småbilsklassen ytterligare.",
+      "rubrik": "Ny köldknäpp i tysk bilindustri – trots att orderna strömmar in",
+      "betyder": "ifo-institutets stämningsindex för tyska biltillverkare och underleverantörer föll till minus 12 i november från minus 4,1 månaden före, och företagen planerar fortfarande att minska personalen. Tyskland är navet i många av de bilar som säljs i Sverige, så pressade tillverkare där påverkar både modellutbud och prissättning hos oss.",
+      "kalla": "ifo Institut",
+      "url": "https://www.ifo.de/en/press-release/2026-12-03/sentiment-german-automotive-industry-deteriorates",
+      "datum": "2026-12-03",
+      "land": "🇩🇪 Tyskland"
+    },
+    {
+      "rubrik": "USA på väg att stänga dörren för kinesiska bilar i minst 15 år",
+      "betyder": "En bred politisk uppgörelse ska stoppa kinesiska bilar i USA till minst 2042, och representanthuset väntas rösta nästa vecka. När den amerikanska marknaden stängs blir Europa och Sverige ännu viktigare för de kinesiska märkena, vilket kan betyda fler modeller och hårdare priskonkurrens här.",
+      "kalla": "Reuters",
+      "url": "https://www.claimsjournal.com/news/national/2026/12/04/341662.htm",
+      "datum": "2026-12-04",
+      "land": "🇺🇸 USA"
+    },
+    {
+      "rubrik": "Den lilla elbilen som slog ett tioårigt försäljningsrekord",
+      "betyder": "Geely sålde 82 270 exemplar av elbilen EX2 i Kina i november, fler än någon enskild modell sålt på en månad sedan 2016. Bilen säljs redan i flera EU-länder som Geely E2 från omkring 21 500 euro i Belgien, och den sortens volymer ger stort utrymme att pressa priserna i småbilsklassen.",
       "kalla": "CarNewsChina",
-      "url": "https://carnewschina.com/2026/12/03/byd-chairman-met-hungarian-prime-minister-as-the-eu-plant-will-commence-production-shortly/",
-      "datum": "2026-12-03"
+      "url": "https://carnewschina.com/2026/12/04/geely-ex2-broke-decade-long-monthly-sales-record-in-china-in-november-2026/",
+      "datum": "2026-12-04",
+      "land": "🇨🇳 Kina"
     },
     {
-      "rubrik": "Tre kronor dyrare per liter – så mycket mer kostar en full tank",
-      "betyder": "Den tillfälliga skattesänkningen på bensin och diesel försvann den 1 december, och bensinen kostar nu strax över 18 kronor litern och dieseln runt 23,50. En full tank blir ungefär 180 kronor dyrare, så den som kör mycket märker det direkt i plånboken.",
-      "kalla": "TT/TV4",
-      "url": "https://www.tv4.se/artikel/tt-261201-bensinpris1-fab49498/efter-jattehojningen-har-ar-nya-bensinpriset",
-      "datum": "2026-12-01"
-    },
-    {
-      "rubrik": "Mer än varannan ny bil i november gick på el",
-      "betyder": "24 343 nya personbilar registrerades i november, 16 procent fler än i fjol, och elbilarnas andel nådde rekordhöga 53,5 procent medan laddhybriderna backade. När elbilarna blir fler växer också utbudet av begagnade elbilar, vilket på sikt kan ge fler prisvärda alternativ.",
-      "kalla": "Mobility Sweden",
-      "url": "https://via.tt.se/pressmeddelande/4664062/elbilsrekord-i-november",
-      "datum": "2026-12-01"
-    },
-    {
-      "rubrik": "Efter nästan hundra år – tyska bilfabriken stänger för gott",
-      "betyder": "Ford slutar bygga bilar i Köln i juni 2028 och 2 300 jobb försvinner. Där tillverkas i dag elbilarna Explorer och Capri, och det är oklart var de ska byggas efter det. Ford pekar på höga kostnader i Tyskland och billigare kinesisk konkurrens.",
-      "kalla": "electrive.com",
-      "url": "https://electrive.com/2026/12/01/ford-to-end-vehicle-production-in-cologne-by-2028",
-      "datum": "2026-12-01"
+      "rubrik": "49-åring med el och självkörning i bagaget väntas ta över Honda",
+      "betyder": "Utvecklingschefen Mahito Shikama väntas bli Hondas vd den 1 april 2027, efter stora förluster kopplade till en omprövning av elbilsstrategin. Det är han som ska staka ut vilka el- och hybridbilar Honda satsar på framöver, och därmed hur stort märkets utbud blir även i Sverige.",
+      "kalla": "Jiji Press",
+      "url": "https://www.nippon.com/en/articles/-/58458",
+      "datum": "2026-12-05",
+      "land": "🇯🇵 Japan"
     }
   ]
 }
