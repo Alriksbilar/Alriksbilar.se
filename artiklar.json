@@ -1,6 +1,25 @@
 {
   "artiklar": [
     {
+      "slug": "bilservice-58-aring",
+      "rubrik": "Min bil är 58 år – så gick hälsokontrollen",
+      "ingress": "Min Volvo C70 är 26 år. Räknat i människoår blir det 58 – och en motorlampa som lyser. Dags för en rejäl hälsokontroll. Två servicetekniker gick igenom bilen, och jag tog med mig en fråga till: vad kostar egentligen en service?",
+      "datum": "2026-12-08",
+      "publiceras": "2026-12-08 18:00",
+      "kategori": "Guide",
+      "bild": "/img/artiklar/bilservice-58-aring/hero.jpg",
+      "marken": [
+        "Volvo"
+      ],
+      "amnen": [
+        "bilservice",
+        "bilekonomi",
+        "verkstad",
+        "begagnat",
+        "äldre bilar"
+      ]
+    },
+    {
       "slug": "saab-arvet-under-klubban",
       "rubrik": "Saab-arvet under klubban – intervjun som fick vänta",
       "ingress": "Emily GT skulle föra Saab-andan vidare. Nu ligger hela projektet ute på auktion. I somras träffade jag Saabarna bakom bilen, i en intervju som inte kunde publiceras då. Nu kan den det.",
