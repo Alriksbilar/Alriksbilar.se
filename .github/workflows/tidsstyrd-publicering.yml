@@ -1,0 +1,38 @@
+# Tidsstyrd publicering av artiklar på alriksbilar.se.
+# Varje halvtimme: om en artikel i artiklar.json har passerat sin "publiceras"-tid men inte finns på sajten,
+# startas en ny publicering hos Netlify via build hooken (hemligheten NETLIFY_BUILD_HOOK).
+# GitHubs schemalagda körningar kan bli några minuter sena. Kör manuellt: Actions → Tidsstyrd publicering → Run workflow.
+name: Tidsstyrd publicering
+
+on:
+  schedule:
+    - cron: "4,34 * * * *"
+  workflow_dispatch:
+    inputs:
+      tvinga:
+        description: "Publicera om sajten även om ingen artikel väntar"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tidsstyrd-publicering
+  cancel-in-progress: false
+
+jobs:
+  kolla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            artiklar.json
+            verktyg/tidsstyrd_kontroll.py
+          sparse-checkout-cone-mode: false
+      - name: Publicera artiklar vars tid har kommit
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: python3 verktyg/tidsstyrd_kontroll.py ${{ inputs.tvinga && '--tvinga' || '' }}

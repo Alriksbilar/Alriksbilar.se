@@ -1,11 +1,11 @@
 [build]
   publish = "."
   # Bygger in startsidans rutor och artikellistan i HTML (för Google och länkförhandsvisningar). Stoppar aldrig publiceringen.
-  command = "node verktyg/forrendera.mjs"
+  command = "node verktyg/publicering.mjs && node verktyg/forrendera.mjs"
   functions = "netlify/functions"
   # Hoppa över publicering när bara innehållsfilerna ändrats (de läses direkt från GitHub via /api/innehall).
-  # Exit 0 = hoppa över, 1 = publicera. Sparar Netlify-krediter.
-  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)nyheter.json' ':(exclude)podd.json' ':(exclude)poll.json' ':(exclude)leasing.json' ':(exclude)veckansbil.json' ':(exclude)README.md'"
+  # Build hooks (tidsstyrd publicering) körs alltid. Exit 0 = hoppa över, 1 = publicera. Sparar Netlify-krediter.
+  ignore = "sh verktyg/hoppa-over.sh"
 
 [[headers]]
   for = "/*.json"
