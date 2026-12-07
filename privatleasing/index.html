@@ -49,7 +49,7 @@
   <div class="wrap">
     <div class="kicker">Fast lista · uppdateras varje måndag</div>
     <h1>Billigast att privatleasa – på riktigt</h1>
-    <div class="byline" style="margin:0">Annonspriset är bara början. Här räknar jag om erbjudandena till samma villkor: <b>36 månader och 1 500 mil om året</b>.<br>Senast kontrollerad: <b id="lsDatum">–</b></div>
+    <div class="byline" style="margin:0">Annonspriset är bara början. Här räknar jag om erbjudandena till samma villkor: <b>36 månader och 1 500 mil om året</b>. Listan rangordnas efter mest bil för pengarna – lägst andel av nybilspriset först.<br>Senast kontrollerad: <b id="lsDatum">–</b></div>
   </div>
 </div>
 
@@ -64,6 +64,7 @@
 
     <div class="ls-forklaring">
       <h2>Så räknar jag</h2>
+      <p><b>Rangordningen</b> utgår från hur stor del av nybilspriset du betalar under avtalet: alla hyror och avgifter delat med bilpriset. Lägst procent överst – där får du mest bil för pengarna.</p>
       <p><b>Verklig månadskostnad</b> = alla månadshyror plus uppläggningsavgift, aviavgifter och eventuell förhöjd första hyra – delat på 36 månader. Sedan lägger jag på fordonsskatten.</p>
       <p><b>Skatten, alltså.</b> En elbil betalar 360 kronor om året. En bensinbil eller vanlig hybrid betalar förhöjd skatt – malus – de tre första åren. Och det är ju precis de åren du leasar den! En Dacia Sandero som släpper ut 121 gram koldioxid per kilometer kostar 5 282 kronor om året. Det är 440 kronor i månaden som inte syns i annonsen.</p>
       <p><b>Försäkring och service ingår ibland – men inte alltid.</b> Service ingår oftast. Försäkring ingår sällan. Vinterhjul nästan aldrig, och de kostar ofta flera hundra kronor extra i månaden. Kolla bockarna vid varje bil.</p>
@@ -128,7 +129,7 @@ function rita(){
   }
   const bilar = data.bilar.map(b => ({...b, r: rakna(b)}))
     .filter(b => filter === 'alla' || (filter === 'el' ? b.drivmedel === 'el' : b.drivmedel !== 'el'))
-    .sort((a, b) => a.r.verklig - b.r.verklig);
+    .sort((a, b) => a.r.andel - b.r.andel || a.r.verklig - b.r.verklig);
   l.innerHTML = bilar.map(b => {
     const ing = b.ingar || {};
     const rad = (k, t) => `<span class="${ing[k] ? 'ja' : 'nej'}">${t}</span>`;

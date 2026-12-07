@@ -1344,15 +1344,15 @@ document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "aeec8bb099cf4db8878906b9348aca14"}'></script><!-- End Cloudflare Web Analytics -->
 <script>
-// Privatleasing-puff i Bilnytt-rutan: veckans leasingfynd = lägst månadshyra per 100 000 kr i nypris
-// (samma mått som "per 100 000 kr" och Alriks tumregel på /privatleasing/). Bilar utan nypris räknas inte.
+// Privatleasing-puff i Bilnytt-rutan: veckans leasingfynd = etta på /privatleasing/, alltså lägst andel av nypriset
+// (alla hyror och avgifter delat med bilpriset). Visar månadshyra per 100 000 kr (Alriks tumregel). Bilar utan nypris räknas inte.
 (async () => {
   try {
     const r = await fetch('/api/innehall/leasing'); if (!r.ok) return;
     const d = await r.json(); if (!d.bilar || !d.bilar.length) return;
-    const kand = d.bilar.filter(b => +b.bilpris > 0 && +b.hyra > 0).map(b => ({...b, per100: b.hyra / b.bilpris * 100000}));
+    const kand = d.bilar.filter(b => +b.bilpris > 0 && +b.hyra > 0).map(b => ({...b, per100: b.hyra / b.bilpris * 100000, andel: ((+b.forstaHyraExtra || 0) + (+b.uppl || 0) + (b.manader || 36) * (+b.hyra + (+b.avi || 0))) / b.bilpris}));
     if (!kand.length) return;
-    const b = kand.sort((x, y) => x.per100 - y.per100)[0];
+    const b = kand.sort((x, y) => x.andel - y.andel)[0];
     const el = document.getElementById('tgLeasing');
     const e = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
     const kr = n => Math.round(n).toLocaleString('sv-SE');
