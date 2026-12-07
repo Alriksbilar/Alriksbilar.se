@@ -1,38 +1,33 @@
 {
-  "uppdaterad": "2026-12-06",
-  "tema": "Nya bilar i världen",
+  "uppdaterad": "2026-12-07",
   "nyheter": [
     {
-      "rubrik": "Honda Alpha – elbilen som byggs i Indien men siktar på Europa",
-      "betyder": "Hondas nya elektriska kompakt-SUV kostar från 1,9 miljoner rupier i Indien och ska klara omkring 500 km på en laddning. Honda vill exportera den till bland annat Europa, och om den når Sverige blir den en billig Honda-elbil i en klass där kinesiska märken i dag sätter prisnivån.",
-      "kalla": "Reuters",
-      "url": "https://www.khaleejtimes.com/business/honda-turns-to-india-for-ev-growth-after-scrapping-us-plans-2",
-      "datum": "2026-12-02",
-      "land": "🇮🇳 Indien"
+      "rubrik": "Volvochefens aktieköp har kostat miljoner – nu svarar han",
+      "betyder": "Volvo Cars-aktien stängde på 9,55 kronor i fredags, jämfört med 53 kronor vid börsintroduktionen. Bilarna påverkas inte direkt, men den som köpte folkaktien för 100 000 kronor 2021 har i dag omkring 18 000 kronor kvar, enligt Carups beräkning.",
+      "kalla": "Carup",
+      "url": "https://carup.se/volvochefen-efter-sin-miljonsmall-helt-fel-aktiekurs/",
+      "datum": "2026-12-06"
     },
     {
-      "rubrik": "Buick GL8 – lyxbussen som fick 410 km elräckvidd och lägre pris",
-      "betyder": "Den uppdaterade laddhybriden har ett 67 kWh-batteri, 738 hk i toppversionen och kostar från 369 900 yuan – 70 000 yuan mindre än vid starten för ett år sedan. Buick säljs inte i Sverige, men bilen visar att laddhybrider med över 400 km elräckvidd börjar bli vardag i Kina – och det höjer ribban för vad laddhybriderna i svenska bilhallar förväntas klara.",
+      "rubrik": "Bommarna har gått upp – första biten av Stockholms nya ringled är öppen",
+      "betyder": "De första 3,5 kilometerna mellan Häggvik och Hjulsta ska avlasta bland annat Kymlingelänken, Rotebroleden och E18, vilket kan ge kortare restider – och mindre bränsle i köer – för bilister i norra Stockholm. Hela leden, 21 km varav 18 i tunnel, beräknas bli klar 2030.",
+      "kalla": "Trafikverket",
+      "url": "https://via.tt.se/pressmeddelande/4675585/nu-rullar-trafiken-pa-e4-forbifart-stockholms-forsta-del?publisherId=44450&lang=sv",
+      "datum": "2026-12-06"
+    },
+    {
+      "rubrik": "Ägarna klagar: uppdateringen tog hästkrafterna",
+      "betyder": "Ägare av BYD:s laddhybrid Seal 06 i Kina rapporterar att elmotorn gett 75–90 kW i stället för 120–160 kW efter trådlösa uppdateringar, och BYD har inte förklarat varför. Bilen säljs i Europa som Seal 6 DM-i, men det är oklart om exportbilarna berörs – en påminnelse om att en bils egenskaper, och därmed värde, kan ändras efter köpet.",
       "kalla": "CarNewsChina",
-      "url": "https://carnewschina.com/2026/12/05/updated-buick-gl8-encasa-phev-minivan-launched-in-china-with-738-hp/",
-      "datum": "2026-12-05",
-      "land": "🇨🇳 Kina"
+      "url": "https://carnewschina.com/2026/12/06/byd-seal-06-complaints-surge-115-in-china-after-owners-report-ota-updates-cut-motor-power/",
+      "datum": "2026-12-06"
     },
     {
-      "rubrik": "Chevrolet Joy – GM:s kinesiska småbil får brasilianskt pass",
-      "betyder": "Chevrolet visade upp den lilla elbilen Joy, som bygger på Wulings Bingo S och ska tillverkas i delstaten Ceará från 2027. Chevrolet säljer inte bilar i Sverige, men modellen är ett tecken på att även amerikanska tillverkare nu tar kinesisk teknik till hjälp för att möta billiga elbilar som BYD Dolphin.",
-      "kalla": "AutoPapo",
-      "url": "https://autopapo.com.br/noticia/chevrolet-joy-ev-confirmado-2027/",
-      "datum": "2026-12-02",
-      "land": "🇧🇷 Brasilien"
-    },
-    {
-      "rubrik": "JSW Combat – stålkoncernens första bil har kinesiska gener och 354 hk",
-      "betyder": "Indiska JSW Motors debuterar med en laddhybrid-SUV med 18,4 kWh-batteri, 89 km elräckvidd och pris från 40,99 lakh rupier. Bilen bygger på Chery-märket Jetours T2 och lär inte komma hit, men visar hur kinesiska tillverkare via licenser tar sig in på marknader som annars är svåra att nå.",
-      "kalla": "EVreporter",
-      "url": "https://evreporter.com/jsw-motors-launches-combat-plug-in-hybrid-electric-suv-in-india-prices-start-at-%e2%82%b940-99-lakh/",
-      "datum": "2026-12-04",
-      "land": "🇮🇳 Indien"
+      "rubrik": "Sportigare look för nästan 100 000 kronor extra – men samma räckvidd",
+      "betyder": "Volkswagen ID. Cross R-Line kostar från 455 900 kronor, mot 356 900 kronor för instegsversionen Trend. Den har samma 37 kWh-batteri och upp till 31,4 mil räckvidd, och värmepumpen, som hjälper i vinterkyla, kostar extra. Versionen med större batteri och 42,8 mil räckvidd kan beställas först i mars.",
+      "kalla": "Elbilen",
+      "url": "https://elbilen.se/nyheter/priset-klart-det-kostar-volkswagen-id-cross-r-line/",
+      "datum": "2026-12-04"
     }
   ]
 }
