@@ -1,90 +1,106 @@
 {
   "publicerad": true,
-  "vecka": 49,
-  "datum": "2026-12-02",
-  "marke": "Honda",
-  "modell": "Alpha",
-  "rubrik": "Inte Kina – Honda bygger sin nya elbil i Indien",
-  "ingress": "Honda bygger sin nya globala elbil i Indien. Priset motsvarar runt 200 000 kronor – och batteriet kan man hyra per kilometer.",
-  "text": "Honda Alpha bygger på konceptet 0 Alpha från Japan Mobility Show 2025. Sedan Honda i våras lade ned de större 0-modellerna Saloon och SUV är Alpha märkets viktigaste nya elbil. Den byggs inte i Japan, och inte heller i Kina, där Honda redan tillverkar elbilar, utan i fabriken i Tapukara i Rajasthan.\n\nHonda kallar Indien för bilens globala produktionsbas. Därifrån ska den exporteras till bland annat Japan, Thailand, Indonesien, Malaysia och Filippinerna. Europa har inte funnits med i planerna. I Indien möter den Hyundai Creta Electric, Mahindra BE 6, Tata Sierra.ev och Suzuki e Vitara.\n\nPriset börjar på 18,99 lakh rupier, ca 198 000 kr omräknat. Det är inte ett svenskt pris och gäller före registrering och försäkring. Den som hyr batteriet betalar 10,89 lakh (ca 114 000 kr) för bilen plus 3,89 rupier, drygt 40 öre, per körd kilometer – billigare att köpa, men dyrare ju mer man kör. Hyundai Creta Electric börjar på 18,02 lakh (ca 188 000 kr) men har mindre batteri och 390 km räckvidd.",
+  "vecka": 50,
+  "datum": "2026-12-07",
+  "marke": "FullGood",
+  "modell": "SS Dolphin",
+  "rubrik": "Ser ut som 1958, laddas som 2026",
+  "ingress": "FullGood SS Dolphin är en tolkning av den första Corvetten, byggd i Kina som laddhybrid. På bilsalongen i Guangzhou visades den med egen teknik och ett pris långt under den förra versionens.",
+  "text": "SS Dolphin visades första gången 2020 av Songsan Motors, ett Pekingföretag som började med specialbyggda motorcyklar 1995. De första bilarna byggdes på kontrakt av BYD med BYD:s laddhybridteknik, och 2023 höjdes priset till 700 000 yuan. Företaget heter nu FullGood Motor.\n\nDen nya Dolphin står på en egen plattform. Enligt L'argus delar alla fyra FullGood-modeller samma laddhybrid: 1,5-liters turbomotor, 28 kWh-batteri från CATL och 329 hk – på framhjulen.\n\nPriset börjar på 428 000 yuan, ca 630 000 kr omräknat – inte ett svenskt pris. Det är 272 000 yuan, ca 400 000 kr, mindre än vad den BYD-byggda versionen kostade. I Europa går bilen inte att beställa. I USA söker FullGood en partner som kan montera och sälja bilarna under eget namn, och på bilsalongen i Los Angeles i november visade märket minibussen Summer.",
   "fakta": [
     {
       "etikett": "Land",
-      "varde": "🇮🇳 Indien"
+      "varde": "🇨🇳 Kina"
     },
     {
       "etikett": "Pris från",
-      "varde": "18,99 lakh rupier (ca 198 000 kr)"
+      "varde": "428 000 yuan (ca 630 000 kr)"
     },
     {
       "etikett": "Drivlina",
-      "varde": "El, 165 hk, framhjulsdrift"
+      "varde": "Laddhybrid, 1,5 turbo, 329 hk, framhjulsdrift"
     },
     {
       "etikett": "Batteri",
-      "varde": "51,3 kWh LFP"
+      "varde": "28 kWh (CATL)"
     },
     {
-      "etikett": "Räckvidd",
-      "varde": "502 km (ARAI)"
+      "etikett": "Räckvidd på el",
+      "varde": "150 km (tillverkarens uppgift)"
     },
     {
-      "etikett": "Snabbladdning",
-      "varde": "90 kW, 15–80 % på ca 32 min"
+      "etikett": "Total räckvidd",
+      "varde": "1 000 km (enligt FullGood)"
     },
     {
-      "etikett": "Längd",
-      "varde": "4,35 m"
+      "etikett": "Kaross",
+      "varde": "Två eller fyra dörrar, avtagbart hardtop"
     },
     {
-      "etikett": "Bagage",
-      "varde": "548 liter"
+      "etikett": "Platser",
+      "varde": "4 (enligt FullGood)"
     },
     {
-      "etikett": "Markfrigång",
-      "varde": "22 cm"
+      "etikett": "Förra versionen",
+      "varde": "700 000 yuan, byggd av BYD"
     },
     {
       "etikett": "Till Sverige?",
-      "varde": "Inga planer för Europa"
+      "varde": "Kan inte beställas i Europa"
     }
   ],
-  "vadBetyder": "Indien håller på att bli en exportfabrik för mindre elbilar – Suzuki e Vitara, som också byggs där, säljs redan i Sverige – och fler sådana bilar kan på sikt ge svenska köpare billigare alternativ.",
-  "alriksRad": "Äntligen en ny liten snygg elbil från Honda! En av bilvärldens kanske charmigaste små elbilar heter Honda e – och den är kanske också ett av de mest skrämmande bevisen på hur fel det kan bli i elbilsvärlden. Plus: superdesignad, spännande interiör och skojig att köra. En given hit om inte räckvidden varit så erbarmligt dålig och priset tokhögt. Men nu är det en kultbil, som står sig bra i pris. Tänk om Honda bara hade ansträngt sig lite mer med räckvidden och fått ner priset, vilken fantastisk försäljningssuccé det hade kunnat bli. Men nu kommer äntligen en uppföljare med bra pris, lång räckvidd och underbart säreget utseende. Interiören är dock lite för mainstream, med \"e\" i åtanke. Men visst vore det kul om den kom hit!",
-  "bild": "/img/veckansbil/honda-alpha-v49.jpg",
-  "bildkalla": "Bild: Honda",
+  "vadBetyder": "Kinesiska småtillverkare kan i dag köpa färdig laddhybridteknik och batterier från storleverantörer som CATL – och då går det att bygga en nischbil som en retroroadster i små serier.",
+  "alriksRad": "Finns det något som är heligt i Kina? Nej. Vill jag ha en FullGood? Nej. Är det lite skojigt? Ja. Är det här något nytt? Nej – klassiska Excalibur var ungefär samma sak, fast med V8 i stället för en snål laddhybriddrivlina. Så varför inte?",
+  "bild": "/img/veckansbil/fullgood-ss-dolphin-v50.jpg",
+  "bildkalla": "Bild: FullGood",
   "extraBilder": [
     {
-      "src": "/img/veckansbil/honda-alpha-v49-bak.jpg",
-      "alt": "Honda Alpha bakifrån"
+      "src": "/img/veckansbil/fullgood-ss-dolphin-v50-bak.jpg",
+      "alt": "En andra FullGood SS Dolphin från sidan"
     },
     {
-      "src": "/img/veckansbil/honda-alpha-v49-interior.jpg",
-      "alt": "Honda Alphas interiör"
+      "src": "/img/veckansbil/fullgood-ss-dolphin-v50-interior.jpg",
+      "alt": "FullGoods bild av SS Dolphin med kupén sedd ovanifrån"
     }
   ],
-  "artikel": "/artiklar/honda-alpha-indien/",
+  "artikel": "/artiklar/fullgood-ss-dolphin-kina/",
   "kallor": [
     {
-      "namn": "Rushlane: Honda Alpha lanseras (2 dec 2026)",
-      "url": "https://www.rushlane.com/honda-alpha-electric-suv-launch-price-rs-18-99-l-baas-rs-10-89-l-51-3-kwh-502-km-range-12562580.html"
+      "namn": "L'argus: FullGood Motor, des classiques américains réinventés en Chine (5 dec 2026)",
+      "url": "https://www.largus.fr/actualite-automobile/fullgood-motor-des-classiques-americains-reinventes-en-chine-40020531.html"
     },
     {
-      "namn": "Autocar India: Honda Alpha",
-      "url": "https://www.autocarindia.com/cars/honda/alpha"
+      "namn": "FullGood Motor: Dolphin",
+      "url": "https://www.fullgoodmotor.cn/models/dolphin"
     },
     {
-      "namn": "electrive: Honda announces Alpha EV in India (4 nov 2026)",
-      "url": "https://www.electrive.com/2026/11/04/honda-announces-alpha-ev-in-india-effectively-scrapping-0-series/"
+      "namn": "PR Newswire: FullGood Motor makes its US debut at LA Auto Show (6 okt 2026)",
+      "url": "https://www.prnewswire.com/news-releases/chinese-manufacturer-fullgood-motor-makes-its-united-states-debut-at-los-angeles-auto-show-seeking-american-manufacturing-and-distribution-partners-302899142.html"
     },
     {
-      "namn": "Tech-ish: Honda launches the Alpha (2 dec 2026)",
-      "url": "https://tech-ish.com/2026/12/02/honda-alpha-electric-suv-india-launch/"
+      "namn": "Auto.cz: FullGood på bilsalongen i Peking (28 apr 2026)",
+      "url": "https://www.auto.cz/chcete-hot-rod-na-kazdy-den-fullgood-vam-jej-proda-v-evrope-s-modernim-pohonem-160803"
     },
     {
-      "namn": "Carlelo: Creta Electric mot Honda Alpha",
-      "url": "https://www.carlelo.com/compare/hyundai-creta-electric-and-honda-alpha"
+      "namn": "Autohome: SS Dolphin höjs till 700 000 yuan (27 mar 2023)",
+      "url": "https://chejiahao.m.autohome.com.cn/partner/vivo/info/12348592?showComments=0&isNews=1"
+    },
+    {
+      "namn": "Carscoops: China built a C1 Corvette on BYD bones (10 aug 2026)",
+      "url": "https://www.carscoops.com/2026/08/fullgood-motors-byd-corvette/"
+    },
+    {
+      "namn": "Wise: yuan till krona",
+      "url": "https://wise.com/gb/currency-converter/cny-to-sek-rate/history"
     }
   ],
-  "tidigare": []
+  "tidigare": [
+    {
+      "vecka": 49,
+      "datum": "2026-12-02",
+      "marke": "Honda",
+      "modell": "Alpha",
+      "rubrik": "Inte Kina – Honda bygger sin nya elbil i Indien"
+    }
+  ]
 }

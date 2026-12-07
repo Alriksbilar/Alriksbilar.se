@@ -1,6 +1,27 @@
 {
   "artiklar": [
     {
+      "slug": "fullgood-ss-dolphin-kina",
+      "rubrik": "Ser ut som 1958, laddas som 2026",
+      "ingress": "FullGood SS Dolphin är en tolkning av den första Corvetten, byggd i Kina som laddhybrid. På bilsalongen i Guangzhou visades den med egen teknik och ett pris långt under den förra versionens.",
+      "datum": "2026-12-07",
+      "kategori": "Veckans nya bil",
+      "bild": "/img/artiklar/fullgood-ss-dolphin-kina/hero.jpg",
+      "marken": [
+        "FullGood",
+        "Chevrolet",
+        "BYD"
+      ],
+      "amnen": [
+        "laddhybrid",
+        "Kina",
+        "retro",
+        "cabriolet",
+        "sportbil",
+        "bilsalong"
+      ]
+    },
+    {
       "slug": "bilservice-58-aring",
       "rubrik": "Min bil är 58 år – så gick hälsokontrollen",
       "ingress": "Min Volvo C70 är 26 år. Räknat i människoår blir det 58 – och en motorlampa som lyser. Dags för en rejäl hälsokontroll. Två servicetekniker gick igenom bilen, och jag tog med mig en fråga till: vad kostar egentligen en service?",
