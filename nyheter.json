@@ -1,33 +1,33 @@
 {
-  "uppdaterad": "2026-12-07",
+  "uppdaterad": "2026-12-08",
   "nyheter": [
     {
-      "rubrik": "Volvochefens aktieköp har kostat miljoner – nu svarar han",
-      "betyder": "Volvo Cars-aktien stängde på 9,55 kronor i fredags, jämfört med 53 kronor vid börsintroduktionen. Bilarna påverkas inte direkt, men den som köpte folkaktien för 100 000 kronor 2021 har i dag omkring 18 000 kronor kvar, enligt Carups beräkning.",
-      "kalla": "Carup",
-      "url": "https://carup.se/volvochefen-efter-sin-miljonsmall-helt-fel-aktiekurs/",
-      "datum": "2026-12-06"
-    },
-    {
-      "rubrik": "Bommarna har gått upp – första biten av Stockholms nya ringled är öppen",
-      "betyder": "De första 3,5 kilometerna mellan Häggvik och Hjulsta ska avlasta bland annat Kymlingelänken, Rotebroleden och E18, vilket kan ge kortare restider – och mindre bränsle i köer – för bilister i norra Stockholm. Hela leden, 21 km varav 18 i tunnel, beräknas bli klar 2030.",
-      "kalla": "Trafikverket",
-      "url": "https://via.tt.se/pressmeddelande/4675585/nu-rullar-trafiken-pa-e4-forbifart-stockholms-forsta-del?publisherId=44450&lang=sv",
-      "datum": "2026-12-06"
-    },
-    {
-      "rubrik": "Ägarna klagar: uppdateringen tog hästkrafterna",
-      "betyder": "Ägare av BYD:s laddhybrid Seal 06 i Kina rapporterar att elmotorn gett 75–90 kW i stället för 120–160 kW efter trådlösa uppdateringar, och BYD har inte förklarat varför. Bilen säljs i Europa som Seal 6 DM-i, men det är oklart om exportbilarna berörs – en påminnelse om att en bils egenskaper, och därmed värde, kan ändras efter köpet.",
+      "rubrik": "Hjulet låg kvar på vägen – ny incident sätter press på kinesisk biljätte",
+      "betyder": "En Jaecoo 6 EV tappade ett bakhjul i Hongkong i söndags. Orsaken är okänd och modellen har en annan bakvagn än de Chery-bilar som återkallats i bland annat Kina och Malaysia. Omoda och Jaecoo säljs även i Sverige, så den som köper en begagnad bil från koncernen gör klokt i att kontrollera att alla återkallelser är åtgärdade – det påverkar både säkerheten och andrahandsvärdet.",
       "kalla": "CarNewsChina",
-      "url": "https://carnewschina.com/2026/12/06/byd-seal-06-complaints-surge-115-in-china-after-owners-report-ota-updates-cut-motor-power/",
-      "datum": "2026-12-06"
+      "url": "https://carnewschina.com/2026/12/08/chery-jaecoo-6-ev-loses-rear-wheel-on-hong-kong-road-as-company-faces-scrutiny-over-axle-failures/",
+      "datum": "2026-12-08"
     },
     {
-      "rubrik": "Sportigare look för nästan 100 000 kronor extra – men samma räckvidd",
-      "betyder": "Volkswagen ID. Cross R-Line kostar från 455 900 kronor, mot 356 900 kronor för instegsversionen Trend. Den har samma 37 kWh-batteri och upp till 31,4 mil räckvidd, och värmepumpen, som hjälper i vinterkyla, kostar extra. Versionen med större batteri och 42,8 mil räckvidd kan beställas först i mars.",
+      "rubrik": "Bensinbilen kan få leva vidare efter 2035 – avgörandet närmar sig",
+      "betyder": "EU-ordförandeskapets kompromiss behåller kravet på 90 procent lägre koldioxidutsläpp från nya bilar 2035, men stryker kravet att tillverkarna ska kompensera de sista 10 procenten. Det kan hålla bensin- och laddhybrider kvar i bilhallarna längre och påverka hur snabbt elbilspriserna pressas. Sverige hör till länderna som varnat för att försvaga reglerna, och EU-ambassadörerna väntas rösta på onsdag.",
+      "kalla": "Euronews",
+      "url": "https://www.euronews.com/2026/12/07/eu-moves-to-water-down-car-emissions-rules-after-franco-german-push",
+      "datum": "2026-12-07"
+    },
+    {
+      "rubrik": "Maskinerna stannar om och om igen – därför får köparna vänta",
+      "betyder": "Volvos vd Håkan Samuelsson säger till Automotive News att den automatiserade tillverkningen av EX60:s batteri, som är inbyggt i karossen, ofta stannar och att det är svårt att ge en prognos för leveranserna. Leveranserna har börjat öka, men för den som väntar kan det betyda att inbytesbilen hinner tappa mer i värde innan bytet blir av.",
+      "kalla": "Vi Bilägare",
+      "url": "https://www.vibilagare.se/nyheter/volvo-om-ex60-leveranserna-svart-att-gora-en-prognos",
+      "datum": "2026-12-07"
+    },
+    {
+      "rubrik": "Vintern dubblar laddnotan – så mycket mer får elbilsägaren betala",
+      "betyder": "Enligt bilhandlaren Carlas beräkning stiger kostnaden för hemmaladdning från i snitt 281 till 589 kronor i månaden i vinter för en elbil som körs 100 mil i månaden. I elområde 4 i södra Sverige landar det på 733 kronor, eftersom både högre elpris och omkring 30 procent högre förbrukning i kylan slår igenom.",
       "kalla": "Elbilen",
-      "url": "https://elbilen.se/nyheter/priset-klart-det-kostar-volkswagen-id-cross-r-line/",
-      "datum": "2026-12-04"
+      "url": "https://elbilen.se/nyheter/analys-det-kostar-det-att-ladda-elbilen-i-vinter/",
+      "datum": "2026-12-07"
     }
   ]
 }
