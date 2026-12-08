@@ -1,6 +1,28 @@
 {
   "artiklar": [
     {
+      "slug": "kinas-biljattar-vikingar",
+      "rubrik": "Därför beter sig Kinas biljättar som vikingar",
+      "ingress": "Hemma i Kina rasar bilförsäljningen, priskriget har ätit upp vinsten och fabrikerna står halvtomma. Så vart tar man vägen? Felix Björklund och jag förklarar varför Europa har blivit Kinas livbåt.",
+      "datum": "2026-12-10",
+      "publiceras": "2026-12-10 18:00",
+      "kategori": "Podd",
+      "bild": "/img/artiklar/kinas-biljattar-vikingar/hero.jpg",
+      "film": "DZEA9UqlP9E",
+      "marken": [
+        "BYD",
+        "Chery",
+        "Geely",
+        "BMW",
+        "Volvo"
+      ],
+      "amnen": [
+        "Kina",
+        "elbil",
+        "podd"
+      ]
+    },
+    {
       "slug": "fullgood-ss-dolphin-kina",
       "rubrik": "Ser ut som 1958, laddas som 2026",
       "ingress": "FullGood SS Dolphin är en tolkning av den första Corvetten, byggd i Kina som laddhybrid. På bilsalongen i Guangzhou visades den med egen teknik och ett pris långt under den förra versionens.",
