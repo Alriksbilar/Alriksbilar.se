@@ -1,6 +1,29 @@
 {
   "artiklar": [
     {
+      "slug": "begagnattest-model-y-id4-xc40",
+      "rubrik": "Fynd eller fälla? Tre begagnade elbilar för 300 000",
+      "ingress": "Tesla Model Y, VW ID.4 och Volvo XC40 Recharge – Sveriges vanligaste elbilar, nu begagnade för runt 300 000 kronor. Sju ronder, batteritest och ekonomi krona för krona. Vinnaren är solklar. Men det smartaste köpet står kanske inte ens på begagnatlagret.",
+      "datum": "2026-12-13",
+      "publiceras": "2026-12-13 18:00",
+      "filmdatum": "2026-12-13",
+      "kategori": "Trippeltest",
+      "bild": "/img/artiklar/begagnattest-model-y-id4-xc40/hero.jpg",
+      "film": "xEy5yzm_Lwk",
+      "marken": [
+        "Tesla",
+        "Volkswagen",
+        "Volvo"
+      ],
+      "amnen": [
+        "elbil",
+        "begagnat",
+        "SUV",
+        "privatleasing",
+        "bilekonomi"
+      ]
+    },
+    {
       "slug": "volvoaktien-halv-liter-bensin",
       "rubrik": "Volvoaktien har krympt till en halv liter bensin",
       "ingress": "Vid börsdebuten 2021 räckte en Volvoaktie till nästan tre liter bensin. I dag räcker den till drygt en halv – trots att bensinen kostar ungefär lika mycket som då. Men spelar raset någon roll för dig som har en Volvo på garageuppfarten?",
