@@ -1,6 +1,25 @@
 {
   "artiklar": [
     {
+      "slug": "volvoaktien-halv-liter-bensin",
+      "rubrik": "Volvoaktien har krympt till en halv liter bensin",
+      "ingress": "Vid börsdebuten 2021 räckte en Volvoaktie till nästan tre liter bensin. I dag räcker den till drygt en halv – trots att bensinen kostar ungefär lika mycket som då. Men spelar raset någon roll för dig som har en Volvo på garageuppfarten?",
+      "datum": "2026-12-08",
+      "kategori": "Nyhet",
+      "bild": "/img/artiklar/volvoaktien-halv-liter-bensin/hero.jpg",
+      "marken": [
+        "Volvo",
+        "Geely"
+      ],
+      "amnen": [
+        "aktie",
+        "Kina",
+        "bilekonomi",
+        "begagnat",
+        "elbil"
+      ]
+    },
+    {
       "slug": "kinas-biljattar-vikingar",
       "rubrik": "Därför beter sig Kinas biljättar som vikingar",
       "ingress": "Hemma i Kina rasar bilförsäljningen, priskriget har ätit upp vinsten och fabrikerna står halvtomma. Så vart tar man vägen? Felix Björklund och jag förklarar varför Europa har blivit Kinas livbåt.",
