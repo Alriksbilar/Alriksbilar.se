@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://alriksbilar.se/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://alriksbilar.se/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://alriksbilar.se/artiklar/</loc><lastmod>2026-12-13</lastmod></url>
-  <url><loc>https://alriksbilar.se/privatleasing/</loc><lastmod>2026-12-08</lastmod></url>
-  <url><loc>https://alriksbilar.se/bilkostnad/</loc><lastmod>2026-12-08</lastmod></url>
+  <url><loc>https://alriksbilar.se/privatleasing/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://alriksbilar.se/bilkostnad/</loc><lastmod>2026-12-09</lastmod></url>
+  <url><loc>https://alriksbilar.se/artiklar/emily-gt-osald-nagon-vill-mer/</loc><lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://alriksbilar.se/img/artiklar/emily-gt-osald-nagon-vill-mer/hero.jpg</image:loc></image:image></url>
   <url><loc>https://alriksbilar.se/artiklar/begagnattest-model-y-id4-xc40/</loc><lastmod>2026-12-13</lastmod>
     <image:image><image:loc>https://alriksbilar.se/img/artiklar/begagnattest-model-y-id4-xc40/hero.jpg</image:loc></image:image></url>
   <url><loc>https://alriksbilar.se/artiklar/volvoaktien-halv-liter-bensin/</loc><lastmod>2026-12-08</lastmod>

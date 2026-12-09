@@ -1,6 +1,26 @@
 {
   "artiklar": [
     {
+      "slug": "emily-gt-osald-nagon-vill-mer",
+      "rubrik": "Emily GT blev osåld – men någon vill mer än ett museum",
+      "ingress": "Fyra körbara prototyper, en testbil och rättigheterna till en hel bil – för ungefär priset av en välutrustad Porsche Taycan. Det räckte inte. Men bland budgivarna finns enligt Nevs vd någon med betydligt större planer än att ställa bilarna på museum.",
+      "datum": "2026-12-09",
+      "kategori": "Nyhet",
+      "bild": "/img/artiklar/emily-gt-osald-nagon-vill-mer/hero.jpg",
+      "marken": [
+        "Nevs",
+        "Saab"
+      ],
+      "amnen": [
+        "Emily GT",
+        "Nevs",
+        "Saab",
+        "elbil",
+        "Trollhättan",
+        "auktion"
+      ]
+    },
+    {
       "slug": "begagnattest-model-y-id4-xc40",
       "rubrik": "Fynd eller fälla? Tre begagnade elbilar för 300 000",
       "ingress": "Tesla Model Y, VW ID.4 och Volvo XC40 Recharge – Sveriges vanligaste elbilar, nu begagnade för runt 300 000 kronor. Sju ronder, batteritest och ekonomi krona för krona. Vinnaren är solklar. Men det smartaste köpet står kanske inte ens på begagnatlagret.",
