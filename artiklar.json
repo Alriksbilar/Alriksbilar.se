@@ -1,6 +1,24 @@
 {
   "artiklar": [
     {
+      "slug": "nya-besiktningsregler-avgastest",
+      "rubrik": "EU:s nya besiktningsregler – testet som kan fälla din gamla bil",
+      "ingress": "I dag får en dieselbil av 400 anmärkning på avgaserna. Med en ny mätmetod kan det bli upp till en av 20. Nu skärper EU besiktningen – här är vad som ändras och vad det kan kosta.",
+      "datum": "2026-12-10",
+      "kategori": "Nyhet",
+      "bild": "/img/artiklar/nya-besiktningsregler-avgastest/hero.jpg",
+      "marken": [],
+      "amnen": [
+        "besiktning",
+        "EU",
+        "diesel",
+        "avgaser",
+        "bilekonomi",
+        "begagnat",
+        "elbil"
+      ]
+    },
+    {
       "slug": "emily-gt-osald-nagon-vill-mer",
       "rubrik": "Emily GT blev osåld – men någon vill mer än ett museum",
       "ingress": "Fyra körbara prototyper, en testbil och rättigheterna till en hel bil – för ungefär priset av en välutrustad Porsche Taycan. Det räckte inte. Men bland budgivarna finns enligt Nevs vd någon med betydligt större planer än att ställa bilarna på museum.",
