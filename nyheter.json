@@ -1,33 +1,33 @@
 {
-  "uppdaterad": "2026-12-09",
+  "uppdaterad": "2026-12-10",
   "nyheter": [
     {
-      "rubrik": "Julresan blev hundralappar dyrare – trots sänkningarna vid pumpen",
-      "betyder": "Sedan den tillfälliga skattesänkningen upphörde 1 december kostar bensin 18,34 och diesel 22,54 kronor litern, enligt Carups sammanställning. En tur-och-retur på 100 mil med en bensinbil som drar 0,7 liter milen landar därmed på omkring 1 284 kronor, drygt 200 kronor mer än i slutet av november.",
-      "kalla": "Carup",
-      "url": "https://carup.se/nytt-branslepris-i-dag-sa-dyr-har-julens-bilresa-blivit",
+      "rubrik": "Striden om bensinbilens framtid fortsätter – nytt försök nästa vecka",
+      "betyder": "EU-länderna kunde inte enas om att mildra kravet för 2035 till 90 procents lägre koldioxidutsläpp för nya bilar, och ordförandelandet Irland gör ett nytt försök den 16 december. Utgången avgör om bilar med förbränningsmotor, till exempel laddhybrider, kan fortsätta säljas nya efter 2035 – något som påverkar både utbudet och vad dagens bilar kan vara värda längre fram.",
+      "kalla": "Reuters",
+      "url": "https://kelo.com/2026/12/09/eu-members-fail-to-agree-on-car-co2-targets-made-in-europe-rules/",
+      "datum": "2026-12-09"
+    },
+    {
+      "rubrik": "Kinesisk teknik i nästa folkbil? Ledningen drar åt olika håll",
+      "betyder": "Enligt Reuters vill Volkswagens märkeschef använda den elektronikarkitektur som utvecklats i Kina tillsammans med Xpeng även i europeiska modeller, medan koncernchefen Oliver Blume uppges vara tveksam. Mjukvaruutveckling i Kina kostar en bråkdel av vad den gör i USA, och lägre utvecklingskostnader kan bli avgörande för priset på kommande elbilar.",
+      "kalla": "electrive",
+      "url": "https://www.electrive.com/2026/12/09/vw-board-divided-over-using-chinese-software-for-european-models/",
+      "datum": "2026-12-09"
+    },
+    {
+      "rubrik": "Ska du skaffa laddbox? Kolla en sak innan nyår",
+      "betyder": "Laddboxar som installeras från 1 januari 2027 måste enligt EU:s regler klara kommunikationsstandarden ISO 15118-20, och enligt återförsäljaren Elbilsvaruhuset uppfyller flera populära modeller inte kravet. Den som köper en box nu men inte hinner få den installerad före årsskiftet bör kontrollera standarden för att slippa en dyr felinvestering – redan installerade boxar påverkas inte.",
+      "kalla": "Allt om Elbil",
+      "url": "https://alltomelbil.se/nya-regler-for-laddboxar-till-elbilar-fran-arsskiftet/",
       "datum": "2026-12-08"
     },
     {
-      "rubrik": "Kinesiska utmanaren sprang förbi Tesla i fyra stora billänder",
-      "betyder": "BYD registrerade 24 751 bilar i Tyskland, Storbritannien, Italien och Spanien i november, mot Teslas 16 505. När de kinesiska märkena växer så snabbt ökar trycket på de etablerade tillverkarna att hålla nere priserna, vilket även svenska elbilsköpare kan få nytta av.",
-      "kalla": "CarNewsChina",
-      "url": "https://carnewschina.com/2026/12/08/byd-outsold-tesla-in-four-european-markets-in-november-2026/",
-      "datum": "2026-12-08"
-    },
-    {
-      "rubrik": "Allt fler svenskar är redo för elbilen – men en sak håller emot",
-      "betyder": "I European Alternative Fuels Observatorys enkät med över 1 400 svenskar kan 58 procent av dem som inte kör elbil tänka sig att köpa en inom fem år, mot omkring 39 procent i de tidigare mätningarna. Priset är dock en nackdel för 62 procent av bensin- och dieselförarna, som är beredda att betala 250 000 kronor för en elbil – 50 000 kronor mer än för en motsvarande bensin- eller dieselbil.",
+      "rubrik": "Gamla flaggskeppet finns kvar i lager – och kostar 150 000 mindre än arvtagaren",
+      "betyder": "BMW iX går inte längre att beställa, och de bilar som finns kvar i lager kostar från 899 700 kronor. Efterträdaren iX5 60 xDrive börjar på 1 049 900 kronor, så den som inte behöver den nya generationen kan spara drygt 150 000 kronor på en kvarvarande iX.",
       "kalla": "Elbilen",
-      "url": "https://elbilen.se/nyheter/undersokning-visar-svenskarna-allt-mer-positiva-till-elbilar/",
+      "url": "https://elbilen.se/nyheter/bmw-ix-pa-vag-ut-har-ar-eftertradaren/",
       "datum": "2026-12-08"
-    },
-    {
-      "rubrik": "Elbilspremien för alla ströks i sista stund – det här blev billigare i stället",
-      "betyder": "Den breddade elbilspremien, som skulle gälla köp och leasing av elbil oavsett inkomst och bostadsort, finns inte med i budgeten som regeringspartierna enats om med SD – i stället blir jordbruksdieseln billigare. Den som väntat med elbilsköpet på ett nytt stöd har alltså inget besked om när, eller om, det kommer.",
-      "kalla": "Klimatgranskaren",
-      "url": "https://klimatgranskaren.se/budgeten-centerns-elbilspremie-forsvann-efter-sds-hot/",
-      "datum": "2026-12-07"
     }
   ]
 }
