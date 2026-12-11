@@ -1,6 +1,34 @@
 {
   "artiklar": [
     {
+      "slug": "basta-begagnade-elbilarna",
+      "rubrik": "Premium för småbilspengar – de bästa begagnade elbilarna",
+      "ingress": "En Audi som kostade 885 000 kronor som ny går i dag att köpa för 250 000. Elbilar behöver inte vara dyra. Men en del av fynden har en hake, och den kan kosta mer än du sparar.",
+      "datum": "2026-12-11",
+      "kategori": "Guide",
+      "bild": "/img/artiklar/basta-begagnade-elbilarna/hero.jpg",
+      "marken": [
+        "Tesla",
+        "Audi",
+        "Hyundai",
+        "Kia",
+        "VW",
+        "Renault",
+        "Polestar",
+        "MG",
+        "Porsche"
+      ],
+      "amnen": [
+        "elbil",
+        "begagnat",
+        "bilekonomi",
+        "restvärde",
+        "batteri",
+        "privatleasing",
+        "elbilspremien"
+      ]
+    },
+    {
       "slug": "nya-besiktningsregler-avgastest",
       "rubrik": "EU:s nya besiktningsregler – testet som kan fälla din gamla bil",
       "ingress": "I dag får en dieselbil av 400 anmärkning på avgaserna. Med en ny mätmetod kan det bli upp till en av 20. Nu skärper EU besiktningen – här är vad som ändras och vad det kan kosta.",
