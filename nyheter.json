@@ -1,33 +1,33 @@
 {
-  "uppdaterad": "2026-12-10",
+  "uppdaterad": "2026-12-11",
   "nyheter": [
     {
-      "rubrik": "Striden om bensinbilens framtid fortsätter – nytt försök nästa vecka",
-      "betyder": "EU-länderna kunde inte enas om att mildra kravet för 2035 till 90 procents lägre koldioxidutsläpp för nya bilar, och ordförandelandet Irland gör ett nytt försök den 16 december. Utgången avgör om bilar med förbränningsmotor, till exempel laddhybrider, kan fortsätta säljas nya efter 2035 – något som påverkar både utbudet och vad dagens bilar kan vara värda längre fram.",
-      "kalla": "Reuters",
-      "url": "https://kelo.com/2026/12/09/eu-members-fail-to-agree-on-car-co2-targets-made-in-europe-rules/",
-      "datum": "2026-12-09"
-    },
-    {
-      "rubrik": "Kinesisk teknik i nästa folkbil? Ledningen drar åt olika håll",
-      "betyder": "Enligt Reuters vill Volkswagens märkeschef använda den elektronikarkitektur som utvecklats i Kina tillsammans med Xpeng även i europeiska modeller, medan koncernchefen Oliver Blume uppges vara tveksam. Mjukvaruutveckling i Kina kostar en bråkdel av vad den gör i USA, och lägre utvecklingskostnader kan bli avgörande för priset på kommande elbilar.",
+      "rubrik": "Fem minuter vid stolpen – superladdningen tar sig in i grannlandet",
+      "betyder": "BYD bygger sin så kallade Flash Charging på upp till 1 500 kW i Norge, med första stationen vid E6 norr om Oslo, och laddning från 10 till 70 procent ska ta omkring fem minuter. Sverige nämns inte än, och full effekt kräver någon av märkets nyaste modeller, men fler europeiska marknader ska följa under de kommande månaderna.",
       "kalla": "electrive",
-      "url": "https://www.electrive.com/2026/12/09/vw-board-divided-over-using-chinese-software-for-european-models/",
-      "datum": "2026-12-09"
+      "url": "https://www.electrive.com/2026/12/10/byd-brings-flash-charging-to-norway/",
+      "datum": "2026-12-10"
     },
     {
-      "rubrik": "Ska du skaffa laddbox? Kolla en sak innan nyår",
-      "betyder": "Laddboxar som installeras från 1 januari 2027 måste enligt EU:s regler klara kommunikationsstandarden ISO 15118-20, och enligt återförsäljaren Elbilsvaruhuset uppfyller flera populära modeller inte kravet. Den som köper en box nu men inte hinner få den installerad före årsskiftet bör kontrollera standarden för att slippa en dyr felinvestering – redan installerade boxar påverkas inte.",
+      "rubrik": "Elbilen var billigast nästan varje dag i år – utom i söder",
+      "betyder": "Enligt en genomgång från elbilshandlaren Carla var elbilen i snitt för landet billigare att köra än bensinbilen alla dagar i år utom en, och räknat på drivmedel sparade elbilsägaren drygt 10 000 kronor om året. I elområde 4 var elbilen dyrare sex dagar, så den som bor i södra Sverige får räkna med en något mindre besparing än i norr.",
       "kalla": "Allt om Elbil",
-      "url": "https://alltomelbil.se/nya-regler-for-laddboxar-till-elbilar-fran-arsskiftet/",
-      "datum": "2026-12-08"
+      "url": "https://alltomelbil.se/elbilen-billigare-att-kora-an-bensinbilen-utom-en-dag-i-ar/",
+      "datum": "2026-12-10"
     },
     {
-      "rubrik": "Gamla flaggskeppet finns kvar i lager – och kostar 150 000 mindre än arvtagaren",
-      "betyder": "BMW iX går inte längre att beställa, och de bilar som finns kvar i lager kostar från 899 700 kronor. Efterträdaren iX5 60 xDrive börjar på 1 049 900 kronor, så den som inte behöver den nya generationen kan spara drygt 150 000 kronor på en kvarvarande iX.",
-      "kalla": "Elbilen",
-      "url": "https://elbilen.se/nyheter/bmw-ix-pa-vag-ut-har-ar-eftertradaren/",
-      "datum": "2026-12-08"
+      "rubrik": "Europa köper elbil som aldrig förr – medan Kina tappar",
+      "betyder": "Enligt analysföretaget Benchmark såldes 550 000 laddbara bilar i Europa i november, 34 procent fler än för ett år sedan, medan försäljningen i Kina minskade. Ett växande utbud och hårdare konkurrens i Europa brukar pressa priserna, vilket kan gynna den som ska köpa ny eller begagnad elbil.",
+      "kalla": "Benchmark Mineral Intelligence",
+      "url": "https://source.benchmarkminerals.com/article/global-ev-sales-reach-2-26-million-units-in-november-2026",
+      "datum": "2026-12-10"
+    },
+    {
+      "rubrik": "Nyår med nya avgifter – körkortet och bilen blir dyrare",
+      "betyder": "Från 1 januari 2027 höjer Transportstyrelsen avgiften för nytt eller förnyat körkort från 375 till 450 kronor och den årliga vägtrafikregisteravgiften från 74 till 80 kronor per fordon. Tjänsten för att se vem som äger ett fordon via sms får också nytt nummer och kostar 49 öre per meddelande.",
+      "kalla": "Transportstyrelsen",
+      "url": "https://www.transportstyrelsen.se/sv/om-oss/pressrum/nyhetsarkiv/2026/klart-med-nya-avgifter-fran-2027",
+      "datum": "2026-11-27"
     }
   ]
 }
