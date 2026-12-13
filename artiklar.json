@@ -1,6 +1,29 @@
 {
   "artiklar": [
     {
+      "slug": "begagnattest-model-y-id4-xc40",
+      "rubrik": "Fynd eller fälla? Tre begagnade elbilar för 300 000",
+      "ingress": "Tesla Model Y, VW ID.4 och Volvo XC40 Recharge – Sveriges vanligaste elbilar, nu begagnade för runt 300 000 kronor. Sju ronder, batteritest och ekonomi krona för krona. Vinnaren är solklar. Men det smartaste köpet står kanske inte ens på begagnatlagret.",
+      "datum": "2026-12-13",
+      "publiceras": "2026-12-13 18:00",
+      "filmdatum": "2026-12-13",
+      "kategori": "Trippeltest",
+      "bild": "/img/artiklar/begagnattest-model-y-id4-xc40/hero.jpg",
+      "film": "xEy5yzm_Lwk",
+      "marken": [
+        "Tesla",
+        "Volkswagen",
+        "Volvo"
+      ],
+      "amnen": [
+        "elbil",
+        "begagnat",
+        "SUV",
+        "privatleasing",
+        "bilekonomi"
+      ]
+    },
+    {
       "slug": "nya-besiktningsregler-avgastest",
       "rubrik": "EU:s nya besiktningsregler – testet som kan fälla din gamla bil",
       "ingress": "I dag får en dieselbil av 400 anmärkning på avgaserna. Med en ny mätmetod kan det bli upp till en av 20. Nu skärper EU besiktningen – här är vad som ändras och vad det kan kosta.",
@@ -36,29 +59,6 @@
         "elbil",
         "Trollhättan",
         "auktion"
-      ]
-    },
-    {
-      "slug": "begagnattest-model-y-id4-xc40",
-      "rubrik": "Fynd eller fälla? Tre begagnade elbilar för 300 000",
-      "ingress": "Tesla Model Y, VW ID.4 och Volvo XC40 Recharge – Sveriges vanligaste elbilar, nu begagnade för runt 300 000 kronor. Sju ronder, batteritest och ekonomi krona för krona. Vinnaren är solklar. Men det smartaste köpet står kanske inte ens på begagnatlagret.",
-      "datum": "2026-12-13",
-      "publiceras": "2026-12-13 18:00",
-      "filmdatum": "2026-12-13",
-      "kategori": "Trippeltest",
-      "bild": "/img/artiklar/begagnattest-model-y-id4-xc40/hero.jpg",
-      "film": "xEy5yzm_Lwk",
-      "marken": [
-        "Tesla",
-        "Volkswagen",
-        "Volvo"
-      ],
-      "amnen": [
-        "elbil",
-        "begagnat",
-        "SUV",
-        "privatleasing",
-        "bilekonomi"
       ]
     },
     {
