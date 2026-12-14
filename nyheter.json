@@ -1,33 +1,33 @@
 {
-  "uppdaterad": "2026-12-11",
+  "uppdaterad": "2026-12-14",
   "nyheter": [
     {
-      "rubrik": "Fem minuter vid stolpen – superladdningen tar sig in i grannlandet",
-      "betyder": "BYD bygger sin så kallade Flash Charging på upp till 1 500 kW i Norge, med första stationen vid E6 norr om Oslo, och laddning från 10 till 70 procent ska ta omkring fem minuter. Sverige nämns inte än, och full effekt kräver någon av märkets nyaste modeller, men fler europeiska marknader ska följa under de kommande månaderna.",
+      "rubrik": "Krismejl från högsta ort – ”situationen är kritisk”",
+      "betyder": "Volvo Cars vd Håkan Samuelsson kallade enligt Reuters läget kritiskt i ett internt mejl och samlar personalen till möte i dag, och aktien föll till rekordlågt. Bolaget levererade 17 procent färre bilar under tre månader fram till november och skär i kostnaderna, så den som funderar på ny Volvo kan ha bättre förhandlingsläge – men även anledning att hålla koll på andrahandsvärdet.",
+      "kalla": "Reuters",
+      "url": "https://live.euronext.com/en/financial-news/volvo-cars-shares-fall-ceo-says-it-faces-critical-situation",
+      "datum": "2026-12-11"
+    },
+    {
+      "rubrik": "Comeback med 40 000 kronor lägre prislapp",
+      "betyder": "Renault Megane E-Tech säljs i Sverige igen, nu från 439 900 kronor – 40 000 kronor billigare än motsvarande version 2024 – med nytt LFP-batteri, upp till 500 km räckvidd enligt WLTP och snabbare laddning. Värmepump och backkamera ingår redan i grundversionen, vilket gör den till ett av de prisvärdare alternativen bland mellanstora elbilar.",
+      "kalla": "Elbilen",
+      "url": "https://elbilen.se/nyheter/renault-megane-e-tech-tillbaka-med-lagre-pris/",
+      "datum": "2026-12-11"
+    },
+    {
+      "rubrik": "Avgörande vecka för bensinbilens framtid efter 2035",
+      "betyder": "EU-parlamentet röstar i morgon och medlemsländerna försöker igen på onsdag att mjuka upp kravet på helt utsläppsfria nya bilar 2035 – förslagen ligger på 87,5 eller 90 procent minskning, vilket skulle tillåta laddhybrider och även vanliga förbränningsmotorer efter 2035. Inget är klart förrän parlament och ministerråd enats om en gemensam text, men beslutet kan påverka både bilutbudet och andrahandsvärdet på dagens bilar.",
       "kalla": "electrive",
-      "url": "https://www.electrive.com/2026/12/10/byd-brings-flash-charging-to-norway/",
+      "url": "https://www.electrive.com/2026/12/10/eu-states-postpone-decision-on-relaxing-combustion-engine-phase-out/",
       "datum": "2026-12-10"
     },
     {
-      "rubrik": "Elbilen var billigast nästan varje dag i år – utom i söder",
-      "betyder": "Enligt en genomgång från elbilshandlaren Carla var elbilen i snitt för landet billigare att köra än bensinbilen alla dagar i år utom en, och räknat på drivmedel sparade elbilsägaren drygt 10 000 kronor om året. I elområde 4 var elbilen dyrare sex dagar, så den som bor i södra Sverige får räkna med en något mindre besparing än i norr.",
-      "kalla": "Allt om Elbil",
-      "url": "https://alltomelbil.se/elbilen-billigare-att-kora-an-bensinbilen-utom-en-dag-i-ar/",
-      "datum": "2026-12-10"
-    },
-    {
-      "rubrik": "Europa köper elbil som aldrig förr – medan Kina tappar",
-      "betyder": "Enligt analysföretaget Benchmark såldes 550 000 laddbara bilar i Europa i november, 34 procent fler än för ett år sedan, medan försäljningen i Kina minskade. Ett växande utbud och hårdare konkurrens i Europa brukar pressa priserna, vilket kan gynna den som ska köpa ny eller begagnad elbil.",
-      "kalla": "Benchmark Mineral Intelligence",
-      "url": "https://source.benchmarkminerals.com/article/global-ev-sales-reach-2-26-million-units-in-november-2026",
-      "datum": "2026-12-10"
-    },
-    {
-      "rubrik": "Nyår med nya avgifter – körkortet och bilen blir dyrare",
-      "betyder": "Från 1 januari 2027 höjer Transportstyrelsen avgiften för nytt eller förnyat körkort från 375 till 450 kronor och den årliga vägtrafikregisteravgiften från 74 till 80 kronor per fordon. Tjänsten för att se vem som äger ett fordon via sms får också nytt nummer och kostar 49 öre per meddelande.",
-      "kalla": "Transportstyrelsen",
-      "url": "https://www.transportstyrelsen.se/sv/om-oss/pressrum/nyhetsarkiv/2026/klart-med-nya-avgifter-fran-2027",
-      "datum": "2026-11-27"
+      "rubrik": "Billigaste versionen missar femte stjärnan",
+      "betyder": "I årets sista krocktest från Euro NCAP fick Dacia Striker bara tre stjärnor, främst för brister i aktiv säkerhet, och VW ID. Polo får fem stjärnor först i dyrare utföranden – grundversionen stannar på fyra. Den som väljer billigaste utrustningsnivån bör alltså kontrollera vilken säkerhetsutrustning som ingår, medan flera kinesiska modeller som Geely Monjaro och BYD Atto 2 DM-i fick fem stjärnor.",
+      "kalla": "auto motor und sport",
+      "url": "https://www.auto-motor-und-sport.de/verkehr/euroncap-crashtest-dacia-striker-patzt-id-polo-schwaechelt/",
+      "datum": "2026-12-09"
     }
   ]
 }
