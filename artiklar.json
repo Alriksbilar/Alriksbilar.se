@@ -1,6 +1,26 @@
 {
   "artiklar": [
     {
+      "slug": "varsagod-hakan-volvo-konsulter",
+      "rubrik": "”Varsågod, Håkan” – Volvos konsultstopp kan bli dyrt för Sverige",
+      "ingress": "Inga nya varsel – det var dagens lugnande besked från Volvo Cars. Men bakom det döljer sig ett mål som kan förändra hur och var Volvos bilar tas fram.",
+      "datum": "2026-12-14",
+      "kategori": "Krönika",
+      "bild": "/img/artiklar/varsagod-hakan-volvo-konsulter/hero.jpg",
+      "marken": [
+        "Volvo",
+        "Geely"
+      ],
+      "amnen": [
+        "konsulter",
+        "Kina",
+        "utveckling",
+        "jobb",
+        "Göteborg",
+        "EX60"
+      ]
+    },
+    {
       "slug": "nissan-skyline-japan",
       "rubrik": "Nya Skyline får V6, bakhjulsdrift och manuell låda",
       "ingress": "Nissan har visat de första bilderna på den 14:e generationen Skyline, den första helt nya på 13 år. Designen lånar öppet från klassikerna Hakosuka och Kenmeri – men effekt och pris är fortfarande hemliga.",
