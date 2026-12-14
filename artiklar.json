@@ -1,6 +1,25 @@
 {
   "artiklar": [
     {
+      "slug": "nissan-skyline-japan",
+      "rubrik": "Nya Skyline får V6, bakhjulsdrift och manuell låda",
+      "ingress": "Nissan har visat de första bilderna på den 14:e generationen Skyline, den första helt nya på 13 år. Designen lånar öppet från klassikerna Hakosuka och Kenmeri – men effekt och pris är fortfarande hemliga.",
+      "datum": "2026-12-14",
+      "kategori": "Veckans nya bil",
+      "bild": "/img/artiklar/nissan-skyline-japan/hero.jpg",
+      "marken": [
+        "Nissan"
+      ],
+      "amnen": [
+        "Japan",
+        "sportbil",
+        "sedan",
+        "manuell växellåda",
+        "GT-R",
+        "klassiker"
+      ]
+    },
+    {
       "slug": "begagnattest-model-y-id4-xc40",
       "rubrik": "Fynd eller fälla? Tre begagnade elbilar för 300 000",
       "ingress": "Tesla Model Y, VW ID.4 och Volvo XC40 Recharge – Sveriges vanligaste elbilar, nu begagnade för runt 300 000 kronor. Sju ronder, batteritest och ekonomi krona för krona. Vinnaren är solklar. Men det smartaste köpet står kanske inte ens på begagnatlagret.",
