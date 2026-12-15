@@ -1,6 +1,23 @@
 {
   "artiklar": [
     {
+      "slug": "vinterboter-skrapa-rutan",
+      "rubrik": "Fem minuter med skrapan – eller fyra månader utan körkort",
+      "ingress": "Polisen tar körkort på plats från bilister som bara skrapat halva rutan. Notan kan landa på 40 000 kronor – och det är inte ens den dyraste delen av straffet.",
+      "datum": "2026-12-15",
+      "kategori": "Nyhet",
+      "bild": "/img/artiklar/vinterboter-skrapa-rutan/hero.jpg",
+      "marken": [],
+      "amnen": [
+        "vinter",
+        "böter",
+        "körkort",
+        "trafiksäkerhet",
+        "bilekonomi",
+        "vinterdäck"
+      ]
+    },
+    {
       "slug": "varsagod-hakan-volvo-konsulter",
       "rubrik": "”Varsågod, Håkan” – Volvos konsultstopp kan bli dyrt för Sverige",
       "ingress": "Inga nya varsel – det var dagens lugnande besked från Volvo Cars. Men bakom det döljer sig ett mål som kan förändra hur och var Volvos bilar tas fram.",

@@ -1,9 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://alriksbilar.se/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://alriksbilar.se/artiklar/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://alriksbilar.se/privatleasing/</loc><lastmod>2026-12-14</lastmod></url>
-  <url><loc>https://alriksbilar.se/bilkostnad/</loc><lastmod>2026-12-14</lastmod></url>
+  <url><loc>https://alriksbilar.se/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://alriksbilar.se/artiklar/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://alriksbilar.se/privatleasing/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://alriksbilar.se/bilkostnad/</loc><lastmod>2026-12-15</lastmod></url>
+  <url><loc>https://alriksbilar.se/artiklar/vinterboter-skrapa-rutan/</loc><lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://alriksbilar.se/img/artiklar/vinterboter-skrapa-rutan/hero.jpg</image:loc></image:image></url>
   <url><loc>https://alriksbilar.se/artiklar/varsagod-hakan-volvo-konsulter/</loc><lastmod>2026-12-14</lastmod>
     <image:image><image:loc>https://alriksbilar.se/img/artiklar/varsagod-hakan-volvo-konsulter/hero.jpg</image:loc></image:image></url>
   <url><loc>https://alriksbilar.se/artiklar/nissan-skyline-japan/</loc><lastmod>2026-12-14</lastmod>
