@@ -945,7 +945,16 @@ let eng = [];
 async function laddaFilmer(){
   let data;
   try { const r = await fetch('/api/videos'); if (!r.ok) throw 0; data = await r.json(); if (!data.svenska?.length) throw 0; }
-  catch { data = await fetch('videos.json').then(r => r.json()); }
+  catch {
+    // YouTube krånglar: rör inte toppfilmen och "Fler filmer" – de är redan inbyggda i sidan vid publiceringen.
+    // videos.json används bara som arkiv till "Slumpad film", aldrig som senaste film.
+    const extra = await fetch('videos.json').then(r => r.json()).then(d => d.svenska || []).catch(() => []);
+    alla = [...document.querySelectorAll('#films .film')].map(b => ({ id: b.dataset.id, titel: b.querySelector('.t')?.textContent || '', datum: b.querySelector('.dt time')?.getAttribute('datetime') || '' }));
+    arkiv = extra.filter(v => !alla.some(x => x.id === v.id));
+    document.getElementById('poster').onclick = () => { if (current) playInHero(current); else { const id = (document.getElementById('posterImg').src.match(/vi\/([^/]+)\//) || [])[1]; if (id) playInHero({ id, titel: document.getElementById('nowTitle').textContent, datum: '' }); } };
+    kopplaBrevPuff(); slumpaArkiv(); bind();
+    return;
+  }
   alla = data.svenska; eng = data.english || [];
   // Arkivet: filmer utanför de sju senaste + äldre klassiker från videos.json
   try {
