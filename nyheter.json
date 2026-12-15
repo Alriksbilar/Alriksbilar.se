@@ -1,33 +1,33 @@
 {
-  "uppdaterad": "2026-12-14",
+  "uppdaterad": "2026-12-15",
   "nyheter": [
     {
-      "rubrik": "Krismejl från högsta ort – ”situationen är kritisk”",
-      "betyder": "Volvo Cars vd Håkan Samuelsson kallade enligt Reuters läget kritiskt i ett internt mejl och samlar personalen till möte i dag, och aktien föll till rekordlågt. Bolaget levererade 17 procent färre bilar under tre månader fram till november och skär i kostnaderna, så den som funderar på ny Volvo kan ha bättre förhandlingsläge – men även anledning att hålla koll på andrahandsvärdet.",
-      "kalla": "Reuters",
-      "url": "https://live.euronext.com/en/financial-news/volvo-cars-shares-fall-ceo-says-it-faces-critical-situation",
-      "datum": "2026-12-11"
+      "rubrik": "Femte sänkningen på två veckor – men ett orosmoln hänger kvar",
+      "betyder": "Bensin och diesel sänktes med 25 öre litern på måndagen till 18,09 respektive 22,09 kronor, och diesel ligger nu 1,55 kronor under månadens toppnotering. En full tank på 60 liter diesel blir därmed 15 kronor billigare, men från 2028 väntar EU:s nya utsläppshandel för drivmedel, som enligt Carups räkneexempel kan göra diesel över 7 kronor dyrare per liter.",
+      "kalla": "Carup",
+      "url": "https://carup.se/just-nu-branslepriset-andrat-direkt-efter-helgen-2/",
+      "datum": "2026-12-14"
     },
     {
-      "rubrik": "Comeback med 40 000 kronor lägre prislapp",
-      "betyder": "Renault Megane E-Tech säljs i Sverige igen, nu från 439 900 kronor – 40 000 kronor billigare än motsvarande version 2024 – med nytt LFP-batteri, upp till 500 km räckvidd enligt WLTP och snabbare laddning. Värmepump och backkamera ingår redan i grundversionen, vilket gör den till ett av de prisvärdare alternativen bland mellanstora elbilar.",
-      "kalla": "Elbilen",
-      "url": "https://elbilen.se/nyheter/renault-megane-e-tech-tillbaka-med-lagre-pris/",
-      "datum": "2026-12-11"
-    },
-    {
-      "rubrik": "Avgörande vecka för bensinbilens framtid efter 2035",
-      "betyder": "EU-parlamentet röstar i morgon och medlemsländerna försöker igen på onsdag att mjuka upp kravet på helt utsläppsfria nya bilar 2035 – förslagen ligger på 87,5 eller 90 procent minskning, vilket skulle tillåta laddhybrider och även vanliga förbränningsmotorer efter 2035. Inget är klart förrän parlament och ministerråd enats om en gemensam text, men beslutet kan påverka både bilutbudet och andrahandsvärdet på dagens bilar.",
+      "rubrik": "Tre minuter som kan avslöja batteriets skick",
+      "betyder": "Forskare på Chalmers har tagit fram en metod som med korta strömpulser uppskattar hur mycket kapacitet en begagnad battericell har kvar – med under 2 procents avvikelse i tester på 673 celler och utan att känna till cellens historik. Än så länge gäller det enskilda celler och inte hela batteripaket, men på sikt kan snabba och billiga batteritester göra det tryggare att köpa begagnad elbil och ge säljaren betalt för ett friskt batteri.",
       "kalla": "electrive",
-      "url": "https://www.electrive.com/2026/12/10/eu-states-postpone-decision-on-relaxing-combustion-engine-phase-out/",
-      "datum": "2026-12-10"
+      "url": "https://www.electrive.com/2026/12/14/residual-capacity-of-battery-cells-researchers-develop-3-minute-rapid-test/",
+      "datum": "2026-12-14"
     },
     {
-      "rubrik": "Billigaste versionen missar femte stjärnan",
-      "betyder": "I årets sista krocktest från Euro NCAP fick Dacia Striker bara tre stjärnor, främst för brister i aktiv säkerhet, och VW ID. Polo får fem stjärnor först i dyrare utföranden – grundversionen stannar på fyra. Den som väljer billigaste utrustningsnivån bör alltså kontrollera vilken säkerhetsutrustning som ingår, medan flera kinesiska modeller som Geely Monjaro och BYD Atto 2 DM-i fick fem stjärnor.",
-      "kalla": "auto motor und sport",
-      "url": "https://www.auto-motor-und-sport.de/verkehr/euroncap-crashtest-dacia-striker-patzt-id-polo-schwaechelt/",
-      "datum": "2026-12-09"
+      "rubrik": "Inga nya varsel efter krismötet – nu får konsulterna gå",
+      "betyder": "Volvo Cars planerar enligt bolaget inga nya varsel utöver de 2 000 svenska tjänster som drogs in i oktober, men sparpaketet räcker inte och konsultuppdrag ses nu över. Försäljningen föll 17 procent under september–november, samtidigt som elbilarna ökade med 28 procent till 37 procent av volymen. För köpare kan ett bolag som behöver sälja fler bilar betyda bättre läge att förhandla om pris.",
+      "kalla": "Elbilen",
+      "url": "https://elbilen.se/nyheter/efter-krismotet-hos-volvo-cars-inga-nya-varsel-bland-de-anstallda/",
+      "datum": "2026-12-14"
+    },
+    {
+      "rubrik": "Tappar en tredjedel – svarar med vinge och lidar",
+      "betyder": "Geelyägda Lynk & Co, som även säljs i Sverige, levererade 173 517 bilar under januari–oktober, 32,6 procent färre än året innan, och förbereder nu märkets första serietillverkade prestanda-SUV till nästa år. Det är oklart om den kommer till Europa, men för den som äger eller funderar på en Lynk & Co är märkets utveckling värd att följa, eftersom den kan påverka andrahandsvärdet.",
+      "kalla": "CarNewsChina",
+      "url": "https://carnewschina.com/2026/12/14/geelys-lynk-co-to-launch-the-xiaomi-yu7-rival-amid-sales-decline/",
+      "datum": "2026-12-14"
     }
   ]
 }
