@@ -78,6 +78,14 @@ const butik = () => getStore({ name: "kanal", consistency: "strong" });
 const lasSparad = async () => { try { return await butik().get(SPARAD, { type: "json" }); } catch { return null; } };
 const spara = async body => { try { await butik().setJSON(SPARAD, body); } catch {} };
 
+async function kanalCache() {
+  try {
+    const d = await butik().get("data", { type: "json" });
+    return (d?.filmer || []).filter(v => !v.shorts).map(({ id, titel, datum }) => ({ id, titel, datum }))
+      .sort((a, b) => (b.datum || "").localeCompare(a.datum || "")).slice(0, 15);
+  } catch { return []; }
+}
+
 export default async () => {
   // Kanalflödet har bara de 15 senaste uppladdningarna – shorts inräknade. Spellistan "UULF…"
   // innehåller enbart långa filmer, så den ger 15 senaste riktiga filmer oavsett hur många shorts som läggs upp.
@@ -93,6 +101,7 @@ export default async () => {
   };
   const svFilmer = filmer(sv, svLang), enFilmer = filmer(en, enLang);
   const start = await premiarer([...svFilmer.slice(0, 5), ...enFilmer.slice(0, 5)].map(v => v.id)).catch(() => ({}));
+  let reserv;
   let body = {
     kalla: "youtube",
     svenska: ordnaPremiarer(svFilmer, start),
@@ -106,6 +115,9 @@ export default async () => {
     await spara(body);
   } else if (sparad?.svenska?.length) {
     body = { ...sparad, kalla: "sparad" };
+  } else if ((reserv = await kanalCache()).length) {
+    // Sista utvägen: kanalens filmlista från YouTube Data API, som topplistorna redan sparar (högst 6 timmar gammal).
+    body = { kalla: "kanal", svenska: reserv, english: body.english, shorts: [] };
   } else {
     // Inget att visa: svara med fel som inte cachas – sidan behåller då filmerna som redan står i HTML:en.
     return new Response(JSON.stringify({ kalla: "fel", svenska: [], english: [] }), {

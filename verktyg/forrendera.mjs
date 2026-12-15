@@ -45,7 +45,7 @@ function visaElement(html, id) {
 }
 
 // Senaste långa filmerna från YouTube (spellistan UULF… innehåller bara långa filmer, inga shorts)
-async function filmer() {
+async function filmerRss() {
   try {
     const ctrl = AbortSignal.timeout(8000);
     const r = await fetch(`https://www.youtube.com/feeds/videos.xml?playlist_id=UULF${KANAL.slice(2)}`, { signal: ctrl });
@@ -57,6 +57,16 @@ async function filmer() {
       datum: ((e.match(/<published>(.*?)<\/published>/) || [])[1] || "").slice(0, 10),
     })).filter(v => v.id).sort((a, b) => b.datum.localeCompare(a.datum));
   } catch { return []; }
+}
+
+// YouTubes RSS krånglar ibland. Försök två gånger, och fråga annars sajtens egen /api/videos (som har reservlistor).
+async function filmer() {
+  for (let i = 0; i < 2; i++) { const f = await filmerRss(); if (f.length) return f; }
+  try {
+    const r = await fetch("https://alriksbilar.se/api/videos", { signal: AbortSignal.timeout(10000) });
+    if (r.ok) { const d = await r.json(); if (d.svenska?.length) return d.svenska; }
+  } catch {}
+  return [];
 }
 
 const filmKort = v => `<button class="film" data-id="${esc(v.id)}">

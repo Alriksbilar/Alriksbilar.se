@@ -944,7 +944,8 @@ function bind(){
 let eng = [];
 async function laddaFilmer(){
   let data;
-  try { const r = await fetch('/api/videos'); if (!r.ok) throw 0; data = await r.json(); if (!data.svenska?.length) throw 0; }
+  const hamtaApi = async () => { const r = await fetch('/api/videos'); if (!r.ok) throw 0; const d = await r.json(); if (!d.svenska?.length) throw 0; return d; };
+  try { data = await hamtaApi().catch(() => new Promise(ok => setTimeout(ok, 2500)).then(hamtaApi)); }
   catch {
     // YouTube krånglar: rör inte toppfilmen och "Fler filmer" – de är redan inbyggda i sidan vid publiceringen.
     // videos.json används bara som arkiv till "Slumpad film", aldrig som senaste film.
