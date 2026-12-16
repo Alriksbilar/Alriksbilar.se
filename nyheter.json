@@ -1,33 +1,26 @@
 {
-  "uppdaterad": "2026-12-15",
+  "uppdaterad": "2026-12-16",
   "nyheter": [
     {
-      "rubrik": "Femte sänkningen på två veckor – men ett orosmoln hänger kvar",
-      "betyder": "Bensin och diesel sänktes med 25 öre litern på måndagen till 18,09 respektive 22,09 kronor, och diesel ligger nu 1,55 kronor under månadens toppnotering. En full tank på 60 liter diesel blir därmed 15 kronor billigare, men från 2028 väntar EU:s nya utsläppshandel för drivmedel, som enligt Carups räkneexempel kan göra diesel över 7 kronor dyrare per liter.",
-      "kalla": "Carup",
-      "url": "https://carup.se/just-nu-branslepriset-andrat-direkt-efter-helgen-2/",
-      "datum": "2026-12-14"
-    },
-    {
-      "rubrik": "Tre minuter som kan avslöja batteriets skick",
-      "betyder": "Forskare på Chalmers har tagit fram en metod som med korta strömpulser uppskattar hur mycket kapacitet en begagnad battericell har kvar – med under 2 procents avvikelse i tester på 673 celler och utan att känna till cellens historik. Än så länge gäller det enskilda celler och inte hela batteripaket, men på sikt kan snabba och billiga batteritester göra det tryggare att köpa begagnad elbil och ge säljaren betalt för ett friskt batteri.",
+      "rubrik": "Rattstödet som Sverige tvekade inför får grönt ljus i hela EU",
+      "betyder": "En kvalificerad majoritet av EU-länderna har röstat för att Teslas förarstöd Assisted Driving, tidigare kallat FSD (Supervised), ska godkännas i hela unionen. Kommissionen måste fatta ett formellt beslut först, och det är ett abonnemang – i Italien kostar det 99 euro i månaden – så för svenska Teslaägare blir frågan om funktionen är värd en löpande månadskostnad.",
       "kalla": "electrive",
-      "url": "https://www.electrive.com/2026/12/14/residual-capacity-of-battery-cells-researchers-develop-3-minute-rapid-test/",
-      "datum": "2026-12-14"
+      "url": "https://www.electrive.com/2026/12/15/tesla-assisted-driving-set-to-gain-eu-wide-approval/",
+      "datum": "2026-12-15"
     },
     {
-      "rubrik": "Inga nya varsel efter krismötet – nu får konsulterna gå",
-      "betyder": "Volvo Cars planerar enligt bolaget inga nya varsel utöver de 2 000 svenska tjänster som drogs in i oktober, men sparpaketet räcker inte och konsultuppdrag ses nu över. Försäljningen föll 17 procent under september–november, samtidigt som elbilarna ökade med 28 procent till 37 procent av volymen. För köpare kan ett bolag som behöver sälja fler bilar betyda bättre läge att förhandla om pris.",
-      "kalla": "Elbilen",
-      "url": "https://elbilen.se/nyheter/efter-krismotet-hos-volvo-cars-inga-nya-varsel-bland-de-anstallda/",
-      "datum": "2026-12-14"
+      "rubrik": "Förbränningsmotorn får leva vidare efter 2035 – om huvudstäderna vill",
+      "betyder": "EU-parlamentet röstade 363 mot 189 för att sänka kravet för 2035 till 87,5 procent lägre koldioxidutsläpp än 2021, i stället för helt utsläppsfria nya bilar. Det slutliga beskedet kräver förhandlingar med medlemsländerna, men på sikt kan det betyda att bensin- och hybridbilar finns kvar i nybilshallarna – och att de inte tappar lika mycket i andrahandsvärde som många befarat.",
+      "kalla": "Euronews",
+      "url": "https://www.euronews.com/2026/12/15/meps-vote-to-scrap-eus-2035-combustion-engine-ban",
+      "datum": "2026-12-15"
     },
     {
-      "rubrik": "Tappar en tredjedel – svarar med vinge och lidar",
-      "betyder": "Geelyägda Lynk & Co, som även säljs i Sverige, levererade 173 517 bilar under januari–oktober, 32,6 procent färre än året innan, och förbereder nu märkets första serietillverkade prestanda-SUV till nästa år. Det är oklart om den kommer till Europa, men för den som äger eller funderar på en Lynk & Co är märkets utveckling värd att följa, eftersom den kan påverka andrahandsvärdet.",
-      "kalla": "CarNewsChina",
-      "url": "https://carnewschina.com/2026/12/14/geelys-lynk-co-to-launch-the-xiaomi-yu7-rival-amid-sales-decline/",
-      "datum": "2026-12-14"
+      "rubrik": "”Hundratals fel” bromsar den viktigaste nya bilen från Torslanda",
+      "betyder": "Produktionen av Volvo EX60 försenas av störningar i den nya batterimonteringen, där cellerna byggs direkt in i bilens kaross, och felen åtgärdas nu ett i taget. Den som har beställt en EX60 kan få vänta längre på leverans, och den som köper en bil tidigt i produktionen gör klokt i att kontrollera vad garantin täcker.",
+      "kalla": "Allt om Elbil",
+      "url": "https://alltomelbil.se/volvo-ska-fa-fart-pa-nya-elbilen-felen-atgardas-ett-efter-ett/",
+      "datum": "2026-12-15"
     }
   ]
 }
