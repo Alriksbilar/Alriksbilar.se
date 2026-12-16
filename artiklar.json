@@ -1,6 +1,27 @@
 {
   "artiklar": [
     {
+      "slug": "volvo-geely-fabriker",
+      "rubrik": "Kassan nästan tom – nu kan Volvo sälja två fabriker till ägaren",
+      "ingress": "Volvo Cars bekräftar att bolaget förhandlar med ägaren Geely om fabrikerna i Gent och Chengdu. På nio månader har nettokassan krympt från 26,9 miljarder till 1 miljard kronor.",
+      "datum": "2026-12-16",
+      "kategori": "Nyhet",
+      "bild": "/img/artiklar/volvo-geely-fabriker/hero.jpg",
+      "marken": [
+        "Volvo",
+        "Geely"
+      ],
+      "amnen": [
+        "fabriker",
+        "Kina",
+        "Belgien",
+        "bilekonomi",
+        "EX60",
+        "Saab",
+        "jobb"
+      ]
+    },
+    {
       "slug": "vinterboter-skrapa-rutan",
       "rubrik": "Fem minuter med skrapan – eller fyra månader utan körkort",
       "ingress": "Polisen tar körkort på plats från bilister som bara skrapat halva rutan. Notan kan landa på 40 000 kronor – och det är inte ens den dyraste delen av straffet.",
