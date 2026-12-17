@@ -1,6 +1,26 @@
 {
   "artiklar": [
     {
+      "slug": "tesla-model-y-privatleasing-2995",
+      "rubrik": "Privatleasa en ny Tesla från 2 995! Men klockan tickar …",
+      "ingress": "Tesla har sänkt privatleasingen på Model Y kraftigt – den fyrhjulsdrivna versionen med nästan tusen kronor i månaden. Men erbjudandet har ett bäst före-datum, och alla hinner inte.",
+      "datum": "2026-12-18",
+      "kategori": "Nyhet",
+      "bild": "/img/artiklar/tesla-model-y-privatleasing-2995/hero.jpg",
+      "marken": [
+        "Tesla"
+      ],
+      "amnen": [
+        "privatleasing",
+        "elbil",
+        "bilekonomi",
+        "FSD",
+        "Tesla Assisterad körning",
+        "SUV"
+      ],
+      "avdelning": "Plånboken"
+    },
+    {
       "slug": "guiden-till-andrahandsvarden",
       "rubrik": "Superguide till bästa och sämsta andrahandsvärdet",
       "ingress": "Det är inte bensinen. Inte försäkringen. Inte servicen. Bilens största kostnad är värdeminskningen – och den märks först när du säljer. Statistikdoktorn Karl ”Kalle” Wahlin på KVDBIL reder ut vilka bilar som tappar minst, vilka som rasar och när det lönar sig att slå till.",
