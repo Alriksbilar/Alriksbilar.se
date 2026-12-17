@@ -1,6 +1,26 @@
 {
   "artiklar": [
     {
+      "slug": "emily-gt-budgivning-prototyper",
+      "rubrik": "Högsta budet: 150 000 kronor för Saabs sista elbil – som ingen får köra på väg",
+      "ingress": "Två prototyper och en testbil har lyfts ut ur försäljningen av hela Emily GT-projektet och klubbas nu en och en. Budgivningen pågår till måndag 21 december – och än så länge ligger buden långt under priset på en ny elbil.",
+      "datum": "2026-12-17",
+      "kategori": "Nyhet",
+      "bild": "/img/artiklar/emily-gt-budgivning-prototyper/hero.jpg",
+      "marken": [
+        "Nevs",
+        "Saab"
+      ],
+      "amnen": [
+        "Emily GT",
+        "auktion",
+        "Trollhättan",
+        "elbil",
+        "prototyp",
+        "bilekonomi"
+      ]
+    },
+    {
       "slug": "volvo-geely-fabriker",
       "rubrik": "Kassan nästan tom – nu kan Volvo sälja två fabriker till ägaren",
       "ingress": "Volvo Cars bekräftar att bolaget förhandlar med ägaren Geely om fabrikerna i Gent och Chengdu. På nio månader har nettokassan krympt från 26,9 miljarder till 1 miljard kronor.",

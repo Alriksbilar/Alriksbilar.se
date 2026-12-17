@@ -1,9 +1,22 @@
 {
-  "id": "2026-11-22-knappar-skarm",
-  "fraga": "Bilarna får allt mer teknik och större skärmar. Vad vill du helst ha i din nästa bil?",
+  "id": "2026-12-18-ex60-vanta",
+  "fraga": "Skulle du vänta i ett år på en Volvo EX60, eller köpa en Polestar 4 SUV, Tesla Model Y eller BMW iX3?",
   "alternativ": [
-    {"kort": "Knappar", "text": "Riktiga knappar och vred"},
-    {"kort": "Pekskärm", "text": "En jättestor pekskärm"},
-    {"kort": "Röststyrning", "text": "Röststyrning – jag vill bara prata med bilen"}
+    {
+      "kort": "EX60",
+      "text": "Jag väntar ett år på en Volvo EX60"
+    },
+    {
+      "kort": "Polestar",
+      "text": "Polestar 4 SUV"
+    },
+    {
+      "kort": "Tesla",
+      "text": "Tesla Model Y"
+    },
+    {
+      "kort": "BMW",
+      "text": "BMW iX3"
+    }
   ]
 }
