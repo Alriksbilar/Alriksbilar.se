@@ -1,26 +1,33 @@
 {
-  "uppdaterad": "2026-12-16",
+  "uppdaterad": "2026-12-17",
   "nyheter": [
     {
-      "rubrik": "Rattstödet som Sverige tvekade inför får grönt ljus i hela EU",
-      "betyder": "En kvalificerad majoritet av EU-länderna har röstat för att Teslas förarstöd Assisted Driving, tidigare kallat FSD (Supervised), ska godkännas i hela unionen. Kommissionen måste fatta ett formellt beslut först, och det är ett abonnemang – i Italien kostar det 99 euro i månaden – så för svenska Teslaägare blir frågan om funktionen är värd en löpande månadskostnad.",
-      "kalla": "electrive",
-      "url": "https://www.electrive.com/2026/12/15/tesla-assisted-driving-set-to-gain-eu-wide-approval/",
-      "datum": "2026-12-15"
+      "rubrik": "Familjesuven som laddar 10–80 procent på 22 minuter – och kostar nästan en miljon",
+      "betyder": "Den eldrivna Mercedes-AMG GLC 53 får 680 hästkrafter, ett 94 kWh-batteri, upp till 62 mils räckvidd och laddning med upp till 330 kW. Svenskt pris är inte klart, men i Tyskland börjar den på 87 346 euro, omkring 980 000 kronor, så det här är en bil för få plånböcker – men tekniken brukar så småningom sippra ned till billigare modeller.",
+      "kalla": "Elbilen",
+      "url": "https://elbilen.se/nyheter/mercedes-amg-glc-53-far-680-hastkrafter-och-62-mils-rackvidd/",
+      "datum": "2026-12-16"
     },
     {
-      "rubrik": "Pengarna tryter – nu kan två fabriker byta händer inom familjen",
-      "betyder": "Volvo Cars bekräftar att bolaget förhandlar med ägaren Geely om fabrikerna i Gent och Chengdu, men inget avtal är klart. Uppgifter i Dagens Industri om att affären kan ge flera miljarder kronor kommer från anonyma källor. Bakgrunden är att nettokassan krympt från 26,9 miljarder till 1 miljard kronor på nio månader, och ett bolag som behöver pengar behöver också sälja bilar, vilket kan ge köpare bättre läge att förhandla om priset.",
-      "kalla": "Volvo Cars",
-      "url": "https://www.volvocars.com/intl/media/press-releases/BB59C70E5DE3232F/",
-      "datum": "2026-12-15"
+      "rubrik": "Den söta småbilen som bara fick två stjärnor i krocktestet",
+      "betyder": "Euro NCAP gav nya Renault Twingo två stjärnor, främst för att den bara har de förarstöd som lagen kräver och saknar bland annat adaptiv farthållare och skydd mot dörröppning i cykeltrafik. VW ID.Cross och Škoda Epiq fick fyra stjärnor som standard och fem med ett tillvalspaket – den som köper billig småbil bör alltså räkna in vad säkerhetstillvalen kostar.",
+      "kalla": "Euro NCAP",
+      "url": "https://news.euroncap.com/safercars/latest-news/style-over-substance--renault-twingo-surprises-with-two-stars-and-audi-a2-e-tron-shines-in-euro-ncap/s/cd02dd4e-0e6d-4fae-a120-2a51ba4a27b1",
+      "datum": "2026-12-16"
     },
     {
-      "rubrik": "Förbränningsmotorn får leva vidare efter 2035 – om huvudstäderna vill",
-      "betyder": "EU-parlamentet röstade 363 mot 189 för att sänka kravet för 2035 till 87,5 procent lägre koldioxidutsläpp än 2021, i stället för helt utsläppsfria nya bilar. Det slutliga beskedet kräver förhandlingar med medlemsländerna, men på sikt kan det betyda att bensin- och hybridbilar finns kvar i nybilshallarna – och att de inte tappar lika mycket i andrahandsvärde som många befarat.",
-      "kalla": "Euronews",
-      "url": "https://www.euronews.com/2026/12/15/meps-vote-to-scrap-eus-2035-combustion-engine-ban",
-      "datum": "2026-12-15"
+      "rubrik": "Laddaren som ska skydda batteriet med hjälp av AI",
+      "betyder": "Geely säger att ett nytt AI-styrt laddsystem, som håller batteriets temperatur nere vid ultrasnabb laddning, kan ge upp till 20 procent längre batterilivslängd. Systemet finns än så länge bara i Kina, men för ägare av märken som Lynk & Co och Zeekr är ett batteri som åldras långsammare i slutändan en fråga om bilens andrahandsvärde.",
+      "kalla": "CarNewsChina",
+      "url": "https://carnewschina.com/2026/12/16/geely-comments-on-use-of-ai-for-charging-electric-cars/",
+      "datum": "2026-12-16"
+    },
+    {
+      "rubrik": "Kinesisk mjukvara kan hamna i europeiska Volkswagen",
+      "betyder": "Enligt en källa till Reuters undersöker Volkswagen om mjukvaran från bolagets kinesiska bilar kan anpassas för vissa befintliga modeller i Europa, för att sänka kostnaderna och på sikt kunna importera bilar från Kina, Indien eller Sydamerika. Billigare tillverkning kan pressa priserna, men inget beslut är fattat.",
+      "kalla": "Reuters",
+      "url": "https://www.reuters.com/business/autos-transportation/volkswagen-plans-adjust-its-china-made-car-software-european-market-source-says-2026-12-16/",
+      "datum": "2026-12-16"
     }
   ]
 }
