@@ -1,8 +1,8 @@
 {
-  "info": "Plånboken (/planboken/). Läses via /api/innehall/planboken – ändringar här syns utan ny publicering. huvudsponsor = null betyder ingen sponsor (då visas en diskret partnerplats). amnesrutor visas i artiklar vars 'amnen' matchar. Länkar till sponsorer går via /api/klick?till=<id> så att klicken räknas. spellista = länk till YouTube-spellistan (fylls i när Alrik skickat länken).",
+  "info": "Plånboken (/planboken/). Läses via /api/innehall/planboken – ändringar här syns utan ny publicering. huvudsponsor = null betyder ingen sponsor (då visas en diskret partnerplats). amnesrutor visas i artiklar vars 'amnen' matchar. Länkar till sponsorer går via /api/klick?till=<id> så att klicken räknas. spellista = länk till YouTube-spellistan.",
   "huvudsponsor": null,
   "amnesrutor": [],
-  "spellista": "",
+  "spellista": "https://www.youtube.com/playlist?list=PLGVYcJEcF8OFHehkzn_bRyrA6Zoge-OhF",
   "filmer": [
     {
       "id": "xEy5yzm_Lwk",
