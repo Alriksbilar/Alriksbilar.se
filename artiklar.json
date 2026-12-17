@@ -1,6 +1,28 @@
 {
   "artiklar": [
     {
+      "slug": "guiden-till-andrahandsvarden",
+      "rubrik": "Superguide till bästa och sämsta andrahandsvärdet",
+      "ingress": "Det är inte bensinen. Inte försäkringen. Inte servicen. Bilens största kostnad är värdeminskningen – och den märks först när du säljer. Statistikdoktorn Karl ”Kalle” Wahlin på KVDBIL reder ut vilka bilar som tappar minst, vilka som rasar och när det lönar sig att slå till.",
+      "datum": "2026-12-18",
+      "publiceras": "2026-12-18 18:00",
+      "filmdatum": "2025-11-11",
+      "kategori": "Guide",
+      "bild": "/img/artiklar/guiden-till-andrahandsvarden/hero.jpg",
+      "film": "Ipnxke8XXl0",
+      "marken": [],
+      "amnen": [
+        "andrahandsvärde",
+        "begagnat",
+        "bilekonomi",
+        "elbil",
+        "laddhybrid",
+        "TCO",
+        "värdeminskning"
+      ],
+      "avdelning": "Plånboken"
+    },
+    {
       "slug": "emily-gt-budgivning-prototyper",
       "rubrik": "Högsta budet: 150 000 kronor för Saabs sista elbil – som ingen får köra på väg",
       "ingress": "Två prototyper och en testbil har lyfts ut ur försäljningen av hela Emily GT-projektet och klubbas nu en och en. Budgivningen pågår till måndag 21 december – och än så länge ligger buden långt under priset på en ny elbil.",
