@@ -56,7 +56,8 @@
         "trafiksäkerhet",
         "bilekonomi",
         "vinterdäck"
-      ]
+      ],
+      "avdelning": "Plånboken"
     },
     {
       "slug": "varsagod-hakan-volvo-konsulter",
@@ -118,7 +119,8 @@
         "SUV",
         "privatleasing",
         "bilekonomi"
-      ]
+      ],
+      "avdelning": "Plånboken"
     },
     {
       "slug": "nya-besiktningsregler-avgastest",
@@ -136,7 +138,8 @@
         "bilekonomi",
         "begagnat",
         "elbil"
-      ]
+      ],
+      "avdelning": "Plånboken"
     },
     {
       "slug": "emily-gt-osald-nagon-vill-mer",
@@ -238,7 +241,8 @@
         "verkstad",
         "begagnat",
         "äldre bilar"
-      ]
+      ],
+      "avdelning": "Plånboken"
     },
     {
       "slug": "saab-arvet-under-klubban",
@@ -344,7 +348,8 @@
         "bilekonomi",
         "import",
         "Danmark"
-      ]
+      ],
+      "avdelning": "Plånboken"
     },
     {
       "slug": "bensinskatten-hojs",
@@ -360,7 +365,8 @@
         "elbil",
         "elpris",
         "bilekonomi"
-      ]
+      ],
+      "avdelning": "Plånboken"
     },
     {
       "slug": "ladda-dar-det-ar-billigast",
@@ -375,7 +381,8 @@
         "laddning",
         "app"
       ],
-      "uppdaterad": "2026-11-30"
+      "uppdaterad": "2026-11-30",
+      "avdelning": "Plånboken"
     },
     {
       "slug": "vanta-med-ny-elbil",
@@ -398,7 +405,8 @@
         "privatleasing",
         "begagnat",
         "elbilspremie"
-      ]
+      ],
+      "avdelning": "Plånboken"
     },
     {
       "slug": "frank-van-meel-bmw-m",
@@ -503,7 +511,8 @@
         "däck",
         "vinter",
         "säkerhet"
-      ]
+      ],
+      "avdelning": "Plånboken"
     },
     {
       "slug": "bmw-i3-provkorning",

@@ -20,6 +20,8 @@
   fetch('/artiklar.json').then(r => r.json()).then(d => {
     const alla = d.artiklar || [];
     const denna = alla.find(a => a.slug === slug) || {};
+    // Artiklar i avdelningen Plånboken får etikett och Plånboken-ruta (js/planboken.js)
+    if (denna.avdelning === 'Plånboken') { const sk = document.createElement('script'); sk.src = '/js/planboken.js'; document.body.appendChild(sk); }
     const dm = marken(denna), da = sma(denna.amnen);
     const poang = a => {
       const m = marken(a).filter(x => dm.includes(x)).length;

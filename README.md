@@ -50,3 +50,15 @@ Vid varje publicering kör Netlify `node verktyg/forrendera.mjs` (build command 
 ## Leasingpuffen på startsidan
 
 Puffen i Bilnytt-rutan visar "Veckans leasingfynd": bilen i `leasing.json` med lägst månadshyra per 100 000 kr i nypris (hyra / bilpris × 100 000, samma mått som på /privatleasing/). Bilar utan `bilpris` räknas inte. Under 1 000 kr får den tillägget "under Alriks tumregel". Listan på /privatleasing/ sorteras fortfarande på verklig månadskostnad.
+
+## Plånboken (bilekonomi)
+
+Avdelningen /planboken/ samlar allt om bilens ekonomi: verktygen (/bilkostnad/, /privatleasing/), ekonomifilmerna och alla artiklar med fältet `"avdelning": "Plånboken"` i `artiklar.json`. Sådana artiklar får automatiskt en gul Plånboken-etikett ovanför rubriken och rutan "Mer från Plånboken" före "Läs också" (`js/planboken.js`, laddas av `js/relaterat.js`). Ny ekonomiartikel: lägg bara till fältet.
+
+`planboken.json` läses via `/api/innehall/planboken` – ändringar syns utan ny publicering:
+- `huvudsponsor`: `null` = ingen sponsor (då visas en diskret partnerplats). Annars t.ex. `{"id":"vorto","namn":"Vorto","url":"https://…","rad":"…","kod":"…","kodtext":"…","logga":"/img/sponsorer/vorto.png"}` – visas som "Plånboken presenteras av" överst och i ekonomiartiklarna, alltid märkt Annons.
+- `amnesrutor`: sponsorer för vissa ämnen, samma fält plus `"amnen": ["bilservice", …]`. Visas i artiklar vars `amnen` matchar, före huvudsponsorn.
+- `spellista`: länk till YouTube-spellistan Plånboken.
+- `filmer`: `[{id, titel, artikel}]` – med `artikel` går kortet till artikeln på sajten, annars till YouTube.
+
+Sponsorlänkar går via `/api/klick?till=<id>` (`netlify/functions/klick.mjs`): klicket räknas per sponsor och månad i Netlify Blobs (butiken "klick") och besökaren skickas vidare. Bara sponsorer som finns i `planboken.json` går att länka till. Statistik: `/api/klick?visa=1&nyckel=<KLICK_NYCKEL>` – lägg in miljövariabeln KLICK_NYCKEL (valfritt lösenord) i Netlify först.

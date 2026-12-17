@@ -1,0 +1,36 @@
+{
+  "info": "Plånboken (/planboken/). Läses via /api/innehall/planboken – ändringar här syns utan ny publicering. huvudsponsor = null betyder ingen sponsor (då visas en diskret partnerplats). amnesrutor visas i artiklar vars 'amnen' matchar. Länkar till sponsorer går via /api/klick?till=<id> så att klicken räknas. spellista = länk till YouTube-spellistan (fylls i när Alrik skickat länken).",
+  "huvudsponsor": null,
+  "amnesrutor": [],
+  "spellista": "",
+  "filmer": [
+    {
+      "id": "xEy5yzm_Lwk",
+      "titel": "Fynd eller fälla? Tre begagnade elbilar för 300 000",
+      "artikel": "/artiklar/begagnattest-model-y-id4-xc40/"
+    },
+    {
+      "id": "_SrpRR_AXLo",
+      "titel": "Begagnade elbilar – bästa och sämsta köpen!"
+    },
+    {
+      "id": "UdNmU7t2-2g",
+      "titel": "Min bil är 58 år – så gick hälsokontrollen",
+      "artikel": "/artiklar/bilservice-58-aring/"
+    },
+    {
+      "id": "UbQrsPBK77c",
+      "titel": "Samma elbil – 100 000 kronor dyrare i Sverige",
+      "artikel": "/artiklar/elbilar-billigare-i-danmark/"
+    },
+    {
+      "id": "scT54l9eNxw",
+      "titel": "Vänta med nya elbilen – tre skäl att ha is i magen",
+      "artikel": "/artiklar/vanta-med-ny-elbil/"
+    },
+    {
+      "id": "Q61cRkdNHcE",
+      "titel": "Sveriges bästa bil: ska du köpa eller leasa?"
+    }
+  ]
+}

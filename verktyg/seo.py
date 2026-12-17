@@ -122,12 +122,32 @@ skriv_jsonld(ROOT / "bilkostnad" / "index.html", [
      "isPartOf": {"@id": WEBSITE["@id"]}, "author": {"@id": PERSON["@id"]}},
     brodsmulor(("Alriks Bilar", SITE + "/"), ("Bilkostnad", SITE + "/bilkostnad/")), WEBSITE, ORG, PERSON])
 
+# Plånboken – avdelningen för bilekonomi
+pb = [a for a in artiklar if a.get("avdelning") == "Plånboken"]
+pbfil = ROOT / "planboken" / "index.html"
+if pbfil.exists():
+    skriv_jsonld(pbfil, [
+        {"@type": "CollectionPage", "@id": SITE + "/planboken/", "url": SITE + "/planboken/",
+         "name": "Plånboken – bilekonomi med Alrik", "inLanguage": "sv-SE", "isPartOf": {"@id": WEBSITE["@id"]},
+         "author": {"@id": PERSON["@id"]},
+         "mainEntity": {"@type": "ItemList", "itemListElement": [
+             {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/artiklar/{a['slug']}/", "name": a["rubrik"]}
+             for i, a in enumerate(pb)]}},
+        brodsmulor(("Alriks Bilar", SITE + "/"), ("Plånboken", SITE + "/planboken/")), WEBSITE, ORG, PERSON])
+    s = pbfil.read_text(encoding="utf-8")
+    lankar = "".join(f'<li><a href="/artiklar/{a["slug"]}/">{html.escape(a["rubrik"])}</a></li>' for a in pb)
+    lankar += '<li><a href="/bilkostnad/">Vad kostar bilen per månad?</a></li><li><a href="/privatleasing/">Billigast att privatleasa</a></li>'
+    ny = f'<noscript id="seo-lankar"><ul>{lankar}</ul></noscript>'
+    s = re.sub(r'<noscript id="seo-lankar">.*?</noscript>', ny, s, flags=re.S) if 'id="seo-lankar"' in s else s.replace("</body>", ny + "\n</body>", 1)
+    pbfil.write_text(s, encoding="utf-8")
+
 # Sitemap
 senast = max(a["datum"] for a in artiklar)
 rader = [f"  <url><loc>{SITE}/</loc><lastmod>{IDAG}</lastmod></url>",
          f"  <url><loc>{SITE}/artiklar/</loc><lastmod>{senast}</lastmod></url>",
          f"  <url><loc>{SITE}/privatleasing/</loc><lastmod>{IDAG}</lastmod></url>",
-         f"  <url><loc>{SITE}/bilkostnad/</loc><lastmod>{IDAG}</lastmod></url>"]
+         f"  <url><loc>{SITE}/bilkostnad/</loc><lastmod>{IDAG}</lastmod></url>",
+         f"  <url><loc>{SITE}/planboken/</loc><lastmod>{IDAG}</lastmod></url>"]
 for a in artiklar:
     bild = f"\n    <image:image><image:loc>{SITE}{a['bild']}</image:loc></image:image>" if a.get("bild") else ""
     rader.append(f"  <url><loc>{SITE}/artiklar/{a['slug']}/</loc><lastmod>{a.get('uppdaterad', a['datum'])}</lastmod>{bild}</url>")
