@@ -1,22 +1,18 @@
 {
-  "id": "2026-12-18-ex60-vanta",
-  "fraga": "Skulle du vänta i ett år på en Volvo EX60, eller köpa en Polestar 4 SUV, Tesla Model Y eller BMW iX3?",
+  "id": "2026-12-18-kina-i-bilen",
+  "fraga": "Spelar det någon roll för dig om din nästa bil har teknik eller ägare från Kina?",
   "alternativ": [
     {
-      "kort": "EX60",
-      "text": "Jag väntar ett år på en Volvo EX60"
+      "kort": "Ingen roll",
+      "text": "Nej, pris och kvalitet avgör"
     },
     {
-      "kort": "Polestar",
-      "text": "Polestar 4 SUV"
+      "kort": "Lite tveksam",
+      "text": "Det får mig att tveka lite"
     },
     {
-      "kort": "Tesla",
-      "text": "Tesla Model Y"
-    },
-    {
-      "kort": "BMW",
-      "text": "BMW iX3"
+      "kort": "Undviker",
+      "text": "Ja, det vill jag helst undvika"
     }
   ]
 }
