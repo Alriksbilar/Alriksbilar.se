@@ -478,6 +478,27 @@
   .vbil-alrik a{color:var(--yellow);font-weight:700;white-space:nowrap}
   .vbil-kallor{font-size:.8rem;color:var(--muted);padding:12px 22px}
   .vbil-kallor a{color:var(--teal)}
+  /* Veckans nya bil – kompakt ruta på startsidan (hela texten finns i artikeln) */
+  .vbil{padding-top:40px;padding-bottom:40px}
+  .vbil-topp{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+  .vbil-bild{min-height:250px}
+  .vbil-text{padding:20px 24px}
+  .vbil-text h3{font-size:clamp(1.2rem,2vw,1.5rem);margin:4px 0 8px}
+  .vbil-text .ingress{font-size:.98rem;margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .vbil-betyder{display:none}
+  .vbil-text .vbil-las{margin-top:2px}
+  .vbil-fakta{padding:10px 14px;gap:6px}
+  .vbil-fakta div:nth-child(n+6){display:none}
+  .vbil-fakta div{padding:6px 9px}
+  .vbil-fakta dd{font-size:.88rem}
+  .vbil-alrik{padding:10px 18px}
+  .vbil-alrik img{width:36px;height:36px}
+  .vbil-alrik q{display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .vbil-alrik > div{display:flex;gap:6px;align-items:baseline;min-width:0}
+  @media (max-width:1000px){.vbil-fakta div:nth-child(n+4){display:none}}
+  @media (max-width:860px){.vbil-topp{grid-template-columns:1fr}.vbil-bild{min-height:0;aspect-ratio:16/9}}
+  @media (max-width:560px){.vbil-alrik > div{display:block}.vbil-alrik q{-webkit-line-clamp:2}}
+  @media (max-width:560px){.vbil-fakta{display:none}}
   /* Artiklar */
   .artiklar{padding:10px 0 50px}
   .art-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:18px}
