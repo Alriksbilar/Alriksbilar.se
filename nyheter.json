@@ -1,33 +1,30 @@
 {
-  "uppdaterad": "2026-12-18",
+  "uppdaterad": "2026-12-19",
+  "tema": "Nya bilar i världen",
   "nyheter": [
     {
-      "rubrik": "Stängs ute i minst 15 år – men en svensk biltillverkare slipper undan",
-      "betyder": "USA:s kongress har röstat igenom lagen som förbjuder bilar och uppkopplad teknik med kopplingar till Kina, med start 2027, och nu väntar bara presidentens underskrift. Volvo, som ägs av kinesiska Geely, fick redan i maj ett särskilt tillstånd att fortsätta sälja i USA – och kinesiska märken som stängs ute där lär satsa ännu hårdare på Europa.",
-      "kalla": "Senator Bernie Moreno (pressmeddelande)",
-      "url": "https://www.moreno.senate.gov/newsroom/press-releases/moreno-slotkin-bill-to-ban-chinese-vehicles-passes-senate-and-house-of-representatives-heads-to-president-trumps-desk/",
-      "datum": "2026-12-17"
+      "rubrik": "Mitsubishi Pajero – terrängikonen är tillbaka, och nästan alla väljer dyraste versionen",
+      "betyder": "Efter sju år utan Pajero i Japan började nya generationen säljas där den 17 december, med stegram, 2,4-liters turbodiesel och fyrhjulsdrift. Över 7 000 order har kommit in och ungefär 70 procent gäller toppversionen Super Exceed för 7 950 800 yen. Europa finns inte med i de marknader Mitsubishi har presenterat.",
+      "kalla": "Mitsubishi Motors (pressmeddelande)",
+      "url": "https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2026/20261217_1.html",
+      "datum": "2026-12-17",
+      "land": "🇯🇵 Japan"
     },
     {
-      "rubrik": "Tusenlappar tillbaka varje år – bilarna som får sänkt skatt efter nyår",
-      "betyder": "Bensin- och dieselbilar som togs i trafik 2024 blir av med malusskatten när de fyller tre år, så från årsskiftet sjunker fordonsskatten för dem en efter en. En Volvo XC60 B4 AWD går enligt Carup från 13 907 till 4 135 kronor om året – värt att räkna med för den som köper en begagnad bil från 2024.",
-      "kalla": "Carup",
-      "url": "https://carup.se/bilarna-som-far-chocksankt-skatt-efter-nyar-2",
-      "datum": "2026-12-17"
+      "rubrik": "Volkswagen ID. Aura L5 – folkvagnen för Kina med 580 km räckvidd och kinesisk hjärna",
+      "betyder": "FAW-Volkswagens elektriska liftback är nästan 4,9 meter lång, har 58,5 kWh LFP-batteri och 580 km räckvidd enligt kinesiska CLTC-normen. Introduktionspriset börjar på 109 900 yuan, och elektroniken är utvecklad tillsammans med Xpeng. Om den kan komma till Europa är oklart.",
+      "kalla": "CarNewsChina",
+      "url": "https://carnewschina.com/2026/12/17/volkswagen-id-aura-l5-electric-liftback-launched-in-china-from-16400-usd/",
+      "datum": "2026-12-17",
+      "land": "🇨🇳 Kina"
     },
     {
-      "rubrik": "Var tredje ny bil går nu på el – rekordmånad i Europa",
-      "betyder": "Elbilarna tog 34,4 procent av nybilsregistreringarna i november på 19 europeiska marknader, mot 23,8 procent ett år tidigare, och i Tyskland ökade elbilsförsäljningen med 80 procent. Större volymer brukar ge fler begagnade elbilar och hårdare priskonkurrens – även i Sverige.",
-      "kalla": "Reuters (via TimesLIVE)",
-      "url": "https://www.timeslive.co.za/motoring/2026-12-17-electric-cars-take-record-share-of-sales-in-europe/",
-      "datum": "2026-12-17"
-    },
-    {
-      "rubrik": "Tvärvändningen vid pumpen – lagom till julresan",
-      "betyder": "Circle K, OKQ8 och Preem höjde i torsdags listpriset på 95-oktanig bensin med 25 öre till 18,19 kronor litern och dieseln med 40 öre, dagen efter en sänkning. En full tank på 50 liter diesel kostar alltså omkring 20 kronor mer än i onsdags.",
-      "kalla": "Oskarshamns-Nytt",
-      "url": "https://www.oskarshamns-nytt.se/bensin-och-diesel-blir-dyrare-igen-kedjor-hojer-priserna/",
-      "datum": "2026-12-17"
+      "rubrik": "Microverdi – mini-suven under 3 meter som kan bli pickup eller strandbuggy",
+      "betyder": "Microlino-tillverkaren Micro visar en liten el-suv med fyra strålkastare som hyllning till Monteverdi Safari. Den kommer som mopedbil (45 km/h) eller lätt fyrhjuling (90 km/h), med upp till över 200 km räckvidd och målpris under 15 000 euro. Byggs i Turin för europeiska gator – leveranser tidigast 2028.",
+      "kalla": "electrive.com",
+      "url": "https://www.electrive.com/2026/12/15/microverdi-microlino-gains-a-micro-suv-companion/",
+      "datum": "2026-12-15",
+      "land": "🇨🇭 Schweiz"
     }
   ]
 }
