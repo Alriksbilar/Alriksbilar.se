@@ -1,6 +1,31 @@
 {
   "artiklar": [
     {
+      "slug": "hur-ska-europa-overleva-i-kina",
+      "rubrik": "Hur ska Europa överleva i Kina?",
+      "ingress": "Volkswagen lärde Kina att köra bil. Nu kämpar VW, BMW och Mercedes för att överleva där. Jag åkte runt i Shanghai med två kinesiska bil-youtubers och ställde sju frågor – med betyg.",
+      "datum": "2026-12-20",
+      "filmdatum": "2026-12-20",
+      "kategori": "Reportage",
+      "bild": "/img/artiklar/hur-ska-europa-overleva-i-kina/hero.jpg",
+      "marken": [
+        "Volkswagen",
+        "Audi",
+        "BMW",
+        "Mercedes",
+        "Porsche",
+        "Xiaomi",
+        "Xpeng",
+        "Onvo"
+      ],
+      "amnen": [
+        "Kina",
+        "elbil",
+        "bilindustrin",
+        "laddhybrid"
+      ]
+    },
+    {
       "slug": "tesla-model-y-privatleasing-2995",
       "rubrik": "Privatleasa en ny Tesla från 2 995! Men klockan tickar …",
       "ingress": "Tesla har sänkt privatleasingen på Model Y kraftigt – den fyrhjulsdrivna versionen med nästan tusen kronor i månaden. Men erbjudandet har ett bäst före-datum, och alla hinner inte.",
