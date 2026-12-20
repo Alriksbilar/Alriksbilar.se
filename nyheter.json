@@ -1,30 +1,30 @@
 {
-  "uppdaterad": "2026-12-19",
+  "uppdaterad": "2026-12-20",
   "tema": "Nya bilar i världen",
   "nyheter": [
     {
-      "rubrik": "Mitsubishi Pajero – terrängikonen är tillbaka, och nästan alla väljer dyraste versionen",
-      "betyder": "Efter sju år utan Pajero i Japan började nya generationen säljas där den 17 december, med stegram, 2,4-liters turbodiesel och fyrhjulsdrift. Över 7 000 order har kommit in och ungefär 70 procent gäller toppversionen Super Exceed för 7 950 800 yen. Europa finns inte med i de marknader Mitsubishi har presenterat.",
-      "kalla": "Mitsubishi Motors (pressmeddelande)",
-      "url": "https://www.mitsubishi-motors.com/jp/newsroom/newsrelease/2026/20261217_1.html",
-      "datum": "2026-12-17",
-      "land": "🇯🇵 Japan"
-    },
-    {
-      "rubrik": "Volkswagen ID. Aura L5 – folkvagnen för Kina med 580 km räckvidd och kinesisk hjärna",
-      "betyder": "FAW-Volkswagens elektriska liftback är nästan 4,9 meter lång, har 58,5 kWh LFP-batteri och 580 km räckvidd enligt kinesiska CLTC-normen. Introduktionspriset börjar på 109 900 yuan, och elektroniken är utvecklad tillsammans med Xpeng. Om den kan komma till Europa är oklart.",
-      "kalla": "CarNewsChina",
-      "url": "https://carnewschina.com/2026/12/17/volkswagen-id-aura-l5-electric-liftback-launched-in-china-from-16400-usd/",
-      "datum": "2026-12-17",
+      "rubrik": "Nio ET5 Touring – elkombin som byter batteri på tre minuter och blir billigare än förut",
+      "betyder": "Nios nya elkombi visades i Wuhan den 19 december: 5,06 meter lång, 102 kWh batteri, upp till 805 km räckvidd enligt kinesiska CLTC-normen och batteribyte på tre minuter. Priset i Kina börjar på 278 800 yuan, 19 200 yuan lägre än förra modellen, och leveranserna startar i april 2027. Om den kommer till Europa är inte sagt.",
+      "kalla": "CnEVPost",
+      "url": "https://cnevpost.com/2026/12/19/nio-launches-all-new-et5t/",
+      "datum": "2026-12-19",
       "land": "🇨🇳 Kina"
     },
     {
-      "rubrik": "Microverdi – mini-suven under 3 meter som kan bli pickup eller strandbuggy",
-      "betyder": "Microlino-tillverkaren Micro visar en liten el-suv med fyra strålkastare som hyllning till Monteverdi Safari. Den kommer som mopedbil (45 km/h) eller tung fyrhjuling (90 km/h), med upp till över 200 km räckvidd och målpris under 15 000 euro. Byggs i Turin för europeiska gator – leveranser tidigast 2028.",
-      "kalla": "electrive.com",
-      "url": "https://www.electrive.com/2026/12/15/microverdi-microlino-gains-a-micro-suv-companion/",
-      "datum": "2026-12-15",
-      "land": "🇨🇭 Schweiz"
+      "rubrik": "Pickupen som blandar diesel och laddhybrid – över 1 350 km på en tank",
+      "betyder": "Chery visade Rely Hi800 den 19 december, tvillingen till Chery Stockman som säljs i Australien från 1 februari 2027. Den har 2,5-liters dieselhybrid på 350 kW, 135 km elräckvidd och över 1 350 km total räckvidd enligt gamla NEDC-normen. I Australien kostar den från 52 990 australiska dollar; i Kina kommer den första kvartalet 2027.",
+      "kalla": "CarNewsChina",
+      "url": "https://carnewschina.com/2026/12/19/chery-stockman-rely-hi800-diesel-phev-showcased/",
+      "datum": "2026-12-19",
+      "land": "🇦🇺 Australien"
+    },
+    {
+      "rubrik": "Mahindra Beacon – Indiens nya sjusitsiga elsuv har fått sitt namn",
+      "betyder": "Mahindra bekräftade den 18 december att produktionsversionen av elsuven BE 07 heter Beacon. Den blir märkets nya elektriska flaggskepp, 4,7 meter lång med sju säten, och visas i sin helhet den 11 januari 2027. Batteri, räckvidd och pris är ännu inte bekräftade, och några Europaplaner har inte presenterats.",
+      "kalla": "Autocar India",
+      "url": "https://www.autocarindia.com/car-news/mahindra-beacon-name-revealed-for-production-spec-be-07-suv-441625",
+      "datum": "2026-12-18",
+      "land": "🇮🇳 Indien"
     }
   ]
 }
