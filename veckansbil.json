@@ -1,144 +1,135 @@
 {
   "publicerad": true,
-  "vecka": 51,
-  "datum": "2026-12-14",
-  "marke": "Nissan",
-  "modell": "Skyline",
-  "rubrik": "Nya Skyline får V6, bakhjulsdrift och manuell låda",
-  "ingress": "Nissan har visat de första bilderna på den 14:e generationen Skyline, den första helt nya på 13 år. Designen lånar öppet från klassikerna Hakosuka och Kenmeri – men effekt och pris är fortfarande hemliga.",
-  "text": "Namnet Skyline har funnits sedan 1957 och är ett av få från Nissans storhetstid som fortfarande säljs. Dagens generation, V37, kom 2014 och har sedan dess bara uppdaterats. Nu kommer en helt ny – och Nissan går mot strömmen: treliters V6 med två turbo, bakhjulsdrift och en sexväxlad manuell låda vid sidan av niostegsautomaten. Nuvarande Skyline har ingen manuell låda.\n\nDesignen är en blinkning till fansen. Den så kallade surflinjen längs sidan kommer från tredje generationen, Hakosuka från 1968, de fyra runda baklyktorna från Kenmeri från 1972 och de två lodräta ljusen fram från en tävlingsbil från 1969. Nissans vd Ivan Espinosa kallar den en ”heartbeat model” – en bil som ska väcka känslor, i ett Nissan mitt i en tuff omstrukturering.\n\nEffekt och pris är inte klara. Dagens Skyline kostar 5 443 000–6 936 000 yen i Japan, ca 353 000–449 000 kr omräknat – inte ett svenskt pris. I Nordamerika väntas en Infiniti-tvilling ersätta Q50. Några Europaplaner är inte kända – Infiniti lämnade Europa 2020.",
+  "vecka": 52,
+  "datum": "2026-12-23",
+  "marke": "Denza",
+  "modell": "Z",
+  "rubrik": "Först tog de Polestars butik – sedan Porsches rekord",
+  "ingress": "Kinesiska Denza har flyttat in i Polestars gamla lokal i Stockholm. Nu har märkets sportbil Denza Z fått Porsche att flytta på sig också, på Nürburgring. I Kina kostar den mindre än vad Denzas shooting brake Z9 GT kostar i Sverige.",
+  "text": "Denza Z Racing klarade varvet på Nürburgring på 6.50,964, med tyske Frank Stippler bakom ratten. Det är nytt rekord för serietillverkade elbilar, 4,6 sekunder snabbare än den förra rekordhållaren: Porsche Taycan Turbo GT med Weissach-paket och Manthey Kit. Ungefär så lång tid tar det att säga hela namnet.\n\nDenza är BYD:s premiummärke. Z har tre elmotorer och 1 604 hästkrafter, nästan lika mycket som fjorton VW ID. Polo. Räckvidden? 41 mil på pappret. Brittiska Electrifying räknar med runt 30 mil i verkligheten. Laddningen ska gå desto fortare: fem minuter från 10 till 70 procent, enligt Denza. Men det kräver BYD:s egna laddare, Flash Charging, på upp till 1 500 kW. De ska komma till Sverige. Den första hoppas BYD ha på plats före årsskiftet.",
   "fakta": [
     {
       "etikett": "Land",
-      "varde": "🇯🇵 Japan"
-    },
-    {
-      "etikett": "Generation",
-      "varde": "14:e – första helt nya sedan 2014"
-    },
-    {
-      "etikett": "Motor",
-      "varde": "3,0 liter V6 med två turbo"
-    },
-    {
-      "etikett": "Drivning",
-      "varde": "Bakhjulsdrift"
-    },
-    {
-      "etikett": "Växellåda",
-      "varde": "9-stegs automat eller 6-växlad manuell"
-    },
-    {
-      "etikett": "Effekt",
-      "varde": "Ej angiven (nuvarande 400R: 405 hk)"
-    },
-    {
-      "etikett": "Skärm",
-      "varde": "12,3 tum"
+      "varde": "🇨🇳 Kina"
     },
     {
       "etikett": "Pris från",
-      "varde": "Ej klart (nuvarande: 5 443 000 yen, ca 353 000 kr)"
+      "varde": "680 000 yuan (ca 1 070 000 kr)"
     },
     {
-      "etikett": "Leverans",
-      "varde": "Officiell premiär i Japan våren 2027"
+      "etikett": "Drivlina",
+      "varde": "Tre elmotorer, fyrhjulsdrift, 1 604 hk"
+    },
+    {
+      "etikett": "Batteri",
+      "varde": "76 kWh (exportversionen)"
+    },
+    {
+      "etikett": "Räckvidd",
+      "varde": "ca 41 mil enligt WLTP"
+    },
+    {
+      "etikett": "Snabbladdning",
+      "varde": "10–70 procent på 5 min (tillverkarens uppgift)"
+    },
+    {
+      "etikett": "0–100 km/h",
+      "varde": "2,25 s (Racing 1,96 s)"
+    },
+    {
+      "etikett": "Längd",
+      "varde": "4,78 m (Racing 4,87 m)"
+    },
+    {
+      "etikett": "Bagage",
+      "varde": "250 liter"
     },
     {
       "etikett": "Till Sverige?",
-      "varde": "Inga kända planer"
+      "varde": "Ska visas i Stockholm före årsskiftet. Pris och leverans ej klara"
     }
   ],
-  "vadBetyder": "Nissan satsar på känslor för att få tillbaka fansen – och räknar med att det lönar sig, både i pengar och för varumärket.",
-  "alriksRad": "Helt underbart – och bara början! Jag tror att fördämningarna kommer att släppa – att anrika varumärken återigen kör på med det bästa man har haft! Slut på ängsligt anpassande …\n\nEn bakhjulsdriven Nissan Skyline med manuell låda och flera designblinkningar till de gamla underbara modellerna från 70- och 80-talen. Synd bara att man övergett den raka sexan för en V6:a!\n\nKanske kan man dra paralleller till musiken – det har väl aldrig gjorts så mycket bra musik som på 80-talet – ta det gamla biltänket från de årtiondena och förpacka i lagom retroskal med modern teknik – tänk restomods från fabrik! ”Heartcars” säger Nissan och absolut! Inte snabbast, men kanske skojigast!\n\nEtt av mina bästa Nissanminnen var från Autobahn på sent 80-tal i en Nissan Skyline R32. Högerstyrd och kapabel för över 250 km/h på mätaren … Det var tider det! Den gick som tusan och kändes inte tung. Och kvällen efter med de japanska ingenjörerna – den blev glad, det behövdes inte mer än ett glas för att stämningen skulle lyfta.\n\nSynd att Nissan inte satsade hårdare på Skyline i Europa, men nu kommer det kanske. Och elbilarna? De tar över all vardagstransport. Skyline är lekstugan som kommer att elektrifieras när tekniken blir lättare och … fansen vill. För elbilar kan vara fantastiska körmaskiner – men det måste komma från en lust och inte något påtvingat.\n\nBilar från hjärtat är nog det bästa sättet att bygga varumärke och tjäna pengar … Gör din grej!",
-  "bild": "/img/veckansbil/nissan-skyline-v51.jpg",
-  "bildkalla": "Bild: Nissan",
+  "vadBetyder": "Först Polestar, sedan Porsche – frågan är vem som får flytta på sig härnäst.",
+  "alriksRad": "Det här handlar om relevans, berättigande. Hur kommer man från ingenstans för att direkt konkurrera med världens finaste varumärken och världens snabbaste bilar? Slår rekord givetvis. Denzas ännu finare systermärke Yangwang har världsrekordet för snabbaste produktionsbilen: U9 Xtreme har kört i 503,17 km/h och nu är alltså Denza snabbast runt Nürburgring. Basmärket BYD sägs därtill förhandla om en plats i Formel 1.\n\nDet är självklart mycket imponerande, och fungerar säkert extremt bra som imageboost i Kina. Men i Europa? Här är resan längre, men kanske kan flashchargingtekniken, som kommer i vanliga BYD-bilar, vara det som sätter BYD på vanliga bilköpares lista över möjliga bilköp – för något annat än lågt pris?\n\nNär kommer europeiska smågrabbar börja drömma om en Denza? Som de faktiskt har gjort när det gäller Tesla …",
+  "bild": "/img/veckansbil/denza-z-v52.jpg",
+  "bildkalla": "Bild: Denza",
   "extraBilder": [
     {
-      "src": "/img/veckansbil/nissan-skyline-v51-bak.jpg",
-      "alt": "Nya Nissan Skyline snett bakifrån med de fyra runda baklyktorna"
+      "src": "/img/veckansbil/denza-z-v52-bak.jpg",
+      "alt": "Bakljus och bakvinge på en orange Denza Z"
     },
     {
-      "src": "/img/veckansbil/nissan-skyline-v51-interior.jpg",
-      "alt": "Interiören i nya Nissan Skyline med sexväxlad manuell låda"
+      "src": "/img/veckansbil/denza-z-v52-interior.jpg",
+      "alt": "Förarplatsen i Denza Z"
     }
   ],
-  "artikel": "/artiklar/nissan-skyline-japan/",
+  "artikel": "/artiklar/denza-z-kina/",
   "kallor": [
     {
-      "namn": "Nissan Global Newsroom – bildgalleri",
-      "url": "https://global.nissannews.com/en/releases/release-d26b26e58fd8083b37eb48abb60959c5"
+      "namn": "Electrek – rekordet och priserna",
+      "url": "https://electrek.co/2026/12/17/byd-denza-z-nurburgring-production-ev-record-porsche/"
     },
     {
-      "namn": "Car Watch",
-      "url": "https://car.watch.impress.co.jp/docs/news/2164408.html"
+      "namn": "electrive – versioner och Tyskland 2027",
+      "url": "https://www.electrive.com/2026/12/18/denza-z-marks-new-lap-record-on-the-nurburgring/"
     },
     {
-      "namn": "Kuruma News",
-      "url": "https://kuruma-news.jp/post/1155635"
+      "namn": "CnEVPost – priser i Kina och Storbritannien",
+      "url": "https://cnevpost.com/2026/07/13/byd-denza-z-electric-supercar-pre-sales-china/"
     },
     {
-      "namn": "CarExpert",
-      "url": "https://www.carexpert.com.au/car-news/2027-nissan-skyline-teased-australian-plans-unclear-for-new-twin-turbo-v6-sports-sedan"
+      "namn": "Motor1 – teknik och mått",
+      "url": "https://www.motor1.com/news/801102/denza-z-supercar-debut-china/"
     },
     {
-      "namn": "Autocar India",
-      "url": "https://www.autocarindia.com/car-news/next-gen-nissan-skyline-unveil-set-for-december-14-441535"
+      "namn": "Electrifying – räckvidd och bagage",
+      "url": "https://www.electrifying.com/reviews/denza/z/review"
     },
     {
-      "namn": "Motor-Fan",
-      "url": "https://motor-fan.jp/article/1704464/"
+      "namn": "Denza Autoclub – förberedelserna",
+      "url": "https://en.denza.autoclub.eu/article/denza-z-racing-new-production-electric-car-record-on-the-nurburgring-nordschleife-54"
     },
     {
-      "namn": "WhichCar (Nikkei Asia om utvecklingstiden)",
-      "url": "https://www.whichcar.com.au/news/new-nissan-skyline-coming-sooner-than-expected"
+      "namn": "Allt om Elbil – rekordlistan",
+      "url": "https://alltomelbil.se/kinesisk-elbil-slar-porsches-rekord-pa-nurburgring/"
     },
     {
-      "namn": "Carview (pris nuvarande Skyline)",
-      "url": "https://carview.yahoo.co.jp/ncar/catalog/nissan/skyline/"
+      "namn": "Allt om Elbil – Flash Charging till Sverige",
+      "url": "https://alltomelbil.se/byd-tar-laddning-pa-1500-kw-till-norden-norge-ar-bara-borjan/"
     },
     {
-      "namn": "Car Throttle – nästa GT-R",
-      "url": "https://www.carthrottle.com/news/r36-nissan-gt-r-everything-we-know-so-far"
+      "namn": "Dagens Teknik – Denza Z visas i Stockholm",
+      "url": "https://www.dagensteknik.se/denza-z-dream-car-carwow-sverige/"
     },
     {
-      "namn": "Top Gear Philippines – nästa GT-R",
-      "url": "https://www.topgear.com.ph/news/industry-news/nissan-to-keep-gtr-after-downscale-a6888-20260417"
+      "namn": "Dagens Teknik – Z9 GT i Sverige",
+      "url": "https://www.dagensteknik.se/byd-flash-charging-sverige-denza-z9gt-bao-5-priser/"
     },
     {
-      "namn": "Nissan Heritage – Prince Skyline Deluxe",
-      "url": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/prince_skyline_deluxe.html"
+      "namn": "Carup – Polestars lokal blir Denzas",
+      "url": "https://carup.se/polestar-slar-igen-butiken-da-tar-kinesiska-jatten-over/"
     },
     {
-      "namn": "Nissan Heritage – Skyline GT-R 1989",
-      "url": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/skyline_gt-r_1989.html"
+      "namn": "Dagens Innovation – PK-huset",
+      "url": "https://www.dagensinnovation.se/kinesiska-lyxmarket-denza-etablerar-sig-i-pk-huset-i-stockholm/"
     },
     {
-      "namn": "Nissan Global Newsroom – Heritage Model Skyline",
-      "url": "https://global.nissannews.com/en/heritage_model_skyline"
+      "namn": "Bilnytt.se – svenskt pris på Z9 GT",
+      "url": "https://www.bilnytt.se/denza-z9gt-pris-sverige/"
     },
     {
-      "namn": "evo – R32 GT-R",
-      "url": "https://www.evo.co.uk/nissan/skyline/gt-r-r32"
-    },
-    {
-      "namn": "GT-R USA Blog – hastighetsspärren",
-      "url": "https://www.gtrusablog.com/2020/07/how-fast-does-it-go-nissan-skyline-gt-r.html"
-    },
-    {
-      "namn": "Nissan Heritage – Skyline 2000GT-R 1969",
-      "url": "https://www.nissan-global.com/EN/HERITAGE_COLLECTION/skyline_2000gtr_1969.html"
-    },
-    {
-      "namn": "Nissan – nya Skyline 2001 med V6",
-      "url": "https://global.nissannews.com/en/releases/010618-02"
-    },
-    {
-      "namn": "Wise: yen till krona",
-      "url": "https://wise.com/se/currency-converter/jpy-to-sek-rate"
+      "namn": "Wise – yuan till krona",
+      "url": "https://wise.com/au/currency-converter/cny-to-sek-rate"
     }
   ],
   "tidigare": [
+    {
+      "vecka": 51,
+      "datum": "2026-12-14",
+      "marke": "Nissan",
+      "modell": "Skyline",
+      "rubrik": "Nya Skyline får V6, bakhjulsdrift och manuell låda"
+    },
     {
       "vecka": 50,
       "datum": "2026-12-07",
