@@ -1,6 +1,28 @@
 {
   "artiklar": [
     {
+      "slug": "denza-z-kina",
+      "rubrik": "Först tog de Polestars butik – sedan Porsches rekord",
+      "ingress": "Kinesiska Denza har flyttat in i Polestars gamla lokal i Stockholm. Nu har märkets sportbil Denza Z fått Porsche att flytta på sig också, på Nürburgring. I Kina kostar den mindre än vad Denzas shooting brake Z9 GT kostar i Sverige.",
+      "datum": "2026-12-23",
+      "publiceras": "2026-12-23 07:00",
+      "kategori": "Veckans nya bil",
+      "bild": "/img/artiklar/denza-z-kina/hero.jpg",
+      "marken": [
+        "Denza",
+        "BYD",
+        "Porsche",
+        "Polestar"
+      ],
+      "amnen": [
+        "elbil",
+        "Kina",
+        "ny bil",
+        "sportbil",
+        "laddning"
+      ]
+    },
+    {
       "slug": "hur-ska-europa-overleva-i-kina",
       "rubrik": "Hur ska Europa överleva i Kina?",
       "ingress": "Volkswagen lärde Kina att köra bil. Nu kämpar VW, BMW och Mercedes för att överleva där. Jag åkte runt i Shanghai med två kinesiska bil-youtubers och ställde sju frågor – med betyg.",
