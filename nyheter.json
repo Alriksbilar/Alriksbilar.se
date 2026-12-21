@@ -1,30 +1,33 @@
 {
-  "uppdaterad": "2026-12-20",
-  "tema": "Nya bilar i världen",
+  "uppdaterad": "2026-12-21",
   "nyheter": [
     {
-      "rubrik": "Nio ET5 Touring – elkombin som byter batteri på tre minuter och blir billigare än förut",
-      "betyder": "Nios nya elkombi visades i Wuhan den 19 december: 5,06 meter lång, 102 kWh batteri, upp till 805 km räckvidd enligt kinesiska CLTC-normen och batteribyte på tre minuter. Priset i Kina börjar på 278 800 yuan, 19 200 yuan lägre än förra modellen, och leveranserna startar i april 2027. Om den kommer till Europa är inte sagt.",
-      "kalla": "CnEVPost",
-      "url": "https://cnevpost.com/2026/12/19/nio-launches-all-new-et5t/",
-      "datum": "2026-12-19",
-      "land": "🇨🇳 Kina"
+      "rubrik": "Volvos nästa chef sitter fast hos konkurrenten – nu vill han bryta sig loss i förtid",
+      "betyder": "Klaus Zellmer ska senast den 1 oktober 2027 ta över efter Håkan Samuelsson, men tänker under första kvartalet 2027 åter ta upp frågan om att få lämna Volkswagen tidigare. För dig som väntar på en EX60 spelar det roll: det är han som ärver problemen med att få upp takten i produktionen.",
+      "kalla": "Allt om Elbil",
+      "url": "https://alltomelbil.se/volvos-nya-chef-vill-borja-tidigare-mitt-i-krisen/",
+      "datum": "2026-12-20"
     },
     {
-      "rubrik": "Pickupen som blandar diesel och laddhybrid – över 1 350 km på en tank",
-      "betyder": "Chery visade Rely Hi800 den 19 december, tvillingen till Chery Stockman som säljs i Australien från 1 februari 2027. Den har 2,5-liters dieselhybrid på 350 kW, 135 km elräckvidd och över 1 350 km total räckvidd enligt gamla NEDC-normen. I Australien kostar den från 52 990 australiska dollar; i Kina kommer den första kvartalet 2027.",
-      "kalla": "CarNewsChina",
-      "url": "https://carnewschina.com/2026/12/19/chery-stockman-rely-hi800-diesel-phev-showcased/",
-      "datum": "2026-12-19",
-      "land": "🇦🇺 Australien"
+      "rubrik": "Efter nyår måste det gå att ladda här – fast tomma rör kan räcka långt",
+      "betyder": "Från den 1 januari 2027 ska kontor, köpcentrum och andra lokalbyggnader med fler än 20 parkeringsplatser inomhus ha minst en laddpunkt per tio platser, eller förbereda hälften av platserna för laddning. Det kan bli lättare att ladda på jobbet och i köpcentrumet, men garage under bostadshus påverkas inte.",
+      "kalla": "Carup",
+      "url": "https://carup.se/nytt-tvang-i-svenska-p-garage-galler-fran-nyar/",
+      "datum": "2026-12-19"
     },
     {
-      "rubrik": "Mahindra Beacon – Indiens nya sjusitsiga elsuv har fått sitt namn",
-      "betyder": "Mahindra bekräftade den 18 december att produktionsversionen av elsuven BE 07 heter Beacon. Den blir märkets nya elektriska flaggskepp, 4,7 meter lång med sju säten, och visas i sin helhet den 11 januari 2027. Batteri, räckvidd och pris är ännu inte bekräftade, och några Europaplaner har inte presenterats.",
-      "kalla": "Autocar India",
-      "url": "https://www.autocarindia.com/car-news/mahindra-beacon-name-revealed-for-production-spec-be-07-suv-441625",
-      "datum": "2026-12-18",
-      "land": "🇮🇳 Indien"
+      "rubrik": "Äldre elbilar får funktionen ägarna saknat varje vinter",
+      "betyder": "Volkswagen har börjat skicka ut en uppdatering som låter ID-modeller från modellåren 2021–2023 värma batteriet före snabbladdning, så att laddningen går bättre i kyla. Bilar med mjukvara 3.7 får den trådlöst, äldre versioner måste till verkstad – bra att fråga om för den som tittar på en begagnad ID.3 eller ID.4.",
+      "kalla": "Elbilen",
+      "url": "https://elbilen.se/nyheter/nu-far-aldre-volkswagen-id-modeller-forvarmning-av-batteriet/",
+      "datum": "2026-12-18"
+    },
+    {
+      "rubrik": "Se upp när du lastar – bakluckan kan komma ner utan förvarning",
+      "betyder": "Volkswagen och Ford återkallar Caravelle, Transporter, Tourneo och Transit i Custom- och Courier-storlek, byggda juli–september 2026, eftersom gasdämparna som håller uppe bakluckan kan vara defekta. Bilarna ska kontrolleras och åtgärdas på verkstad; hur många som berörs i Sverige framgår inte.",
+      "kalla": "Vi Bilägare",
+      "url": "https://www.vibilagare.se/nyheter/volkswagen-och-ford-aterkallar-bakluckan-kan-falla-igen",
+      "datum": "2026-12-18"
     }
   ]
 }
