@@ -1,6 +1,31 @@
 {
   "artiklar": [
     {
+      "slug": "kinafilmen-del-2-vem-ar-mest-radd",
+      "rubrik": "De är också rädda!",
+      "ingress": "Jag trodde att bara vi i Europa var rädda för de kinesiska bilarna. I en studio i Shanghai visade det sig att kineserna också är rädda. Elva rädslor – och rädslomätaren dömer.",
+      "datum": "2026-12-22",
+      "filmdatum": "2026-12-22",
+      "kategori": "Reportage",
+      "bild": "/img/artiklar/kinafilmen-del-2-vem-ar-mest-radd/hero.jpg",
+      "marken": [
+        "BYD",
+        "Li Auto",
+        "MG",
+        "Tesla",
+        "Volkswagen",
+        "Volvo",
+        "Xiaomi"
+      ],
+      "amnen": [
+        "Kina",
+        "elbil",
+        "bilindustrin"
+      ],
+      "film": "wa2sV_8veLU",
+      "publiceras": "2026-12-22 18:00"
+    },
+    {
       "slug": "denza-z-kina",
       "rubrik": "Först tog de Polestars butik – sedan Porsches rekord",
       "ingress": "Kinesiska Denza har flyttat in i Polestars gamla lokal i Stockholm. Nu har märkets sportbil Denza Z fått Porsche att flytta på sig också, på Nürburgring. I Kina kostar den mindre än vad Denzas shooting brake Z9 GT kostar i Sverige.",
