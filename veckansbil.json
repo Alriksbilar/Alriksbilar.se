@@ -4,8 +4,8 @@
   "datum": "2026-12-23",
   "marke": "Denza",
   "modell": "Z",
-  "rubrik": "Först tog de Polestars butik – sedan Porsches rekord",
-  "ingress": "Kinesiska Denza har flyttat in i Polestars gamla lokal i Stockholm. Nu har märkets sportbil Denza Z fått Porsche att flytta på sig också, på Nürburgring. I Kina kostar den mindre än vad Denzas shooting brake Z9 GT kostar i Sverige.",
+  "rubrik": "Så slog Denza Porsche på Nürburgring",
+  "ingress": "Kinesiska Denza slog Porsche med 4,6 sekunder på Nürburgring. Hästkrafterna är bara en del av svaret.",
   "text": "Denza Z Racing klarade varvet på Nürburgring på 6.50,964, med tyske Frank Stippler bakom ratten. Det är nytt rekord för serietillverkade elbilar, 4,6 sekunder snabbare än den förra rekordhållaren: Porsche Taycan Turbo GT med Weissach-paket och Manthey Kit. Ungefär så lång tid tar det att säga hela namnet.\n\nDenza är BYD:s premiummärke. Z har tre elmotorer och 1 604 hästkrafter, nästan lika mycket som fjorton VW ID. Polo. Räckvidden? 41 mil på pappret. Brittiska Electrifying räknar med runt 30 mil i verkligheten. Laddningen ska gå desto fortare: fem minuter från 10 till 70 procent, enligt Denza. Men det kräver BYD:s egna laddare, Flash Charging, på upp till 1 500 kW. De ska komma till Sverige. Den första hoppas BYD ha på plats före årsskiftet.",
   "fakta": [
     {
@@ -19,6 +19,14 @@
     {
       "etikett": "Drivlina",
       "varde": "Tre elmotorer, fyrhjulsdrift, 1 604 hk"
+    },
+    {
+      "etikett": "Nürburgring",
+      "varde": "6.50,964 (Porsche Taycan 6.55,533)"
+    },
+    {
+      "etikett": "Marktryck",
+      "varde": "Upp till 1 230 kg i 350 km/h"
     },
     {
       "etikett": "Batteri",
@@ -116,6 +124,22 @@
     {
       "namn": "Bilnytt.se – svenskt pris på Z9 GT",
       "url": "https://www.bilnytt.se/denza-z9gt-pris-sverige/"
+    },
+    {
+      "namn": "CnEVPost – tekniken bakom rekordet",
+      "url": "https://cnevpost.com/2026/12/17/byd-reclaims-nurburgring-production-ev-lap-record-denza-z/"
+    },
+    {
+      "namn": "Rush – jämförelsen med Porsche och Yangwang",
+      "url": "https://www.rushmagazine.co.uk/post/denza-z-racing-nurburgring-ev-lap-record"
+    },
+    {
+      "namn": "Porsche – marktryck för Taycan med Manthey Kit",
+      "url": "https://newsroom.porsche.com/en/2026/products/porsche-taycan-turbo-gt-manthey-kit-record-nordschleife-42424.html"
+    },
+    {
+      "namn": "Autocar – så fungerar magnetdämpare",
+      "url": "https://autocar.co.uk/node/64630"
     },
     {
       "namn": "Wise – yuan till krona",
