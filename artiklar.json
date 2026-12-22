@@ -116,6 +116,66 @@
       "avdelning": "Plånboken"
     },
     {
+      "slug": "kopa-begagnad-tesla-model-y",
+      "rubrik": "Köpa begagnad Tesla Model Y? Titta under bilen först",
+      "ingress": "Batteriet är inte problemet. Datorn är det inte heller. Det som går sönder på en Model Y sitter där ingen tittar på provturen. Här är felen, årsmodellerna och vad bilen kostar på riktigt. Och varför du kanske ska köpa en ny i stället.",
+      "datum": "2026-12-23",
+      "publiceras": "2026-12-23 07:00",
+      "kategori": "Köpguide",
+      "bild": "/img/artiklar/kopa-begagnad-tesla-model-y/hero.jpg",
+      "marken": [
+        "Tesla"
+      ],
+      "amnen": [
+        "elbil",
+        "begagnat",
+        "SUV",
+        "bilekonomi",
+        "köpguide"
+      ],
+      "avdelning": "Plånboken"
+    },
+    {
+      "slug": "kopa-begagnad-vw-id4",
+      "rubrik": "Köpa begagnad VW ID.4? Börja med chassinumret",
+      "ingress": "Den har testets sämsta dator och skönaste stolar. Billigast att äga är den också. Men innan du blir kär i stolarna finns det ett nummer du ska skriva upp. Det avgör om bilen får stå i garaget.",
+      "datum": "2026-12-23",
+      "publiceras": "2026-12-23 07:00",
+      "kategori": "Köpguide",
+      "bild": "/img/artiklar/kopa-begagnad-vw-id4/hero.jpg",
+      "marken": [
+        "Volkswagen"
+      ],
+      "amnen": [
+        "elbil",
+        "begagnat",
+        "SUV",
+        "bilekonomi",
+        "köpguide"
+      ],
+      "avdelning": "Plånboken"
+    },
+    {
+      "slug": "kopa-begagnad-volvo-xc40-recharge",
+      "rubrik": "Köpa begagnad Volvo XC40 Recharge? Ett år gör hela skillnaden",
+      "ingress": "Samma namn. Samma kaross. Samma annonsbild. Men den ena driver på framhjulen och den andra på bakhjulen, och skillnaden i räckvidd kan bli en extra laddpaus. Så ser du vilken Volvo XC40 Recharge du är på väg att köpa.",
+      "datum": "2026-12-23",
+      "publiceras": "2026-12-23 07:00",
+      "kategori": "Köpguide",
+      "bild": "/img/artiklar/kopa-begagnad-volvo-xc40-recharge/hero.jpg",
+      "marken": [
+        "Volvo"
+      ],
+      "amnen": [
+        "elbil",
+        "begagnat",
+        "SUV",
+        "bilekonomi",
+        "köpguide"
+      ],
+      "avdelning": "Plånboken"
+    },
+    {
       "slug": "guiden-till-andrahandsvarden",
       "rubrik": "Superguide till bästa och sämsta andrahandsvärdet",
       "ingress": "Det är inte bensinen. Inte försäkringen. Inte servicen. Bilens största kostnad är värdeminskningen – och den märks först när du säljer. Statistikdoktorn Karl ”Kalle” Wahlin på KVDBIL reder ut vilka bilar som tappar minst, vilka som rasar och när det lönar sig att slå till.",
@@ -237,7 +297,7 @@
     },
     {
       "slug": "begagnattest-model-y-id4-xc40",
-      "rubrik": "Fynd eller fälla? Tre begagnade elbilar för 300 000",
+      "rubrik": "Tesla, VW eller Volvo? Fynd eller fälla för 300 000",
       "ingress": "Tesla Model Y, VW ID.4 och Volvo XC40 Recharge – Sveriges vanligaste elbilar, nu begagnade för runt 300 000 kronor. Sju ronder, batteritest och ekonomi krona för krona. Vinnaren är solklar. Men det smartaste köpet står kanske inte ens på begagnatlagret.",
       "datum": "2026-12-13",
       "publiceras": "2026-12-13 18:00",
@@ -257,7 +317,8 @@
         "privatleasing",
         "bilekonomi"
       ],
-      "avdelning": "Plånboken"
+      "avdelning": "Plånboken",
+      "uppdaterad": "2026-12-23"
     },
     {
       "slug": "nya-besiktningsregler-avgastest",
