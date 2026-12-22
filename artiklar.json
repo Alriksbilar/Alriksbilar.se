@@ -1,6 +1,28 @@
 {
   "artiklar": [
     {
+      "slug": "volvos-kris-varre-an-jag-trott",
+      "rubrik": "Volvos kris – värre än jag trott",
+      "ingress": "EX60 fick över 50 000 beställningar, men fabriken i Torslanda bygger bara en bråkdel. Några källor påstår att Volvos ödesbil EX60 kan behöva konstrueras om. Volvo säger blankt nej. Samtidigt sitter den nya chefen fast hos Volkswagen – men vill komma loss tidigare.",
+      "datum": "2026-12-22",
+      "kategori": "Analys",
+      "bild": "/img/artiklar/volvos-kris-varre-an-jag-trott/hero.jpg",
+      "marken": [
+        "Volvo",
+        "Geely",
+        "Volkswagen",
+        "Skoda"
+      ],
+      "amnen": [
+        "EX60",
+        "bilindustrin",
+        "elbil",
+        "fabriker",
+        "jobb",
+        "ledning"
+      ]
+    },
+    {
       "slug": "kinafilmen-del-2-vem-ar-mest-radd",
       "rubrik": "De är också rädda!",
       "ingress": "Jag trodde att bara vi i Europa var rädda för de kinesiska bilarna. I en studio i Shanghai visade det sig att kineserna också är rädda. Elva rädslor – och rädslomätaren dömer.",
