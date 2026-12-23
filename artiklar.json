@@ -1,6 +1,32 @@
 {
   "artiklar": [
     {
+      "slug": "trippeltest-volvo-ex60-polestar-4-tesla-model-y",
+      "rubrik": "Volvo EX60, Tesla Model Y eller Polestar 4? Fel val kostar 100 000 kronor",
+      "ingress": "Över 50 000 har beställt Volvo EX60 och får vänta ungefär ett år. Är den värd det? Vi har mätt räckvidd, laddning och bagage – och räknat på köp, privatleasing och tjänstebil.",
+      "datum": "2026-12-27",
+      "publiceras": "2026-12-27 18:00",
+      "filmdatum": "2026-12-27",
+      "kategori": "Trippeltest",
+      "bild": "/img/artiklar/trippeltest-volvo-ex60-polestar-4-tesla-model-y/hero.jpg",
+      "marken": [
+        "Volvo",
+        "Tesla",
+        "Polestar"
+      ],
+      "amnen": [
+        "EX60",
+        "elbil",
+        "SUV",
+        "privatleasing",
+        "bilekonomi",
+        "laddning",
+        "FSD",
+        "Tesla Assisterad körning"
+      ],
+      "avdelning": "Plånboken"
+    },
+    {
       "slug": "volvos-kris-varre-an-jag-trott",
       "rubrik": "Volvos kris – värre än jag trott",
       "ingress": "EX60 fick över 50 000 beställningar, men fabriken i Torslanda bygger bara en bråkdel. Några källor påstår att Volvos ödesbil EX60 kan behöva konstrueras om. Volvo säger blankt nej. Samtidigt sitter den nya chefen fast hos Volkswagen – men vill komma loss tidigare.",
