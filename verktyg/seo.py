@@ -147,7 +147,8 @@ rader = [f"  <url><loc>{SITE}/</loc><lastmod>{IDAG}</lastmod></url>",
          f"  <url><loc>{SITE}/artiklar/</loc><lastmod>{senast}</lastmod></url>",
          f"  <url><loc>{SITE}/privatleasing/</loc><lastmod>{IDAG}</lastmod></url>",
          f"  <url><loc>{SITE}/bilkostnad/</loc><lastmod>{IDAG}</lastmod></url>",
-         f"  <url><loc>{SITE}/planboken/</loc><lastmod>{IDAG}</lastmod></url>"]
+         f"  <url><loc>{SITE}/planboken/</loc><lastmod>{IDAG}</lastmod></url>",
+         f"  <url><loc>{SITE}/hjulklapp/</loc><lastmod>{IDAG}</lastmod></url>"]
 for a in artiklar:
     bild = f"\n    <image:image><image:loc>{SITE}{a['bild']}</image:loc></image:image>" if a.get("bild") else ""
     rader.append(f"  <url><loc>{SITE}/artiklar/{a['slug']}/</loc><lastmod>{a.get('uppdaterad', a['datum'])}</lastmod>{bild}</url>")
