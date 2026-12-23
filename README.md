@@ -43,6 +43,14 @@ GitHub Actions (`.github/workflows/tidsstyrd-publicering.yml`) körs varje halvt
 
 Rutan "Veckans nya bil" på startsidan läser `veckansbil.json` via `/api/innehall/veckansbil` – uppdateras utan ny publicering hos Netlify (filen är undantagen i `netlify.toml`). Rutan syns bara när `"publicerad": true`. Fält: vecka, datum, marke, modell, rubrik, ingress, text (stycken separerade med tom rad), fakta [{etikett, varde}], vadBetyder, alriksRad, bild (officiell pressbild-URL eller /img/...), bildkalla, extraBilder [{src, alt}] (visas bara i artikeln, inte i startsidans ruta), artikel (valfri länk till en artikelsida, t.ex. /artiklar/honda-alpha-indien/, ger knappen "Läs hela artikeln"), kallor [{namn, url}], tidigare [{vecka, datum, marke, modell, rubrik}]. Med `artikel` angiven blir rutan en puff: stor bild + rubrik, ingress, "Vad betyder det?" och knapp, faktaband under (bäst med 5 eller 10 fakta), och bara första meningen av alriksRad som citat med länk till `#kommentar` i artikeln (ge rubriken Alriks kommentar id="kommentar"). Utan `artikel` visas även brödtext och källor. Utkastet tas fram av den schemalagda uppgiften på onsdagar och publiceras först när Alrik godkänt.
 
+## Veckans roligaste
+
+Rutan "Veckans roligaste" på startsidan läser `roligast.json` via `/api/innehall/roligast` – uppdateras utan ny publicering. Syns bara när `"publicerad": true`. Fält: datum, rubrik, text, bild (egen animation, webp 800×450, länkas via raw.githubusercontent.com så att ingen publicering behövs), bildtext, kalla {namn, url}.
+
+## Reklamfilm för onsdagsbrevet
+
+`verktyg/bilbrevsfilm/`: kopiera mappen till en arbetsmapp, byt innehållet i `film.html` och bilderna (veckansbil.jpg, film.jpg), kör `python3 gor_film.py test`, granska `ark.jpg`, kör sedan `python3 gor_film.py film`. Kräver Playwright, Chrome, ffmpeg och numpy.
+
 ## Förrendering (Google och länkförhandsvisningar)
 
 Vid varje publicering kör Netlify `node verktyg/forrendera.mjs` (build command i `netlify.toml`). Skriptet skriver in senaste filmen, filmrutnätet, artiklarna (med datum), Bilnytt, Veckans fråga, podden och Veckans nya bil direkt i `index.html`, och alla artikelkort med datum i `artiklar/index.html`. Då ser sökmotorer och delningsförhandsvisningar innehållet utan att köra JavaScript. JavaScriptet ersätter sedan med färskt innehåll som förut. Skriptet stoppar aldrig en publicering. Testa lokalt: `node verktyg/forrendera.mjs --test` (skriver till /tmp/forrendera).
