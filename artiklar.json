@@ -1,6 +1,34 @@
 {
   "artiklar": [
     {
+      "slug": "arets-testbil-2026",
+      "rubrik": "Den kom sist i trippeltestet. Nu är den Årets testbil 2026",
+      "ingress": "Över 110 testade bilar, två biltestare och en Volvo C70 som inspelningsstudio. Felix Björklund och jag har utsett årets roligaste, tråkigaste, största flopp och Årets testbil. En del av er kommer att protestera.",
+      "datum": "2026-12-24",
+      "publiceras": "2026-12-24 18:00",
+      "filmdatum": "2026-12-24",
+      "kategori": "Podd",
+      "bild": "/img/artiklar/arets-testbil-2026/hero.jpg",
+      "marken": [
+        "Volvo",
+        "BMW",
+        "Mercedes",
+        "Audi",
+        "BYD",
+        "Porsche",
+        "Toyota",
+        "Zeekr"
+      ],
+      "amnen": [
+        "EX60",
+        "elbil",
+        "SUV",
+        "podd",
+        "årets bil"
+      ],
+      "film": "cSxJqWaYXcU"
+    },
+    {
       "slug": "volvos-kris-varre-an-jag-trott",
       "rubrik": "Volvos kris – värre än jag trott",
       "ingress": "EX60 fick över 50 000 beställningar, men fabriken i Torslanda bygger bara en bråkdel. Några källor påstår att Volvos ödesbil EX60 kan behöva konstrueras om. Volvo säger blankt nej. Samtidigt sitter den nya chefen fast hos Volkswagen – men vill komma loss tidigare.",
