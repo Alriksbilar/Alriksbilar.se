@@ -70,3 +70,7 @@ Avdelningen /planboken/ samlar allt om bilens ekonomi: verktygen (/bilkostnad/, 
 - `filmer`: `[{id, titel, artikel}]` – med `artikel` går kortet till artikeln på sajten, annars till YouTube.
 
 Sponsorlänkar går via `/api/klick?till=<id>` (`netlify/functions/klick.mjs`): klicket räknas per sponsor och månad i Netlify Blobs (butiken "klick") och besökaren skickas vidare. Bara sponsorer som finns i `planboken.json` går att länka till. Statistik: `/api/klick?visa=1&nyckel=<KLICK_NYCKEL>` – lägg in miljövariabeln KLICK_NYCKEL (valfritt lösenord) i Netlify först.
+
+## Rörliga skyltar i artiklar
+
+`js/animskyltar.js` ritar samma animerade grafik som i filmerna: räckvidd, laddning, kostnad och laddkurva. Lägg in skriptet före `relaterat.js` och använd `<figure class="anim" data-anim='{…}'><img src="…stillbild.jpg" alt="…"></figure>`. Bilden visas utan JavaScript och läses av Google, så alt-texten ska innehålla siffrorna. Fält: `typ` (rackvidd, laddning, kostnad, laddkurva), `rubrik` [vit, gul], `bilar` [[märke, modell], …] i bokstavsordning, `varden` (en siffra per bil: mil, mil eller kr/mån), `fot`. Laddning: `minuter`. Kostnad: `manader`, `etikett`. Laddkurva: `punkter` [[procent, kW], …] per bil, `topp` och `ihop:1` för hopskriven rubrik. 2–4 bilar. Exempel: artiklar/trippeltest-volvo-ex60-polestar-4-tesla-model-y/.

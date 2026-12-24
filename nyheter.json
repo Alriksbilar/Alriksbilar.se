@@ -1,25 +1,32 @@
 {
-  "uppdaterad": "2026-12-23",
+  "uppdaterad": "2026-12-24",
   "nyheter": [
     {
-      "rubrik": "Ny elsuv för under 400 000 kronor – men vänta inte med kaffet vid laddaren",
-      "betyder": "Fiat Grizzly och Grizzly Fastback kostar från 399 000 kronor i Sverige och 449 000 kronor för dyraste La Prima, med säljstart i början av 2027. Upp till 41 mil räckvidd med det större batteriet, men snabbladdningen stannar vid 100 kW – 20 till 80 procent tar 28 minuter.",
-      "kalla": "Allt om Elbil",
-      "url": "https://alltomelbil.se/fiats-nya-elbilar-far-svenska-priser-fran-399-000-kronor/",
-      "datum": "2026-12-22"
-    },
-    {
-      "rubrik": "Mötet om bensinbilarnas framtid var över på några minuter",
-      "betyder": "EU-länderna kunde inte enas om att lätta på kravet för 2035, och frågan skjuts till nästa år när Litauen tar över ordförandeskapet. Tills vidare gäller alltså att nya bilar ska släppa ut 100 procent mindre koldioxid 2035 än 2021 – bilar som redan rullar berörs inte.",
+      "rubrik": "Världens största bilmarknad tvingar tillbaka knapparna",
+      "betyder": "Kina kräver fysiska reglage för bland annat blinkers, varningsblinkers, signalhorn, växelväljare, torkare och avimning – i nya modeller från juli 2028 och i alla modeller från januari 2029. Många bilar byggs för hela världen, så knapparna kan följa med hit.",
       "kalla": "Carup",
-      "url": "https://carup.se/motorforbudet-kvar-kollaps-i-eus-forhandling/",
-      "datum": "2026-12-22"
+      "url": "https://carup.se/klart-forbjuder-bilar-utan-knappar/",
+      "datum": "2026-12-23"
     },
     {
-      "rubrik": "Tullen som skulle slå till på nyårsdagen skjuts upp i tre år",
-      "betyder": "EU och Storbritannien slopar tills vidare de hårdare ursprungsreglerna för batterier, som annars hade gett 10 procents tull på elbilar mellan marknaderna från 1 januari. Det gäller bland annat Nissan Leaf och Stellantis elektriska skåpbilar, som byggs i Storbritannien – undantaget löper till slutet av 2029.",
+      "rubrik": "Volvochefen varnar för ”mycket tuffa motvindar” – och räknar upp tre",
+      "betyder": "Håkan Samuelsson pekar på fallande försäljning i Kina, 15 procents tull i USA och tunnare marginaler på elbilar. Volvo gick 3,7 miljarder kronor back i tredje kvartalet och skär 2 500 jobb – målet är 8 procents rörelsemarginal.",
+      "kalla": "Fortune",
+      "url": "https://fortune.com/2026/12/23/volvo-cars-ceo-warns-of-very-tough-headwinds-for-europes-auto-industry/",
+      "datum": "2026-12-23"
+    },
+    {
+      "rubrik": "Elbilen blir ett eluttag – men bara om den är ny nog",
+      "betyder": "Tesla Model 3 och Model Y byggda från slutet av 2026 kan driva motorvärmare, verktyg eller elcykelladdare ur batteriet, med upp till 3,7 kW i de flesta länder. Adaptern kostar 115 euro i Tyskland och säljs från januari.",
       "kalla": "electrive.com",
-      "url": "https://www.electrive.com/2026/12/22/uk-eu-to-pause-new-ev-export-tariffs/",
+      "url": "https://www.electrive.com/2026/12/23/new-tesla-model-y-and-model-3-are-now-v2l-capable/",
+      "datum": "2026-12-23"
+    },
+    {
+      "rubrik": "Var fjärde ny bil i EU går på el – men det är inte den som säljer mest",
+      "betyder": "Januari–november 2026 var 24,2 procent av nya bilar i EU rena elbilar, mot 16,9 procent ett år tidigare. Elhybriderna är störst med 35,7 procent, medan bensinbilarna föll från 27 till 20,3 procent.",
+      "kalla": "ACEA",
+      "url": "https://www.acea.auto/pc-registrations/new-car-registrations-5-6-in-november-2026-yearto-date-battery-electric-24-2-market-share/",
       "datum": "2026-12-22"
     }
   ]

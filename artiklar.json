@@ -1,6 +1,33 @@
 {
   "artiklar": [
     {
+      "slug": "trippeltest-volvo-ex60-polestar-4-tesla-model-y",
+      "rubrik": "Volvo EX60, Tesla Model Y eller Polestar 4? Fel val kostar 100 000 kronor",
+      "ingress": "Över 50 000 har beställt Volvo EX60 och får vänta ungefär ett år. Är den värd det? Vi har mätt räckvidd, laddning och bagage – och räknat på köp, privatleasing och tjänstebil.",
+      "datum": "2026-12-27",
+      "publiceras": "2026-12-27 18:00",
+      "filmdatum": "2026-12-27",
+      "film": "XOqI3nfAjCk",
+      "kategori": "Trippeltest",
+      "bild": "/img/artiklar/trippeltest-volvo-ex60-polestar-4-tesla-model-y/hero.jpg",
+      "marken": [
+        "Volvo",
+        "Tesla",
+        "Polestar"
+      ],
+      "amnen": [
+        "EX60",
+        "elbil",
+        "SUV",
+        "privatleasing",
+        "bilekonomi",
+        "laddning",
+        "FSD",
+        "Tesla Assisterad körning"
+      ],
+      "avdelning": "Plånboken"
+    },
+    {
       "slug": "arets-testbil-2026",
       "rubrik": "Den kom sist i trippeltestet. Nu är den Årets testbil 2026",
       "ingress": "Över 110 testade bilar, två biltestare och en Volvo C70 som inspelningsstudio. Felix Björklund och jag har utsett årets roligaste, tråkigaste, största flopp och Årets testbil. En del av er kommer att protestera.",
