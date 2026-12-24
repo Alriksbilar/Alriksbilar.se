@@ -1,10 +1,11 @@
 {
-  "id": "2026-12-18-ex60-vanta",
-  "fraga": "Skulle du vänta i ett år på en Volvo EX60, eller köpa en Polestar 4 SUV, Tesla Model Y eller BMW iX3?",
+  "id": "2026-12-24-volvos-storsta-problem",
+  "fraga": "Vad är Volvos största problem just nu?",
   "alternativ": [
-    {"kort": "EX60", "text": "Jag väntar ett år på Volvo EX60"},
-    {"kort": "Polestar 4", "text": "Jag köper en Polestar 4 SUV nu"},
-    {"kort": "Model Y", "text": "Jag köper en Tesla Model Y nu"},
-    {"kort": "iX3", "text": "Jag köper en BMW iX3 nu"}
+    {"kort": "Fabriken", "text": "EX60 byggs inte i den takt kunderna vill"},
+    {"kort": "Modellerna", "text": "Resten av modellprogrammet är för gammalt"},
+    {"kort": "Geely", "text": "Samarbetet med ägaren fungerar inte"},
+    {"kort": "Kina", "text": "Försäljningen i Kina rasar"},
+    {"kort": "Svacka", "text": "Inget – Volvo klarar sig"}
   ]
 }
