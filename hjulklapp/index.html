@@ -82,7 +82,7 @@
 
   <a class="filmpuff" id="hkFilm" href="https://youtu.be/WcFitX6G97g" target="_blank" rel="noopener"><img src="/img/hjulklapp-lada.jpg" alt="" loading="lazy"><span><small>FILMEN PÅ YOUTUBE</small><b>Alrik visar årets hjulklapp ▶</b></span></a>
 
-  <div class="hk-lage" id="hkFore" hidden><p><b>Tävlingen öppnar alldeles strax.</b> Du hinner fundera lite till.</p></div>
+  <div class="hk-lage" id="hkFore" hidden><p><b>Tävlingen öppnar julafton kl. 18.00.</b> Du hinner fundera lite till.</p></div>
   <div class="hk-lage" id="hkEfter" hidden><p><b>Tävlingen är stängd.</b> Tack för alla idéer! Vinnaren avslöjas först i <a href="/#nyhetsbrev">Alriks Bilbrev</a> onsdag 13 januari.</p></div>
 
   <form class="hk-form" id="hkForm" name="hjulklapp" method="POST" data-netlify="true" netlify-honeypot="bot-field">
@@ -154,7 +154,7 @@
   const lage = () => { const n = Date.now(); return n < START ? 'fore' : n >= SLUT ? 'efter' : 'oppen'; };
   const visa = () => { const l = lage(); $('hkFore').hidden = l !== 'fore'; $('hkEfter').hidden = l !== 'efter'; f.hidden = l !== 'oppen'; };
   visa();
-  $('hkFilm').hidden = Date.now() < Date.parse('2026-12-24T19:00:00+01:00'); // filmens släpptid
+  $('hkFilm').hidden = Date.now() < Date.parse('2026-12-24T18:00:00+01:00'); // filmens släpptid
   const antal = () => (ide.value.trim().match(/\S+/g) || []).length;
   const rakna = () => {
     const n = antal(); ord.textContent = n + ' av 50 ord'; ord.classList.toggle('over', n > 50);
