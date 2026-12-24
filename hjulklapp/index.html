@@ -46,8 +46,9 @@
 </header>
 
 <style>
+.hk-top{overflow:hidden}
 .hk-top .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:30px;align-items:center;padding-bottom:34px}
-.hk-bild{width:100%;height:auto}
+.hk-lada{position:relative;padding-top:52px}.hk-lada img{width:100%;height:auto;border-radius:8px;box-shadow:0 0 0 2px #333,0 18px 50px rgba(217,120,40,.28)}.hk-rosett{position:absolute;z-index:1;top:0;left:50%;width:150px;margin-left:-75px}
 .hk-form{display:grid;gap:18px;background:#fff;border-radius:var(--radius);box-shadow:0 0 0 1px var(--line);border-top:6px solid var(--yellow);padding:24px;margin:30px 0}
 .hk-form h2{margin:0}
 .hk-form label{font-weight:700;color:var(--black)}
@@ -65,25 +66,13 @@
 .hk-lage{background:var(--black);color:#fff;border-radius:var(--radius);border-left:8px solid var(--yellow);padding:20px 24px;margin:30px 0}
 .art .hk-lage p{margin:0}
 .hk-regler li{margin-bottom:9px}
-@media (max-width:760px){.hk-top .wrap{grid-template-columns:1fr;gap:12px}.hk-bild{max-width:340px;margin:auto}}
+@media (max-width:760px){.hk-top .wrap{grid-template-columns:1fr;gap:12px}.hk-lada{max-width:440px;margin:auto}}
 </style>
 <div class="art-top hk-top"><div class="wrap">
   <div><div class="kicker">Årets hjulklapp</div>
   <h1>Vad ska jag göra för film 2027?</h1>
   <div class="byline" style="margin:0">Tävla senast onsdag 6 januari 2027</div></div>
-  <svg class="hk-bild" viewBox="0 0 520 330" role="img" aria-label="Ett inslaget paket på fyra hjul">
-<g stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".45"><path d="M8 150h62M28 190h42M0 230h70"/></g>
-<ellipse cx="300" cy="306" rx="205" ry="9" fill="#000" opacity=".5"/>
-<rect x="100" y="112" width="390" height="150" rx="16" fill="#2b8375"/>
-<rect x="88" y="92" width="414" height="42" rx="10" fill="#1d5c52"/>
-<rect x="272" y="92" width="46" height="170" fill="#ffe600"/>
-<rect x="100" y="182" width="390" height="26" fill="#ffe600"/>
-<g fill="none" stroke="#ffe600" stroke-width="17" stroke-linejoin="round"><path d="M295 90C250 8 176 22 196 62c12 24 60 28 99 28z"/><path d="M295 90C340 8 414 22 394 62c-12 24-60 28-99 28z"/></g>
-<rect x="277" y="72" width="36" height="28" rx="8" fill="#ffe600"/>
-<path d="M480 150h14a8 8 0 0 1 8 8v14a8 8 0 0 1-8 8h-14z" fill="#f7f1e3"/>
-<g id="hj"><circle cx="180" cy="262" r="46" fill="#0b0b0b" stroke="#3a3a3a" stroke-width="3"/><circle cx="180" cy="262" r="29" fill="#f7f1e3"/><g stroke="#141414" stroke-width="3"><path d="M180 234v56M152 262h56M160 242l40 40M200 242l-40 40"/></g><circle cx="180" cy="262" r="8" fill="#ffe600" stroke="#141414" stroke-width="3"/></g>
-<use href="#hj" x="232"/>
-</svg>
+  <div class="hk-lada"><svg class="hk-rosett" viewBox="170 0 250 110" aria-hidden="true"><g fill="none" stroke="#ffe600" stroke-width="17" stroke-linejoin="round"><path d="M295 90C250 8 176 22 196 62c12 24 60 28 99 28z"/><path d="M295 90C340 8 414 22 394 62c-12 24-60 28-99 28z"/></g><rect x="277" y="72" width="36" height="28" rx="8" fill="#ffe600"/></svg><img src="/img/hjulklapp-lada.jpg" width="1200" height="800" alt="Kartongen med Legos byggsats av Jaguar E-Type, 1 673 delar"></div>
 </div></div>
 <article class="art"><div class="wrap">
   <p class="ingress">1 673 delar. Och inte en enda av dem rostar. Bästa filmidén vinner en Jaguar E-Type, av Lego visserligen, värd 1 799 kronor.</p>
@@ -91,7 +80,9 @@
   <p>Berätta vilken film jag ska göra 2027, och varför. En bil, en resa, ett test, en fråga som ingen vågar svara på? Allt går.</p>
   <p>Jag väljer fem finalister. Kanalens medlemmar röstar. Och filmen? Den vill jag gärna göra. Men tänk på att det är jag som ska betala den. En jorden runt-resa i Rolls-Royce är en strålande idé, och en usel chans att vinna.</p>
 
-  <div class="hk-lage" id="hkFore" hidden><p><b>Tävlingen öppnar lördag 26 december.</b> Du hinner fundera lite till.</p></div>
+  <a class="filmpuff" id="hkFilm" href="https://youtu.be/WcFitX6G97g" target="_blank" rel="noopener"><img src="/img/hjulklapp-lada.jpg" alt="" loading="lazy"><span><small>FILMEN PÅ YOUTUBE</small><b>Alrik visar årets hjulklapp ▶</b></span></a>
+
+  <div class="hk-lage" id="hkFore" hidden><p><b>Tävlingen öppnar alldeles strax.</b> Du hinner fundera lite till.</p></div>
   <div class="hk-lage" id="hkEfter" hidden><p><b>Tävlingen är stängd.</b> Tack för alla idéer! Vinnaren avslöjas först i <a href="/#nyhetsbrev">Alriks Bilbrev</a> onsdag 13 januari.</p></div>
 
   <form class="hk-form" id="hkForm" name="hjulklapp" method="POST" data-netlify="true" netlify-honeypot="bot-field">
@@ -111,7 +102,7 @@
 
   <h2>Så går det till</h2>
   <ul class="checklista">
-    <li><b>26 december–6 januari:</b> du skickar in din idé.</li>
+    <li><b>Till och med 6 januari:</b> du skickar in din idé.</li>
     <li><b>7–10 januari:</b> kanalens medlemmar röstar bland fem finalister.</li>
     <li><b>13 januari:</b> vinnaren avslöjas i Alriks Bilbrev.</li>
   </ul>
@@ -158,11 +149,12 @@
 <script>
 (() => {
   // Tävlingen öppnar och stänger sig själv (svensk tid).
-  const START = Date.parse('2026-12-26T06:00:00+01:00'), SLUT = Date.parse('2027-01-07T00:00:00+01:00');
+  const START = Date.parse('2026-12-24T18:00:00+01:00'), SLUT = Date.parse('2027-01-07T00:00:00+01:00');
   const $ = id => document.getElementById(id), f = $('hkForm'), ide = $('hkIde'), ord = $('hkOrd'), msg = $('hkMsg');
   const lage = () => { const n = Date.now(); return n < START ? 'fore' : n >= SLUT ? 'efter' : 'oppen'; };
   const visa = () => { const l = lage(); $('hkFore').hidden = l !== 'fore'; $('hkEfter').hidden = l !== 'efter'; f.hidden = l !== 'oppen'; };
   visa();
+  $('hkFilm').hidden = Date.now() < Date.parse('2026-12-24T19:00:00+01:00'); // filmens släpptid
   const antal = () => (ide.value.trim().match(/\S+/g) || []).length;
   const rakna = () => {
     const n = antal(); ord.textContent = n + ' av 50 ord'; ord.classList.toggle('over', n > 50);
