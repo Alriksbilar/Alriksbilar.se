@@ -1,32 +1,32 @@
 {
-  "uppdaterad": "2026-12-24",
+  "uppdaterad": "2026-12-25",
   "nyheter": [
     {
-      "rubrik": "Världens största bilmarknad tvingar tillbaka knapparna",
-      "betyder": "Kina kräver fysiska reglage för bland annat blinkers, varningsblinkers, signalhorn, växelväljare, torkare och avimning – i nya modeller från juli 2028 och i alla modeller från januari 2029. Många bilar byggs för hela världen, så knapparna kan följa med hit.",
+      "rubrik": "Fabriken för Volvos billigare elbil är klar – leveranser väntas till sommaren",
+      "betyder": "Volvo uppger att nya fabriken i Košice i Slovakien kan bygga upp till 250 000 bilar om året. Där väntas EX50 byggas – mindre och billigare än EX60, med Tesla Model Y som måltavla och de första leveranserna runt sommaren 2027.",
       "kalla": "Carup",
-      "url": "https://carup.se/klart-forbjuder-bilar-utan-knappar/",
+      "url": "https://carup.se/volvos-stora-hopp-kan-gora-250-000-nya-elbilar/",
+      "datum": "2026-12-24"
+    },
+    {
+      "rubrik": "Volvochefen om bensinbilen: ”Inte en krona”",
+      "betyder": "Håkan Samuelsson säger till GP att Volvo inte lägger pengar på att utveckla bensinbilar, men säljer hybrider så länge kunderna vill ha dem – med motorer från Geelyägda Horse Powertrain. Kritikerna som tror att krisen började med elbilarna kallar han nostalgiker.",
+      "kalla": "Allt om Elbil",
+      "url": "https://alltomelbil.se/volvos-vd-slar-tillbaka-mot-elbilskritikerna-elbilarna-ar-battre/",
+      "datum": "2026-12-24"
+    },
+    {
+      "rubrik": "Ingen värme i hallen – Europas nya kinesiska småbilsfabrik står still",
+      "betyder": "Arbetare uppger att monteringen hos BYD i ungerska Szeged står still till minst 11 januari, bland annat för att hallen saknar värme. Fabriken ska bygga Dolphin Surf och Atto 2 för Europa från 2027 – BYD har inte bekräftat stoppet.",
+      "kalla": "CarNewsChina",
+      "url": "https://carnewschina.com/2026/12/23/byds-hungary-plant-halts-pre-production-until-january-11-report-says/",
       "datum": "2026-12-23"
     },
     {
-      "rubrik": "Volvochefen varnar för ”mycket tuffa motvindar” – och räknar upp tre",
-      "betyder": "Håkan Samuelsson pekar på fallande försäljning i Kina, 15 procents tull i USA och tunnare marginaler på elbilar. Volvo gick 3,7 miljarder kronor back i tredje kvartalet och skär 2 500 jobb – målet är 8 procents rörelsemarginal.",
-      "kalla": "Fortune",
-      "url": "https://fortune.com/2026/12/23/volvo-cars-ceo-warns-of-very-tough-headwinds-for-europes-auto-industry/",
-      "datum": "2026-12-23"
-    },
-    {
-      "rubrik": "Elbilen blir ett eluttag – men bara om den är ny nog",
-      "betyder": "Tesla Model 3 och Model Y byggda från slutet av 2026 kan driva motorvärmare, verktyg eller elcykelladdare ur batteriet, med upp till 3,7 kW i de flesta länder. Adaptern kostar 115 euro i Tyskland och säljs från januari.",
-      "kalla": "electrive.com",
-      "url": "https://www.electrive.com/2026/12/23/new-tesla-model-y-and-model-3-are-now-v2l-capable/",
-      "datum": "2026-12-23"
-    },
-    {
-      "rubrik": "Var fjärde ny bil i EU går på el – men det är inte den som säljer mest",
-      "betyder": "Januari–november 2026 var 24,2 procent av nya bilar i EU rena elbilar, mot 16,9 procent ett år tidigare. Elhybriderna är störst med 35,7 procent, medan bensinbilarna föll från 27 till 20,3 procent.",
-      "kalla": "ACEA",
-      "url": "https://www.acea.auto/pc-registrations/new-car-registrations-5-6-in-november-2026-yearto-date-battery-electric-24-2-market-share/",
+      "rubrik": "Batterifabriken i Tyskland blir datahall – cellerna byggs i Skellefteå",
+      "betyder": "Lyten, som köpte resterna av Northvolt, tar över den planerade tyska batterifabriken för cirka 60 miljoner euro och bygger ett AI-datacenter först. Planen var 60 GWh och 3 000 jobb – batterier ska tillverkas i Skellefteå, där produktionen är igång.",
+      "kalla": "Elbilen",
+      "url": "https://elbilen.se/nyheter/i-stallet-for-batterier-lyten-bygger-datacenter-vid-planerad-northvoltfabrik/",
       "datum": "2026-12-22"
     }
   ]
