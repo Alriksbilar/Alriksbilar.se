@@ -1,33 +1,38 @@
 {
-  "uppdaterad": "2026-12-25",
+  "uppdaterad": "2026-12-26",
+  "tema": "Nya bilar i världen",
   "nyheter": [
     {
-      "rubrik": "Fabriken för Volvos billigare elbil är klar – leveranser väntas till sommaren",
-      "betyder": "Volvo uppger att nya fabriken i Košice i Slovakien kan bygga upp till 250 000 bilar om året. Där väntas EX50 byggas – mindre och billigare än EX60, med Tesla Model Y som måltavla och de första leveranserna runt sommaren 2027.",
-      "kalla": "Carup",
-      "url": "https://carup.se/volvos-stora-hopp-kan-gora-250-000-nya-elbilar/",
-      "datum": "2026-12-24"
-    },
-    {
-      "rubrik": "Volvochefen om bensinbilen: ”Inte en krona”",
-      "betyder": "Håkan Samuelsson säger till GP att Volvo inte lägger pengar på att utveckla bensinbilar, men säljer hybrider så länge kunderna vill ha dem – med motorer från Geelyägda Horse Powertrain. Kritikerna som tror att krisen började med elbilarna kallar han nostalgiker.",
-      "kalla": "Allt om Elbil",
-      "url": "https://alltomelbil.se/volvos-vd-slar-tillbaka-mot-elbilskritikerna-elbilarna-ar-battre/",
-      "datum": "2026-12-24"
-    },
-    {
-      "rubrik": "Ingen värme i hallen – Europas nya kinesiska småbilsfabrik står still",
-      "betyder": "Arbetare uppger att monteringen hos BYD i ungerska Szeged står still till minst 11 januari, bland annat för att hallen saknar värme. Fabriken ska bygga Dolphin Surf och Atto 2 för Europa från 2027 – BYD har inte bekräftat stoppet.",
+      "rubrik": "Fem meter terrängbil med Defender-profil – för 109 900 yuan",
+      "betyder": "BAIC började sälja bensinversionen av Xingtan 5X i Kina på juldagen. Den är 5 meter lång och har en tvåliters turbomotor på 187 kW (251 hk) och åttastegad automatlåda. Priset är 109 900–124 900 yuan. Några exportplaner har inte presenterats.",
       "kalla": "CarNewsChina",
-      "url": "https://carnewschina.com/2026/12/23/byds-hungary-plant-halts-pre-production-until-january-11-report-says/",
-      "datum": "2026-12-23"
+      "url": "https://carnewschina.com/2026/12/25/defender-resembling-petrol-powered-baic-xingtan-5x-launched-in-china/",
+      "datum": "2026-12-25",
+      "land": "🇨🇳 Kina"
     },
     {
-      "rubrik": "Batterifabriken i Tyskland blir datahall – cellerna byggs i Skellefteå",
-      "betyder": "Lyten, som köpte resterna av Northvolt, tar över den planerade tyska batterifabriken för cirka 60 miljoner euro och bygger ett AI-datacenter först. Planen var 60 GWh och 3 000 jobb – batterier ska tillverkas i Skellefteå, där produktionen är igång.",
-      "kalla": "Elbilen",
-      "url": "https://elbilen.se/nyheter/i-stallet-for-batterier-lyten-bygger-datacenter-vid-planerad-northvoltfabrik/",
-      "datum": "2026-12-22"
+      "rubrik": "Volkswagens största bil är utvecklad i Kina – nu säljs den i Vietnam",
+      "betyder": "Sexsitsiga ID. Era 9X är 5,2 meter lång och visades i Vietnam den 24 december. Två elmotorer på totalt 380 kW driver hjulen, och en 1,5-liters bensinmotor laddar batteriet: upp till 406 km på el enligt Volkswagen. Priset börjar på knappt 3 miljarder dong. Några Europaplaner har inte presenterats.",
+      "kalla": "VietNamNet",
+      "url": "https://vietnamnet.vn/volkswagen-ra-mau-suv-dien-erev-dau-tien-tai-viet-nam-id-era-9x-2587966.html",
+      "datum": "2026-12-24",
+      "land": "🇻🇳 Vietnam"
+    },
+    {
+      "rubrik": "KGM Rexton – den gamla terrängsuven blir laddhybrid som går 14 mil på el",
+      "betyder": "KGM, tidigare Ssangyong, visade nya Rexton den 23 december och tog emot förbeställningar samma dag. Den har en 1,5-liters turbomotor och upp till 32,4 kWh batteri: 141 km på el och 1 191 km totalt enligt KGM. Priset börjar på 43,9 miljoner won, och försäljningen startar i januari. Om den kommer till Sverige är inte sagt.",
+      "kalla": "Asia Business Daily",
+      "url": "https://view.asiae.co.kr/en/article/2026122315485269145",
+      "datum": "2026-12-23",
+      "land": "🇰🇷 Sydkorea"
+    },
+    {
+      "rubrik": "Toyota Camry – Japans nya sedan kommer med båt från Kentucky",
+      "betyder": "Efter tre års uppehåll säljs Camry i Japan igen från den 23 december, byggd i USA men med ratten till höger. Det är en hybrid med 2,5-liters bensinmotor på 186 hk och en elmotor på 136 hk. Priset är 4,3–5,2 miljoner yen. Toyota pekar på handeln med USA och på unga japaner som börjat gilla sedaner. Om den kommer till Sverige är inte sagt.",
+      "kalla": "Best Car Web",
+      "url": "https://bestcarweb.jp/?p=1683397",
+      "datum": "2026-11-25",
+      "land": "🇯🇵 Japan"
     }
   ]
 }
