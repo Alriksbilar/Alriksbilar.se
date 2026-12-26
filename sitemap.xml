@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://alriksbilar.se/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://alriksbilar.se/artiklar/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://alriksbilar.se/privatleasing/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://alriksbilar.se/bilkostnad/</loc><lastmod>2026-12-24</lastmod></url>
-  <url><loc>https://alriksbilar.se/planboken/</loc><lastmod>2026-12-24</lastmod></url>
+  <url><loc>https://alriksbilar.se/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://alriksbilar.se/artiklar/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://alriksbilar.se/privatleasing/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://alriksbilar.se/bilkostnad/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://alriksbilar.se/planboken/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://alriksbilar.se/hjulklapp/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://alriksbilar.se/artiklar/tesla-kontroller-innan-garantin-gar-ut/</loc><lastmod>2026-12-29</lastmod>
+    <image:image><image:loc>https://alriksbilar.se/img/artiklar/tesla-kontroller-innan-garantin-gar-ut/hero.jpg</image:loc></image:image></url>
   <url><loc>https://alriksbilar.se/artiklar/trippeltest-volvo-ex60-polestar-4-tesla-model-y/</loc><lastmod>2026-12-27</lastmod>
     <image:image><image:loc>https://alriksbilar.se/img/artiklar/trippeltest-volvo-ex60-polestar-4-tesla-model-y/hero.jpg</image:loc></image:image></url>
   <url><loc>https://alriksbilar.se/artiklar/arets-testbil-2026/</loc><lastmod>2026-12-24</lastmod>
