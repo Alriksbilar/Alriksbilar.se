@@ -72,16 +72,18 @@
     <div id="batDel" hidden><h2>Vilket batteri?</h2><div class="ab-val" id="batteri"></div></div>
 
     <div id="kortDel" hidden>
+      <h2>Med facit i hand: skulle du göra om köpet?</h2>
+      <div class="ab-val tre" id="igen"></div>
+      <div class="ab-f" id="istalletDel" hidden><label>Vad skulle du ha köpt i stället?<input id="istallet" maxlength="60" placeholder="Hoppa över om du inte vet"></label></div>
       <h2>Hur nöjd är du?</h2>
       <p class="ab-nb">Utgå från vad du köpte bilen till och vad den kostade.</p>
       <div id="nojd"></div>
-      <h3>Skulle du köpa samma bil igen?</h3><div class="ab-val tre" id="igen"></div>
       <label class="ab-hp" aria-hidden="true">Webbplats<input id="webbplats" tabindex="-1" autocomplete="off"></label>
       <button type="submit" class="btn yellow ab-go" id="skicka1">Lämna betyget</button>
     </div>
   </form>
 
-  <section id="tack" class="ab-tack" tabindex="-1" hidden><h2>Tack, betyget räknas!</h2><p>Har du två minuter till? Då hjälper du nästa köpare på riktigt. Hoppa över det du inte vet.</p><button type="button" class="ab-lank" data-tabort>Ta bort mitt svar</button></section>
+  <section id="tack" class="ab-tack" tabindex="-1" hidden><h2>Tack, betyget räknas!</h2><p>Har du två minuter till? Då hjälper du nästa köpare på riktigt. Hoppa över det du inte vet.</p><button type="button" class="btn yellow" id="dela" hidden>Kopiera länken till din bil</button> <button type="button" class="ab-lank" data-tabort>Ta bort mitt svar</button></section>
 
   <form id="langForm" novalidate hidden>
     <h2>Det här önskar jag att jag hade vetat före köpet</h2>
@@ -94,8 +96,12 @@
     <div class="ab-val tre" id="kop"></div>
     <div id="hyrDel" hidden><h3>Är batteriet köpt eller hyrt?</h3><div class="ab-val tre" id="hyr"></div></div>
     <div class="ab-f"><label>Vad betalade du, kronor<input id="pris" inputmode="numeric" placeholder="Till exempel 140 000"></label><label>Året du köpte den<input id="kopar" inputmode="numeric" placeholder="Till exempel 2024"></label><label>Reparationer senaste året, kronor<input id="rep" inputmode="numeric" placeholder="0 om inget har gått sönder"></label></div>
+    <h3>Har du bilen kvar?</h3><div class="ab-val tre" id="kvar"></div>
+    <div class="ab-f" id="saldDel" hidden><label>Vad sålde du den för, kronor<input id="saldfor" inputmode="numeric"></label></div>
+    <h2>Så mycket drar den</h2><p class="ab-nb">Titta i färddatorn. Hoppa över det du inte vet.</p>
+    <div class="ab-f"><label class="el">Förbrukning sommar, kWh per mil<input id="kwhSommar" inputmode="decimal" placeholder="Till exempel 1,5"></label><label class="el">Förbrukning vinter, kWh per mil<input id="kwhVinter" inputmode="decimal" placeholder="Till exempel 2,1"></label><label class="bransle">Förbrukning, liter per mil<input id="liter" inputmode="decimal" placeholder="Till exempel 0,7"></label></div>
     <h2>Lite om just din bil</h2>
-    <div class="ab-f"><label>Året den togs i trafik<input id="artal" inputmode="numeric" placeholder="Till exempel 2021"></label><label>Mätarställning, mil<input id="mil" inputmode="numeric" placeholder="Till exempel 7 500"></label><label class="el">Verklig räckvidd sommar, mil<input id="sommar" inputmode="numeric"></label><label class="el">Verklig räckvidd vinter, mil<input id="vinter" inputmode="numeric"></label></div>
+    <div class="ab-f"><label>Året den togs i trafik<input id="artal" inputmode="numeric" placeholder="Till exempel 2021"></label><label>Mätarställning, mil<input id="mil" inputmode="numeric" placeholder="Till exempel 7 500"></label><label class="el">Verklig räckvidd sommar, mil<input id="sommar" inputmode="numeric"></label><label class="el">Verklig räckvidd vinter, mil<input id="vinter" inputmode="numeric"></label><label class="el">Batteriets hälsa, procent (SOH)<input id="soh" inputmode="numeric" placeholder="Bara om du har mätt"></label></div>
     <h2>Bäst och sämst</h2>
     <div class="ab-f"><label>Det bästa med bilen<textarea id="bast" rows="3" maxlength="300"></textarea></label><label>Det sämsta med bilen<textarea id="samst" rows="3" maxlength="300"></textarea></label></div>
     <p class="ab-nb">Det du skriver kan citeras på sajten och i mina filmer, alltid utan namn. Skriv inga namn eller registreringsnummer.</p>

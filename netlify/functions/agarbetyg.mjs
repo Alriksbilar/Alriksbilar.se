@@ -2,7 +2,7 @@
 // Id:t är slumpat, sparas i läsarens webbläsare och fungerar som nyckel till det egna svaret.
 import { createHash, randomUUID } from "node:crypto";
 import { BILAR, OMRADEN, FEL, ANVANDNING, VARFOR, DRIVMEDEL, MIN_SNITT, MIN_PROCENT, ANKA_MINST } from "../lib/bilar.mjs";
-import { granska, statistik, arAnka } from "../lib/agarbetyg.mjs";
+import { granska, statistik, arAnka, slaIhop } from "../lib/agarbetyg.mjs";
 import { lager, allaSvar } from "../lib/agarlager.mjs";
 
 const PER_DYGN = 5; // nya svar per dygn från samma uppkoppling och webbläsare
@@ -46,14 +46,13 @@ export default async (req, context) => {
     const { svar, fel } = granska(b);
     if (fel) return json({ fel }, 400);
     const gammal = okId(b.id) ? await l.get(`svar/${svar.modell}/${b.id}`, { type: "json" }) : null;
-    if (arAnka(svar.omr)) { // Kalle Anka-betyg: sparas inte, och det som redan fanns tas bort
+    const helt = slaIhop(gammal, svar);
+    if (arAnka(helt.omr)) { // Kalle Anka-betyg: sparas inte, och det som redan fanns tas bort
       if (gammal) await l.delete(`svar/${svar.modell}/${b.id}`);
       return json({ anka: true });
     }
     if (!gammal && await forManga(l, req, context)) return json({ fel: "Det har kommit många betyg från din uppkoppling i dag. Försök igen i morgon." }, 429);
     const id = gammal ? b.id : randomUUID(), nu = new Date().toISOString().slice(0, 10);
-    // Första steget (kort) på ett svar som redan finns: behåll det som fyllts i tidigare.
-    const helt = b.kort && gammal ? { ...gammal, gen: svar.gen, batteri: svar.batteri, nojd: svar.nojd, igen: svar.igen } : svar;
     await l.setJSON(`svar/${svar.modell}/${id}`, { ...helt, id, skapad: gammal?.skapad || nu, andrad: nu });
     return json({ id });
   } catch (e) {

@@ -3,6 +3,7 @@ import { BILAR, OMRADEN, FEL, ANVANDNING, VARFOR, DRIVMEDEL, MIN_SNITT, MIN_PROC
 
 const text = (v, max) => typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, max) || null : null;
 const tal = (v, min, max) => { const n = typeof v === "number" ? v : typeof v === "string" && v.trim() ? Number(v) : NaN; return Number.isFinite(n) && n >= min && n <= max ? Math.round(n) : null; };
+const deci = (v, min, max) => { const n = typeof v === "number" ? v : typeof v === "string" && v.trim() ? Number(v.replace(",", ".")) : NaN; return n >= min && n <= max ? Math.round(n * 100) / 100 : null; };
 const betyg = v => typeof v === "number" && v >= 0 && v <= 5 && Number.isInteger(v * 2) ? v : null;
 const ur = (v, lista) => lista.includes(v) ? v : null;
 const flera = (v, lista) => Array.isArray(v) ? lista.filter(x => v.includes(x)) : [];
@@ -30,13 +31,18 @@ export function granska(b, nu = new Date()) {
   const el = bil ? bil.el : s.annan.drivmedel === "El" || s.annan.drivmedel === "Laddhybrid";
   s.nojd = betyg(b.nojd);
   s.igen = ur(b.igen, ["Ja", "Kanske", "Nej"]);
-  if (s.nojd === null || !s.igen) return { fel: "Dra i reglaget och svara på om du skulle köpa bilen igen." };
+  if (s.nojd === null || !s.igen) return { fel: "Svara på om du skulle göra om köpet och dra i reglaget." };
+  s.istallet = s.igen === "Ja" ? null : text(b.istallet, 60);
   const ar = nu.getFullYear() + 1;
   s.anv = ur(b.anv, ANVANDNING); s.varfor = flera(b.varfor, VARFOR);
   s.artal = tal(b.artal, 1950, ar); s.mil = tal(b.mil, 0, 100000);
+  const ren = bil ? bil.el : s.annan.drivmedel === "El"; // ren elbil: ingen bränsleförbrukning
+  if (el) { s.kwhSommar = deci(b.kwhSommar, 0.5, 6); s.kwhVinter = deci(b.kwhVinter, 0.5, 6); s.soh = tal(b.soh, 30, 100); }
+  if (!ren) s.liter = deci(b.liter, 0.1, 4);
   if (el) { s.sommar = tal(b.sommar, 1, 100); s.vinter = tal(b.vinter, 1, 100); }
   s.kop = ur(b.kop, ["Ny", "Begagnad", "Leasing"]);
   s.pris = tal(b.pris, 1000, 5000000); s.kopar = tal(b.kopar, 1950, ar); s.rep = tal(b.rep, 0, 1000000);
+  s.kvar = ur(b.kvar, ["Ja", "Såld"]); s.saldfor = s.kvar === "Såld" ? tal(b.saldfor, 0, 5000000) : null;
   s.omr = {};
   for (const o of OMRADEN) {
     if (o.el === "ja" && !el || o.el === "nej" && bil?.el) continue;
@@ -47,6 +53,16 @@ export function granska(b, nu = new Date()) {
   if (s.fel.length > 1) s.fel = s.fel.filter(x => x !== "Inget alls");
   s.vet = text(b.vet, 300); s.bast = text(b.bast, 300); s.samst = text(b.samst, 300);
   return { svar: s };
+}
+
+// Uppdatering av ett svar som redan finns: nya uppgifter gäller, tomma fält raderar inte det som fyllts i tidigare.
+export function slaIhop(gammal, ny) {
+  if (!gammal) return ny;
+  const tomt = v => v === null || v === undefined || (Array.isArray(v) && !v.length);
+  const ut = { ...gammal };
+  for (const [k, v] of Object.entries(ny)) if (!tomt(v) || ["gen", "batteri", "istallet"].includes(k)) ut[k] = v;
+  ut.omr = { ...gammal.omr, ...ny.omr };
+  return ut;
 }
 
 const snitt = l => Math.round(l.reduce((a, b) => a + b, 0) / l.length * 10) / 10;
@@ -64,7 +80,8 @@ export function statistik(svar) {
     const l = svar.filter(s => hemma(s) === b.id && !arAnka(s.omr)), ut = { id: b.id, n: l.length };
     if (l.length < MIN_SNITT) return ut;
     ut.nojd = snitt(l.map(s => s.nojd));
-    ut.igen = omNog(varden(l, s => s.igen), v => procent(v, ["Ja", "Kanske", "Nej"]), MIN_PROCENT);
+    ut.igen = { ja: l.filter(s => s.igen === "Ja").length, procent: l.length >= MIN_PROCENT ? procent(l.map(s => s.igen), ["Ja", "Kanske", "Nej"]) : null };
+    for (const k of ["kwhSommar", "kwhVinter", "liter", "soh"]) ut[k] = omNog(varden(l, s => s[k]), median);
     ut.sommar = omNog(varden(l, s => s.sommar), median); ut.vinter = omNog(varden(l, s => s.vinter), median);
     ut.prisBeg = omNog(varden(l.filter(s => s.kop === "Begagnad"), s => s.pris), median);
     ut.rep = omNog(varden(l, s => s.rep), median);

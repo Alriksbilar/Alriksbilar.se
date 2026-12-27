@@ -1,6 +1,6 @@
 // Testar Ägarbetygets kontroller och statistik: node verktyg/test-agarbetyg.mjs
 import assert from "node:assert/strict";
-import { granska, statistik, arAnka, hemma } from "../netlify/lib/agarbetyg.mjs";
+import { granska, statistik, arAnka, hemma, slaIhop } from "../netlify/lib/agarbetyg.mjs";
 const bas = { modell: "renault-zoe", gen: "g1", batteri: "41 kWh", nojd: 4.5, igen: "Ja" };
 assert.equal(granska(bas).svar.batteri, "41 kWh");
 assert.ok(granska({ ...bas, nojd: 4.3 }).fel); assert.ok(granska({ ...bas, nojd: "5" }).fel); assert.ok(granska({ ...bas, modell: "__proto__" }).fel);
@@ -14,5 +14,10 @@ const v70 = granska({ modell: "annan", annan: { marke: "Volvo", modell: "V70", d
 assert.deepEqual(v70.omr, { forbrukning: 4 }); assert.equal(v70.sommar, undefined); assert.equal(hemma(v70), null);
 assert.equal(hemma({ modell: "annan", annan: { marke: "nissan", modell: " LEAF" } }), "nissan-leaf");
 const z = n => statistik(Array.from({ length: n }, (_, i) => granska({ ...bas, nojd: i % 2 ? 4 : 5, sommar: 20 + i % 3, anv: "Pendling" }).svar)).find(s => s.id === "renault-zoe");
-assert.equal(z(9).nojd, undefined); assert.equal(z(10).nojd, 4.5); assert.equal(z(10).igen, null); assert.equal(z(30).igen.Ja, 100); assert.equal(z(12).anv[0].namn, "Pendling"); assert.equal(z(30).sommar, 21);
+assert.equal(z(9).nojd, undefined); assert.equal(z(10).nojd, 4.5); assert.deepEqual(z(10).igen, { ja: 10, procent: null }); assert.equal(z(30).igen.procent.Ja, 100); assert.equal(z(12).anv[0].namn, "Pendling"); assert.equal(z(30).sommar, 21);
+const f = granska({ ...bas, igen: "Nej", istallet: "Kia e-Niro", kwhSommar: "1,45", kwhVinter: 22, liter: "0,7", soh: "91", kvar: "Såld", saldfor: "60000" }).svar;
+assert.equal(f.kwhSommar, 1.45); assert.equal(f.kwhVinter, null); assert.equal(f.liter, undefined); assert.equal(f.soh, 91); assert.equal(f.istallet, "Kia e-Niro"); assert.equal(f.saldfor, 60000);
+assert.equal(granska({ modell: "annan", annan: { marke: "Volvo", modell: "V70", drivmedel: "Diesel" }, nojd: 4, igen: "Ja", liter: "0,65", kwhSommar: 2 }).svar.liter, 0.65);
+const h = slaIhop({ ...f, omr: { komfort: 3 } }, granska({ ...bas, nojd: 2, omr: { utrymme: 4 } }).svar);
+assert.equal(h.soh, 91); assert.equal(h.nojd, 2); assert.equal(h.istallet, null); assert.deepEqual(h.omr, { komfort: 3, utrymme: 4 });
 console.log("Ägarbetyget: alla tester gick igenom");
