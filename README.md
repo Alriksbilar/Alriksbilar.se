@@ -74,3 +74,7 @@ Sponsorlänkar går via `/api/klick?till=<id>` (`netlify/functions/klick.mjs`): 
 ## Rörliga skyltar i artiklar
 
 `js/animskyltar.js` ritar samma animerade grafik som i filmerna: räckvidd, laddning, kostnad och laddkurva. Lägg in skriptet före `relaterat.js` och använd `<figure class="anim" data-anim='{…}'><img src="…stillbild.jpg" alt="…"></figure>`. Bilden visas utan JavaScript och läses av Google, så alt-texten ska innehålla siffrorna. Fält: `typ` (rackvidd, laddning, kostnad, laddkurva), `rubrik` [vit, gul], `bilar` [[märke, modell], …] i bokstavsordning, `varden` (en siffra per bil: mil, mil eller kr/mån), `fot`. Laddning: `minuter`. Kostnad: `manader`, `etikett`. Laddkurva: `punkter` [[procent, kW], …] per bil, `topp` och `ihop:1` för hopskriven rubrik. 2–4 bilar. Exempel: artiklar/trippeltest-volvo-ex60-polestar-4-tesla-model-y/.
+
+## Sökrutan
+
+`js/sok.js` lägger ett förstoringsglas i huvudet på alla sidor och söker i artiklar (rubrik, märken, ämnen, ingress, brödtext), kanalens alla filmer och sajtens sidor. Länkbar: `/?sok=volvo`. Brödtexten kommer från `sokindex.json`, som `verktyg/sokindex.mjs` bygger vid varje publicering, efter att artiklar som väntar på sin tid tagits bort – nya artiklar kommer alltså med automatiskt. Filmerna kommer från `/api/sok` (samma sparade lista som topplistorna). Ny artikelsida behöver `<script src="/js/sok.js" defer></script>` före `</head>`. Nya fasta sidor läggs till i listan `SIDOR` i `js/sok.js`.
