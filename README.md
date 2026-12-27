@@ -78,3 +78,9 @@ Sponsorlänkar går via `/api/klick?till=<id>` (`netlify/functions/klick.mjs`): 
 ## Sökrutan
 
 `js/sok.js` lägger ett förstoringsglas i huvudet på alla sidor och söker i artiklar (rubrik, märken, ämnen, ingress, brödtext), kanalens alla filmer och sajtens sidor. Länkbar: `/?sok=volvo`. Brödtexten kommer från `sokindex.json`, som `verktyg/sokindex.mjs` bygger vid varje publicering, efter att artiklar som väntar på sin tid tagits bort – nya artiklar kommer alltså med automatiskt. Filmerna kommer från `/api/sok` (samma sparade lista som topplistorna). Ny artikelsida behöver `<script src="/js/sok.js" defer></script>` före `</head>`. Nya fasta sidor läggs till i listan `SIDOR` i `js/sok.js`.
+
+## Ägarbetyget (/agarbetyg/)
+
+Ägare sätter betyg på sina bilar. Sidan: `agarbetyg/index.html`, `js/agarbetyg.js`, `css/agarbetyg.css`. API: `netlify/functions/agarbetyg.mjs`. Kontroller och statistik: `netlify/lib/agarbetyg.mjs`. **Ny bil:** lägg ett block i `netlify/lib/bilar.mjs` och publicera. Ändra aldrig ett id som fått svar. Svar under "Min bil saknas" räknas in automatiskt om bilens `alias` stämmer. Gränserna (10 svar för snitt, 30 för procent, 5 områden för Kalle Anka-betyg) står i samma fil.
+
+Svaren ligger i Netlify Blobs (förrådet `agarbetyg`), aldrig i det här publika förrådet. En nattlig körning raderar fuskskyddets koder och gör en säkerhetskopia i veckan. Alla svar och Excel-nedladdning: `/agarbetyg/admin/`, som kräver miljövariabeln `AGARBETYG_NYCKEL` (minst 16 tecken) i Netlify. Testa: `node verktyg/test-agarbetyg.mjs`.

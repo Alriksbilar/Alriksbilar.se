@@ -8,6 +8,7 @@
   const SIDOR = [
     { u: '/planboken/', r: 'Plånboken', i: 'Allt om bilens ekonomi', o: 'bilekonomi ekonomi pengar kostnad spara' },
     { u: '/bilkostnad/', r: 'Vad kostar bilen? Räkna själv', i: 'Räkna ut vad bilen kostar per månad', o: 'kalkyl kalkylator bilkostnad månadskostnad värdeminskning försäkring' },
+    { u: '/agarbetyg/', r: 'Ägarbetyget – sätt betyg på din bil', i: 'Så nöjda är ägarna, och så röstar du', o: 'ägare betyg omdöme enkät databas nissan leaf renault zoe mg zs' },
     { u: '/privatleasing/', r: 'Privatleasing – billigast just nu', i: 'Listan med låga månadskostnader', o: 'leasing leasa privatleasa hyra erbjudande' },
     { u: '/#podd', r: 'Podden Varför? – Därför!', i: 'Alrik och Felix Björklund', o: 'podd podcast poddcast spotify avsnitt felix' },
     { u: '/#fragan', r: 'Veckans fråga och tipsa Alrik', i: 'Rösta, fråga eller tipsa', o: 'omröstning rösta tips fråga' },

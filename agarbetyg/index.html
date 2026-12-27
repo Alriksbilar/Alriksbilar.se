@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ägarbetyget: blev elbilen ett bra köp? Ägarna svarar – Alriks Bilar</title>
+<meta name="description" content="Äger du en MG ZS EV, Nissan Leaf eller Renault Zoe? Sätt betyg på bilen och berätta vad du önskar att du hade vetat före köpet. Se vad andra ägare tycker.">
+<link rel="canonical" href="https://alriksbilar.se/agarbetyg/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Blev det ett bra köp? Sätt betyg på din bil">
+<meta property="og:description" content="Äger du en MG ZS EV, Nissan Leaf eller Renault Zoe? Sätt betyg på bilen och berätta vad du önskar att du hade vetat före köpet. Se vad andra ägare tycker.">
+<meta property="og:url" content="https://alriksbilar.se/agarbetyg/">
+<meta property="og:image" content="https://alriksbilar.se/img/bakom-kameran.jpg">
+<meta property="og:locale" content="sv_SE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/img/logo-alriks-bilar.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,800;1,800;1,900&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/artikel.css">
+<link rel="stylesheet" href="/css/agarbetyg.css">
+<script src="/js/sok.js" defer></script>
+<script src="/js/agarbetyg.js" defer></script>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/img/logo-alriks-bilar.png" alt="Alriks Bilar"><span>Alriks Bilar</span></a>
+    <nav aria-label="Huvudmeny">
+      <a class="nl" href="/#filmer">Filmer</a>
+      <a class="nl" href="/artiklar/">Artiklar</a>
+      <a class="nl" href="/planboken/">Plånboken</a>
+      <a class="nl" href="/#podd">Podden</a>
+      <a class="nl" href="/#samarbeten">Samarbeten</a>
+      <a class="join" href="/#medlem">★ Bli medlem</a>
+      <a class="en" href="https://www.youtube.com/@AlriksCars" target="_blank" rel="noopener" title="Alriks Cars – in English"><img src="/img/logo-alriks-cars.png" alt=""><span>EN</span></a>
+      <button class="menyknapp" id="menyKnapp" aria-expanded="false" aria-controls="menyPanel"><span class="burger" aria-hidden="true"></span><span class="mt">Meny</span></button>
+    </nav>
+  </div>
+  <div class="meny-panel" id="menyPanel" hidden>
+    <div class="wrap meny-grid">
+      <div><div class="mh">Titta</div><a href="/#filmer">Senaste filmerna</a><a href="/#shortsWrap">Shorts</a><a href="/#topp">Topplistan</a><a href="/#spellistorWrap">Spellistor</a></div>
+      <div><div class="mh">Var med</div><a href="/#fragan">Veckans fråga</a><a href="/agarbetyg/">Sätt betyg på din bil</a><a href="/#fragan">Fråga podden</a><a href="/#nyhetsbrev">Nyhetsbrevet</a><a href="/#medlem">Bli medlem</a></div>
+      <div><div class="mh">Lyssna &amp; läs</div><a href="/artiklar/">Artiklar</a><a href="/planboken/">Plånboken – bilekonomi</a><a href="/privatleasing/">Privatleasing – billigast just nu</a><a href="/bilkostnad/">Vad kostar bilen? Räkna själv</a><a href="/#podd">Podden Varför? – Därför!</a><a href="/#nyheter">Bilnytt</a></div>
+      <div><div class="mh">Alrik</div><a href="/#om">Om Alrik</a><a href="/#samarbeten">Samarbeten</a><a href="/#kontakt">Kontakt</a><a href="https://www.youtube.com/@AlriksCars" target="_blank" rel="noopener">Alriks Cars – in English</a></div>
+    </div>
+  </div>
+</header>
+
+<div class="art-top" style="padding-bottom:30px">
+  <div class="wrap">
+    <div class="kicker"><a class="pb-etikett" href="/planboken/">Plånboken</a>Ägarbetyget</div>
+    <h1>Blev det ett bra köp?</h1>
+    <p class="ab-in">Jag testar en bil i några veckor. Du har levt med den. Berätta vad jag missar!</p>
+    <p class="ab-anka"><b>Kalle Anka-betyg raderas.</b> Full pott rakt över eller bottenbetyg rakt över försvinner automatiskt. Ingen bil är perfekt, och nästan ingen är värdelös.</p>
+  </div>
+</div>
+
+<main class="ab wrap" id="ab">
+  <noscript><p>Formuläret behöver JavaScript för att fungera.</p></noscript>
+  <p id="abFel" class="ab-fel" role="alert" hidden></p>
+  <form id="abForm" novalidate hidden>
+    <h2>Vilken bil har du?</h2>
+    <div class="ab-val" id="bil"></div>
+    <div id="annanDel" hidden>
+      <p class="ab-nb">Sätt betyg ändå! Ditt svar sparas och räknas in när bilen läggs till. De mest önskade bilarna kommer först.</p>
+      <div class="ab-f"><label>Märke<input id="annanMarke" maxlength="30" placeholder="Till exempel Volvo"></label><label>Modell<input id="annanModell" maxlength="40" placeholder="Till exempel V70"></label></div>
+      <h3>Drivmedel</h3><div class="ab-val" id="drivmedel"></div>
+    </div>
+    <div id="genDel" hidden><h2>Vilken av dem är din?</h2><div class="ab-val" id="gen"></div></div>
+    <div id="batDel" hidden><h2>Vilket batteri?</h2><div class="ab-val" id="batteri"></div></div>
+
+    <div id="kortDel" hidden>
+      <h2>Hur nöjd är du?</h2>
+      <p class="ab-nb">Utgå från vad du köpte bilen till och vad den kostade.</p>
+      <div id="nojd"></div>
+      <h3>Skulle du köpa samma bil igen?</h3><div class="ab-val tre" id="igen"></div>
+      <label class="ab-hp" aria-hidden="true">Webbplats<input id="webbplats" tabindex="-1" autocomplete="off"></label>
+      <button type="submit" class="btn yellow ab-go" id="skicka1">Lämna betyget</button>
+    </div>
+  </form>
+
+  <section id="tack" class="ab-tack" tabindex="-1" hidden><h2>Tack, betyget räknas!</h2><p>Har du två minuter till? Då hjälper du nästa köpare på riktigt. Hoppa över det du inte vet.</p><button type="button" class="ab-lank" data-tabort>Ta bort mitt svar</button></section>
+
+  <form id="langForm" novalidate hidden>
+    <h2>Det här önskar jag att jag hade vetat före köpet</h2>
+    <label class="ab-sr" for="vet">Det här önskar jag att jag hade vetat före köpet</label><textarea id="vet" rows="3" maxlength="300"></textarea>
+    <h2>Vad använder du bilen mest till?</h2><div class="ab-val" id="anv"></div>
+    <h2>Varför köpte du den?</h2><p class="ab-nb">Välj gärna flera.</p><div class="ab-val" id="varfor"></div>
+    <h2>Sätt betyg på delarna</h2><p class="ab-nb">0 är missnöjd, 5 är supernöjd. Kom ihåg: samma ytterbetyg på allt raderas.</p><div id="omr"></div>
+    <h2>Vad har krånglat?</h2><p class="ab-nb">Kryssa i allt som har behövt åtgärdas under din tid med bilen.</p><div class="ab-val" id="fel"></div>
+    <h2>Pengarna</h2><p class="ab-nb">Ungefärliga siffror räcker. De visas bara sammanslagna, aldrig en och en.</p>
+    <div class="ab-val tre" id="kop"></div>
+    <div id="hyrDel" hidden><h3>Är batteriet köpt eller hyrt?</h3><div class="ab-val tre" id="hyr"></div></div>
+    <div class="ab-f"><label>Vad betalade du, kronor<input id="pris" inputmode="numeric" placeholder="Till exempel 140 000"></label><label>Året du köpte den<input id="kopar" inputmode="numeric" placeholder="Till exempel 2024"></label><label>Reparationer senaste året, kronor<input id="rep" inputmode="numeric" placeholder="0 om inget har gått sönder"></label></div>
+    <h2>Lite om just din bil</h2>
+    <div class="ab-f"><label>Året den togs i trafik<input id="artal" inputmode="numeric" placeholder="Till exempel 2021"></label><label>Mätarställning, mil<input id="mil" inputmode="numeric" placeholder="Till exempel 7 500"></label><label class="el">Verklig räckvidd sommar, mil<input id="sommar" inputmode="numeric"></label><label class="el">Verklig räckvidd vinter, mil<input id="vinter" inputmode="numeric"></label></div>
+    <h2>Bäst och sämst</h2>
+    <div class="ab-f"><label>Det bästa med bilen<textarea id="bast" rows="3" maxlength="300"></textarea></label><label>Det sämsta med bilen<textarea id="samst" rows="3" maxlength="300"></textarea></label></div>
+    <p class="ab-nb">Det du skriver kan citeras på sajten och i mina filmer, alltid utan namn. Skriv inga namn eller registreringsnummer.</p>
+    <button type="submit" class="btn yellow ab-go" id="skicka2">Skicka resten</button>
+  </form>
+
+  <section id="resultat"></section>
+
+  <section class="ab-info">
+    <h2>Så fungerar det</h2>
+    <p>Snitt visas först när minst tio ägare har svarat. Procent visas från trettio svar. De som svarar har själva valt att göra det, så siffrorna visar vad de tycker och inte vad alla ägare i Sverige tycker. Betygen mäter hur nöjda ägarna är, inte vilken bil som är bäst.</p>
+    <p>Vi frågar inte efter namn eller mejl och sparar inte din ip-adress. För att stoppa fusk sparas en kod som bygger på den. Koden raderas inom två dygn. Du kan ändra eller ta bort ditt svar här på sidan, om du använder samma webbläsare. Annars mejlar du <a href="mailto:alrik@alriksbilar.se">alrik@alriksbilar.se</a>.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="/"><img src="/img/logo-alriks-bilar.png" alt="" style="width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 3px var(--yellow)"><span style="color:#fff">Alriks Bilar</span></a>
+    <div class="social">
+      <a href="https://www.youtube.com/@alriksbilar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>Alriks Bilar</a>
+      <a href="https://www.youtube.com/@AlriksCars" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>Alriks Cars</a>
+      <a href="https://www.instagram.com/alriksoderlind" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></svg>Instagram</a>
+      <a href="https://www.linkedin.com/in/alrik-s%C3%B6derlind-9759b028/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>LinkedIn</a>
+    </div>
+    <small>© <span id="yr">2026</span> Alriks Bilar</small>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const k = document.getElementById('menyKnapp'), p = document.getElementById('menyPanel');
+  const satt = o => { p.hidden = !o; k.setAttribute('aria-expanded', o); };
+  k.onclick = () => satt(p.hidden);
+  p.addEventListener('click', e => { if (e.target.closest('a')) satt(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') satt(false); });
+})();
+</script>
+</body>
+</html>

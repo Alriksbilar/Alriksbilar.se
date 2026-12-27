@@ -1,0 +1,119 @@
+// Ägarbetyget: formulär och resultat. Bilar och frågor kommer från /api/agarbetyg (netlify/lib/bilar.mjs).
+(() => {
+  const $ = id => document.getElementById(id), API = '/api/agarbetyg', MINNE = 'agarbetyg';
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const sv = n => String(n).replace('.', ','), kr = n => Math.round(n).toLocaleString('sv-SE');
+  const VET = 'Vet inte';
+  let D, bil = null, el = true, ankVarnad = false;
+  const val = {}; // valda knappar
+  let minne = {}; try { minne = JSON.parse(localStorage.getItem(MINNE)) || {}; } catch {}
+  const nyckel = () => bil.id === 'annan' ? 'annan ' + ($('annanMarke').value + ' ' + $('annanModell').value).trim().toLowerCase() : bil.id;
+  const kom = () => { try { localStorage.setItem(MINNE, JSON.stringify(minne)); } catch {} };
+
+  const fel = t => { $('abFel').hidden = !t; $('abFel').textContent = t || ''; };
+  const knappar = (id, lista, cb, flera) => {
+    const e = $(id); val[id] = flera ? [] : null;
+    e.innerHTML = lista.map((x, i) => `<button type="button" aria-pressed="false" data-i="${i}"><b>${esc(x.namn ?? x)}</b>${x.info ? `<small>${esc(x.info)}</small>` : ''}</button>`).join('');
+    e.onclick = v => {
+      const b = v.target.closest('button'); if (!b) return;
+      fel(''); const x = lista[b.dataset.i], pa = b.getAttribute('aria-pressed') !== 'true';
+      if (flera) { b.setAttribute('aria-pressed', pa); val[id] = pa ? [...val[id], x] : val[id].filter(y => y !== x); }
+      else { for (const c of e.children) c.setAttribute('aria-pressed', c === b); val[id] = x; cb?.(x); }
+    };
+  };
+  const reglage = (id, lista, hoppa) => {
+    const e = $(id);
+    e.innerHTML = lista.map(o => `<div class="ab-q tom" data-o="${o.id}"><div class="ab-qt"><label for="r-${o.id}">${esc(o.namn)}</label><output for="r-${o.id}">Ej svarat</output></div>${o.info ? `<p>${esc(o.info)}</p>` : ''}<input type="range" id="r-${o.id}" min="0" max="5" step="0.5" value="2.5"><div class="ab-en"><span>Missnöjd</span><span>Supernöjd</span></div>${hoppa ? '<button type="button" class="ab-lank">Vet inte, hoppa över</button>' : ''}</div>`).join('');
+    const satt = r => { const q = r.closest('.ab-q'); q.classList.remove('tom'); r.style.setProperty('--p', r.value * 20 + '%'); q.querySelector('output').textContent = sv(r.value); fel(''); };
+    e.oninput = v => satt(v.target);
+    e.onclick = v => {
+      if (v.target.type === 'range') satt(v.target);
+      if (v.target.className === 'ab-lank') { const q = v.target.closest('.ab-q'); q.classList.add('tom'); q.querySelector('output').textContent = 'Hoppar över'; q.querySelector('input').style.setProperty('--p', '0%'); }
+    };
+  };
+  const betyg = id => Object.fromEntries([...document.querySelectorAll(`#${id} .ab-q:not(.tom)`)].map(q => [q.dataset.o, +q.querySelector('input').value]));
+  const siffra = id => $(id).value.replace(/[^\d]/g, '') || null;
+
+  const nollstall = () => { $('tack').hidden = $('langForm').hidden = true; $('skicka1').hidden = false; ankVarnad = false; };
+  const visaKort = () => { $('kortDel').hidden = false; };
+  const valjBil = b => {
+    bil = b; nollstall();
+    const annan = b.id === 'annan'; el = annan ? true : b.el;
+    $('annanDel').hidden = !annan; $('genDel').hidden = annan; $('batDel').hidden = true; $('kortDel').hidden = !annan;
+    val.gen = val.batteri = null;
+    if (!annan) knappar('gen', [...b.gen, { id: null, namn: VET }], g => {
+      val.batteri = null;
+      if (g.batteri?.length > 1) { $('batDel').hidden = false; $('kortDel').hidden = true; knappar('batteri', [...g.batteri, VET], visaKort); }
+      else { $('batDel').hidden = true; val.batteri = g.batteri?.[0] || null; visaKort(); }
+    });
+  };
+  const samla = () => ({
+    id: minne[nyckel()], modell: bil.id, gen: val.gen?.id, batteri: val.batteri,
+    annan: bil.id === 'annan' ? { marke: $('annanMarke').value, modell: $('annanModell').value, drivmedel: val.drivmedel } : undefined,
+    nojd: betyg('nojd').nojd, igen: val.igen, webbplats: $('webbplats').value,
+    ...($('langForm').hidden ? { kort: true } : {
+      anv: val.anv, varfor: val.varfor, omr: betyg('omr'), fel: val.fel, kop: { 'Köpte den ny': 'Ny', 'Köpte den begagnad': 'Begagnad', 'Leasar den': 'Leasing' }[val.kop], hyr: val.hyr,
+      pris: siffra('pris'), kopar: siffra('kopar'), rep: siffra('rep'), artal: siffra('artal'), mil: siffra('mil'),
+      sommar: siffra('sommar'), vinter: siffra('vinter'), vet: $('vet').value, bast: $('bast').value, samst: $('samst').value })
+  });
+  const skicka = async (metod, data) => {
+    const r = await fetch(API, { method: metod, headers: { 'content-type': 'application/json' }, body: JSON.stringify(data) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.fel || 'Det gick inte att skicka. Försök igen.');
+    return d;
+  };
+  const tack = (rubrik, txt) => { const t = $('tack'); t.hidden = false; t.querySelector('h2').textContent = rubrik; t.querySelector('p').textContent = txt; t.querySelector('[data-tabort]').hidden = !(bil && minne[nyckel()]); t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t.focus({ preventScroll: true }); };
+  const med = async (knapp, jobb) => { fel(''); knapp.disabled = true; try { await jobb(); } catch (e) { fel(e.message); } finally { knapp.disabled = false; } };
+
+  $('abForm').onsubmit = e => { e.preventDefault(); med($('skicka1'), async () => {
+    const d = samla();
+    if (bil.id === 'annan' && (!d.annan.marke.trim() || !d.annan.modell.trim() || !d.annan.drivmedel)) throw new Error('Fyll i märke, modell och drivmedel.');
+    if (d.nojd === undefined || !d.igen) throw new Error('Dra i reglaget och svara på om du skulle köpa bilen igen.');
+    minne[nyckel()] = (await skicka('POST', d)).id; kom();
+    if (bil.id === 'annan') el = ['El', 'Laddhybrid'].includes(val.drivmedel);
+    reglage('omr', D.omraden.filter(o => !o.el || (o.el === 'ja') === el || (o.el === 'nej' && val.drivmedel === 'Laddhybrid' && bil.id === 'annan')), true);
+    knappar('fel', D.fel.filter(f => el || !['Batteri', 'Laddning'].includes(f)), null, true);
+    document.querySelectorAll('.ab .el').forEach(x => { x.hidden = !el; }); $('hyrDel').hidden = !bil.batterihyra;
+    $('skicka1').hidden = true; $('langForm').hidden = false;
+    tack('Tack, betyget räknas!', bil.id === 'annan' ? 'Det är sparat och tas med när bilen läggs till. Har du två minuter till? Då hjälper du nästa köpare på riktigt.' : 'Har du två minuter till? Då hjälper du nästa köpare på riktigt. Hoppa över det du inte vet.');
+  }); };
+  $('langForm').onsubmit = e => { e.preventDefault(); med($('skicka2'), async () => {
+    const d = samla(), v = Object.values(d.omr);
+    if (d.nojd === undefined || !d.igen) throw new Error('Dra i reglaget och svara på om du skulle köpa bilen igen.');
+    if (v.length >= D.granser.anka && (v.every(x => x === 5) || v.every(x => x === 0)) && !ankVarnad) {
+      ankVarnad = true;
+      throw new Error((v[0] ? 'Full pott på allt? Finns det verkligen inget som kunde vara bättre?' : 'Bottenbetyg på allt? Finns det verkligen inget som är bra?') + ' Ändra något betyg. Skickar du ändå raderas hela svaret.');
+    }
+    const s = await skicka('POST', d);
+    $('langForm').hidden = true;
+    if (s.anka) { delete minne[nyckel()]; kom(); return tack('Kalle Anka-betyg!', 'Alla betyg var likadana, så svaret är raderat. Välj bilen igen om du vill göra ett nytt försök.'); }
+    minne[nyckel()] = s.id; kom();
+    tack('Tack för hjälpen!', 'Nu vet nästa köpare lite mer. Känner du någon med samma bil? Skicka gärna länken.');
+  }); };
+  document.querySelector('[data-tabort]').onclick = e => med(e.target, async () => {
+    await skicka('DELETE', { id: minne[nyckel()], modell: bil.id }); delete minne[nyckel()]; kom();
+    $('langForm').hidden = true; $('skicka1').hidden = false; tack('Svaret är borttaget', 'Inget finns kvar i betyget. Du kan svara på nytt när du vill.');
+  });
+
+  const ett = n => n.toFixed(1).replace('.', ',');
+  const rader = (l, max, enhet = '') => l.map(([n, v]) => `<div class="ab-rad"><span>${esc(n)}</span><i style="--p:${v / max * 100}%"></i><b>${enhet ? v + enhet : ett(v)}</b></div>`).join('');
+  const kort = s => {
+    const b = D.bilar.find(x => x.id === s.id), g = D.granser.snitt;
+    if (!s.nojd && s.nojd !== 0) return `<div class="ab-kort ab-vantar"><h3>${esc(b.namn)}</h3><span>${s.n} av ${g} svar</span></div>`;
+    const tal = [[ett(s.nojd), 'nöjdhet av 5'], s.igen && [s.igen.Ja + ' %', 'skulle köpa samma igen'], s.sommar && [sv(s.sommar) + ' mil', 'räckvidd sommar'], s.vinter && [sv(s.vinter) + ' mil', 'räckvidd vinter'], s.prisBeg && [kr(s.prisBeg) + ' kr', 'pris som begagnad, median']].filter(Boolean);
+    const del = (r, l) => l?.length ? `<h4>${r}</h4>${l}` : '';
+    const grupp = l => l?.length ? rader(l.map(x => [x.namn, x.nojd]), 5) : '';
+    return `<div class="ab-kort"><div class="ab-vantar"><h3>${esc(b.namn)}</h3><span>${s.n} ägare har svarat</span></div><div class="ab-tal">${tal.map(([v, t]) => `<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>${del('Så nöjda är de med delarna', rader((s.omr || []).map(o => [o.namn, o.snitt]), 5))}${del('Nöjdhet efter användning', grupp(s.anv))}${del('Nöjdhet efter version', grupp(s.gen))}${del('Nöjdhet efter batteri', grupp(s.batteri))}${del('Det här har krånglat', s.fel ? rader(s.fel, 100, ' %') : '')}</div>`;
+  };
+
+  fetch(API).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
+    D = d;
+    knappar('bil', [...d.bilar.map(b => ({ ...b })), { id: 'annan', namn: 'Min bil saknas', info: 'Föreslå den och sätt betyg direkt' }], valjBil);
+    knappar('drivmedel', d.drivmedel); knappar('igen', ['Ja', 'Kanske', 'Nej']);
+    reglage('nojd', [{ id: 'nojd', namn: 'Blev det ett bra köp?' }]);
+    knappar('anv', d.anvandning); knappar('varfor', d.varfor, null, true); knappar('kop', ['Köpte den ny', 'Köpte den begagnad', 'Leasar den']); knappar('hyr', ['Köpt', 'Hyrt', VET]);
+    $('abForm').hidden = false;
+    $('resultat').innerHTML = '<h2>Så tycker ägarna</h2>' + d.statistik.map(kort).join('');
+    const nu = d.bilar.findIndex(b => '#' + b.id === location.hash); if (nu >= 0) $('bil').children[nu].click(); // länkbar: /agarbetyg/#renault-zoe
+  }).catch(() => fel('Formuläret gick inte att ladda. Försök igen om en stund.'));
+})();

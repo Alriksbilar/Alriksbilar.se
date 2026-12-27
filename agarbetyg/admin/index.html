@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Ägarbetyget – alla svar</title><link rel="stylesheet" href="/css/artikel.css"><link rel="stylesheet" href="/css/agarbetyg.css">
+<style>.ab{max-width:1000px;padding-top:24px}.s{white-space:pre-line}.rad{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.rad label{flex:1;font-weight:800}</style></head><body>
+<main class="ab wrap"><h1>Alla svar</h1><p id="abFel" class="ab-fel" hidden></p>
+<form class="rad" id="f"><label>Nyckel<input id="n" type="password" autocomplete="current-password"></label><button class="btn yellow">Hämta svaren</button><button type="button" class="btn yellow" id="csv" hidden>Ladda ner allt till Excel</button></form>
+<div id="ut"></div></main>
+<script>
+(() => {
+  const $ = i => document.getElementById(i), API = '/api/agarbetyg-admin'; let svar = [];
+  const e = (t, txt, k) => { const x = document.createElement(t); if (txt != null) x.textContent = txt; if (k) x.className = k; return x; };
+  const fel = t => { $('abFel').hidden = !t; $('abFel').textContent = t; };
+  const fraga = async o => { const r = await fetch(API, { ...o, headers: { 'x-nyckel': $('n').value, 'content-type': 'application/json' } }), d = await r.json(); if (!r.ok) throw new Error(d.fel); return d; };
+  const namn = s => s.modell === 'annan' ? `${s.annan.marke} ${s.annan.modell} (${s.annan.drivmedel})` : s.modell;
+  const visa = () => {
+    const ut = $('ut'); ut.replaceChildren(e('h2', `${svar.length} svar`));
+    const onskat = {}; svar.filter(s => s.modell === 'annan' && !s.hemma).forEach(s => { const k = namn(s).toLowerCase(); onskat[k] = (onskat[k] || 0) + 1; });
+    const o = Object.entries(onskat).sort((a, b) => b[1] - a[1]); if (o.length) { ut.append(e('h3', 'Önskade bilar'), e('p', o.map(([k, n]) => `${k}: ${n}`).join('\n'), 's')); }
+    for (const s of [...svar].sort((a, b) => b.andrad.localeCompare(a.andrad))) {
+      const k = e('div', null, 'ab-kort'); k.append(e('h3', `${namn(s)} · ${String(s.nojd).replace('.', ',')} av 5 · köpa igen: ${s.igen}`), e('p', Object.entries(s).filter(([n, v]) => !['id', 'modell', 'annan', 'nojd', 'igen', 'hemma'].includes(n) && v != null && v !== '' && !(typeof v === 'object' && !Object.keys(v).length)).map(([n, v]) => `${n}: ${Array.isArray(v) ? v.join(', ') : typeof v === 'object' ? Object.entries(v).map(x => x.join(' ')).join(', ') : v}`).join('\n'), 's'));
+      const b = e('button', 'Ta bort svaret', 'ab-lank'); b.onclick = async () => { if (b.dataset.saker !== '1') { b.dataset.saker = '1'; b.textContent = 'Säker? Klicka igen för att ta bort för gott'; return; } try { await fraga({ method: 'DELETE', body: JSON.stringify({ id: s.id, modell: s.modell }) }); svar = svar.filter(x => x !== s); visa(); } catch (x) { fel(x.message); } };
+      k.append(b); ut.append(k);
+    }
+  };
+  $('f').onsubmit = async v => { v.preventDefault(); fel(''); try { svar = (await fraga({})).svar; $('csv').hidden = false; visa(); } catch (x) { fel(x.message); } };
+  $('csv').onclick = () => {
+    const omr = [...new Set(svar.flatMap(s => Object.keys(s.omr || {})))], f = ['id', 'skapad', 'andrad', 'modell', 'gen', 'batteri', 'hyr', 'nojd', 'igen', 'anv', 'varfor', 'artal', 'mil', 'sommar', 'vinter', 'kop', 'pris', 'kopar', 'rep', 'fel', 'vet', 'bast', 'samst'];
+    // Apostrof före = + - @ så att Excel aldrig tolkar en läsares text som en formel.
+    const c = v => { let t = v == null ? '' : typeof v === 'number' ? String(v).replace('.', ',') : Array.isArray(v) ? v.join(', ') : String(v); if (typeof v !== 'number' && /^[=+\-@\t]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
+    const r = [[...f, 'onskad', ...omr].map(c).join(';'), ...svar.map(s => [...f.map(k => s[k]), s.annan ? namn(s) : '', ...omr.map(o => s.omr?.[o])].map(c).join(';'))];
+    const a = e('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + r.join('\r\n')], { type: 'text/csv' })); a.download = `agarbetyg-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+  };
+})();
+</script></body></html>

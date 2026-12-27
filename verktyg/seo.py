@@ -146,7 +146,7 @@ senast = max(a["datum"] for a in artiklar)
 rader = [f"  <url><loc>{SITE}/</loc><lastmod>{IDAG}</lastmod></url>",
          f"  <url><loc>{SITE}/artiklar/</loc><lastmod>{senast}</lastmod></url>",
          f"  <url><loc>{SITE}/privatleasing/</loc><lastmod>{IDAG}</lastmod></url>",
-         f"  <url><loc>{SITE}/bilkostnad/</loc><lastmod>{IDAG}</lastmod></url>",
+         f"  <url><loc>{SITE}/bilkostnad/</loc><lastmod>{IDAG}</lastmod></url>", f"  <url><loc>{SITE}/agarbetyg/</loc><lastmod>{IDAG}</lastmod></url>",
          f"  <url><loc>{SITE}/planboken/</loc><lastmod>{IDAG}</lastmod></url>",
          f"  <url><loc>{SITE}/hjulklapp/</loc><lastmod>{IDAG}</lastmod></url>"]
 for a in artiklar:
