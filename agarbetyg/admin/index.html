@@ -3,21 +3,35 @@
 <title>Ägarbetyget – alla svar</title><link rel="stylesheet" href="/css/artikel.css"><link rel="stylesheet" href="/css/agarbetyg.css">
 <style>.ab{max-width:1000px;padding-top:24px}.s{white-space:pre-line}.rad{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.rad label{flex:1;font-weight:800}</style></head><body>
 <main class="ab wrap"><h1>Alla svar</h1><p id="abFel" class="ab-fel" hidden></p>
-<form class="rad" id="f"><label>Nyckel<input id="n" type="password" autocomplete="current-password"></label><button class="btn yellow">Hämta svaren</button><button type="button" class="btn yellow" id="csv" hidden>Ladda ner allt till Excel</button></form>
+<form class="rad" id="f"><label>Nyckel<input id="n" type="password" autocomplete="current-password"></label><button class="btn yellow">Hämta svaren</button><button type="button" class="btn yellow" id="csv" hidden>Ladda ner urvalet till Excel</button></form>
+<div id="filter" class="ab-f ab-sort" hidden></div>
 <div id="ut"></div></main>
 <script>
 (() => {
-  const $ = i => document.getElementById(i), API = '/api/agarbetyg-admin'; let svar = [];
+  const $ = i => document.getElementById(i), API = '/api/agarbetyg-admin'; let svar = [], urval = [];
+  const FILTER = { marke: 'Märke', bil: 'Modell', generation: 'Generation', version: 'Version', drivmedel: 'Drivmedel', kop: 'Hur de har bilen', igen: 'Välja igen' }, SORT = { 'Nyast först': (a, b) => b.andrad.localeCompare(a.andrad), 'Nöjdast först': (a, b) => b.nojd - a.nojd, 'Missnöjdast först': (a, b) => a.nojd - b.nojd, 'Modell A–Ö': (a, b) => a.bil.localeCompare(b.bil, 'sv') };
   const e = (t, txt, k) => { const x = document.createElement(t); if (txt != null) x.textContent = txt; if (k) x.className = k; return x; };
   const fel = t => { $('abFel').hidden = !t; $('abFel').textContent = t; };
   const fraga = async o => { const r = await fetch(API, { ...o, headers: { 'x-nyckel': $('n').value, 'content-type': 'application/json' } }), d = await r.json(); if (!r.ok) throw new Error(d.fel); return d; };
   const namn = s => s.modell === 'annan' ? `${s.annan.marke} ${s.annan.modell} (${s.annan.drivmedel})` : s.modell;
+  // Menyerna visar bara val som finns bland svaren, och minns det som är valt.
+  const fyllFilter = () => {
+    const f = $('filter'), valt = Object.fromEntries([...f.querySelectorAll('select')].map(s => [s.name, s.value])); f.hidden = false; f.replaceChildren();
+    const meny = (n, t, val) => { const l = e('label', t), s = e('select'); s.name = n; for (const [v, x] of val) { const o = e('option', x); o.value = v; s.append(o); } if (valt[n] && val.some(x => x[0] === valt[n])) s.value = valt[n]; s.onchange = visa; l.append(s); f.append(l); };
+    for (const [n, t] of Object.entries(FILTER)) meny(n, t, [['', 'Alla'], ...[...new Set(svar.map(s => s[n]).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'sv')).map(x => [x, x])]);
+    meny('text', 'Ägarens egna ord', [['', 'Alla'], ['vantar', 'Väntar på dig'], ['visas', 'Visas på sajten']]);
+    meny('sort', 'Sortera', Object.keys(SORT).map(x => [x, x]));
+  };
   const visa = () => {
-    const ut = $('ut'); ut.replaceChildren(e('h2', `${svar.length} svar`));
+    fyllFilter();
+    const v = Object.fromEntries([...$('filter').querySelectorAll('select')].map(s => [s.name, s.value])), harText = s => s.vet || s.bast || s.samst;
+    urval = svar.filter(s => Object.keys(FILTER).every(n => !v[n] || s[n] === v[n]) && (!v.text || (harText(s) && (v.text === 'visas') === !!s.visa))).sort(SORT[v.sort]);
+    const ut = $('ut'); ut.replaceChildren(e('h2', `${urval.length} av ${svar.length} svar`));
+    if (urval.length) ut.append(e('p', `Nöjdhet i snitt: ${(urval.reduce((a, s) => a + s.nojd, 0) / urval.length).toFixed(1).replace('.', ',')} av 5. Skulle välja bilen igen: ${urval.filter(s => s.igen === 'Ja').length} av ${urval.length}.`));
     const onskat = {}; svar.filter(s => s.modell === 'annan' && !s.hemma).forEach(s => { const k = namn(s).toLowerCase(); onskat[k] = (onskat[k] || 0) + 1; });
     const o = Object.entries(onskat).sort((a, b) => b[1] - a[1]); if (o.length) { ut.append(e('h3', 'Önskade bilar'), e('p', o.map(([k, n]) => `${k}: ${n}`).join('\n'), 's')); }
-    for (const s of [...svar].sort((a, b) => b.andrad.localeCompare(a.andrad))) {
-      const k = e('div', null, 'ab-kort'); k.append(e('h3', `${namn(s)} · ${String(s.nojd).replace('.', ',')} av 5 · välja igen: ${s.igen}`), e('p', Object.entries(s).filter(([n, v]) => !['id', 'modell', 'annan', 'nojd', 'igen', 'hemma'].includes(n) && v != null && v !== '' && !(typeof v === 'object' && !Object.keys(v).length)).map(([n, v]) => `${n}: ${Array.isArray(v) ? v.join(', ') : typeof v === 'object' ? Object.entries(v).map(x => x.join(' ')).join(', ') : v}`).join('\n'), 's'));
+    for (const s of urval) {
+      const k = e('div', null, 'ab-kort'); k.append(e('h3', `${s.hemma ? s.bil : namn(s)} · ${String(s.nojd).replace('.', ',')} av 5 · välja igen: ${s.igen}`), e('p', Object.entries(s).filter(([n, v]) => !['id', 'modell', 'annan', 'nojd', 'igen', 'hemma', 'marke', 'bil', 'gen'].includes(n) && v != null && v !== '' && !(typeof v === 'object' && !Object.keys(v).length)).map(([n, v]) => `${n}: ${Array.isArray(v) ? v.join(', ') : typeof v === 'object' ? Object.entries(v).map(x => x.join(' ')).join(', ') : v}`).join('\n'), 's'));
       const b = e('button', 'Ta bort svaret', 'ab-lank'); b.onclick = async () => { if (b.dataset.saker !== '1') { b.dataset.saker = '1'; b.textContent = 'Säker? Klicka igen för att ta bort för gott'; return; } try { await fraga({ method: 'DELETE', body: JSON.stringify({ id: s.id, modell: s.modell }) }); svar = svar.filter(x => x !== s); visa(); } catch (x) { fel(x.message); } };
       if (s.vet || s.bast || s.samst) { const c = e('button', s.visa ? 'Dölj texten på sajten' : 'Visa texten på sajten', 'ab-lank'); c.style.marginRight = '18px'; c.onclick = async () => { try { s.visa = (await fraga({ method: 'POST', body: JSON.stringify({ id: s.id, modell: s.modell, visa: !s.visa }) })).visa; visa(); } catch (x) { fel(x.message); } }; k.append(c); }
       k.append(b); ut.append(k);
@@ -25,10 +39,10 @@
   };
   $('f').onsubmit = async v => { v.preventDefault(); fel(''); try { svar = (await fraga({})).svar; $('csv').hidden = false; visa(); } catch (x) { fel(x.message); } };
   $('csv').onclick = () => {
-    const omr = [...new Set(svar.flatMap(s => Object.keys(s.omr || {})))], f = ['id', 'skapad', 'andrad', 'modell', 'gen', 'version', 'exakt', 'hyr', 'nojd', 'igen', 'istallet', 'anv', 'varfor', 'artal', 'mil', 'sommar', 'vinter', 'kwhSommar', 'kwhVinter', 'liter', 'soh', 'kvar', 'saldfor', 'saldar', 'drivmedel', 'milar', 'forsakring', 'service', 'leasing', 'formanskostnad', 'batterihyra', 'kop', 'pris', 'kopar', 'rep', 'fel', 'vet', 'bast', 'samst'];
+    const omr = [...new Set(svar.flatMap(s => Object.keys(s.omr || {})))], f = ['id', 'skapad', 'andrad', 'marke', 'bil', 'generation', 'version', 'exakt', 'hyr', 'nojd', 'igen', 'istallet', 'anv', 'varfor', 'artal', 'mil', 'sommar', 'vinter', 'kwhSommar', 'kwhVinter', 'liter', 'soh', 'kvar', 'saldfor', 'saldar', 'drivmedel', 'milar', 'forsakring', 'service', 'leasing', 'formanskostnad', 'batterihyra', 'kop', 'pris', 'kopar', 'rep', 'fel', 'vet', 'bast', 'samst'];
     // Apostrof före = + - @ så att Excel aldrig tolkar en läsares text som en formel.
     const c = v => { let t = v == null ? '' : typeof v === 'number' ? String(v).replace('.', ',') : Array.isArray(v) ? v.join(', ') : String(v); if (typeof v !== 'number' && /^[=+\-@\t]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
-    const r = [[...f, 'onskad', ...omr].map(c).join(';'), ...svar.map(s => [...f.map(k => s[k]), s.annan ? namn(s) : '', ...omr.map(o => s.omr?.[o])].map(c).join(';'))];
+    const r = [[...f, 'onskad', ...omr].map(c).join(';'), ...urval.map(s => [...f.map(k => s[k]), s.annan ? namn(s) : '', ...omr.map(o => s.omr?.[o])].map(c).join(';'))];
     const a = e('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + r.join('\r\n')], { type: 'text/csv' })); a.download = `agarbetyg-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
   };
 })();

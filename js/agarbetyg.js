@@ -168,7 +168,21 @@
     reglage('nojd', [{ id: 'nojd', namn: 'Så nöjd är jag med bilen' }]);
     knappar('anv', d.anvandning); knappar('kop', d.innehav, x => { $('igenFraga').textContent = x.startsWith('Köpt') ? 'Med facit i hand: skulle du göra om köpet?' : 'Med facit i hand: skulle du välja samma bil igen?'; }); knappar('hyr', ['Köpt', 'Hyrt', VET], x => { $('hyrKr').hidden = x !== 'Hyrt'; });
     $('abForm').hidden = false;
-    $('resultat').innerHTML = '<h2>Så tycker ägarna</h2><p class="ab-nb">Tryck på en bil för alla betyg, kostnader och ägarnas egna ord.</p>' + d.statistik.map(rad).join('');
+    $('resultat').innerHTML = '<h2>Så tycker ägarna</h2><p class="ab-nb">Tryck på en bil för alla betyg, kostnader och ägarnas egna ord.</p>' + '<div id="sortera"></div><div id="lista"></div>';
+    const SORT = { 'Bokstavsordning': null, 'Nöjdast ägare': s => s.nojd, 'Flest skulle välja igen': s => s.igen && s.igen.ja / s.n, 'Billigast i månaden': s => s.lopande && -s.lopande, 'Flest svar': s => s.n };
+    const lista = () => {
+      const f = id => $(id)?.value || '', b = s => d.bilar.find(x => x.id === s.id), nyckel = SORT[f('sortEfter')];
+      let l = d.statistik.filter(s => (!f('sortDriv') || b(s).drivmedel.includes(f('sortDriv'))) && (!f('sortMarke') || b(s).marke === f('sortMarke')));
+      if (nyckel) l = [...l].sort((x, y) => (nyckel(y) ?? -Infinity) - (nyckel(x) ?? -Infinity) || 0);
+      $('lista').innerHTML = l.map(rad).join('') || '<p>Ingen bil passar det valet än.</p>';
+    };
+    if (d.bilar.length >= 6) {
+      const val = (id, t, alla, l) => `<label>${t}<select id="${id}">${alla ? `<option value="">${alla}</option>` : ''}${l.map(x => `<option>${esc(x)}</option>`).join('')}</select></label>`, unika = l => [...new Set(l)].sort((a, b) => a.localeCompare(b, 'sv'));
+      $('sortera').className = 'ab-f ab-sort';
+      $('sortera').innerHTML = val('sortEfter', 'Sortera efter', '', Object.keys(SORT)) + val('sortDriv', 'Drivmedel', 'Alla', unika(d.bilar.flatMap(x => x.drivmedel))) + val('sortMarke', 'Märke', 'Alla', unika(d.bilar.map(x => x.marke)));
+      $('sortera').onchange = lista;
+    }
+    lista();
     const nu = d.bilar.findIndex(b => '#' + b.id === location.hash); if (nu >= 0) $('bil').children[nu].click(); // länkbar: /agarbetyg/#renault-zoe
   }).catch(() => fel('Betygen gick inte att ladda. Försök igen om en stund.'));
 })();
