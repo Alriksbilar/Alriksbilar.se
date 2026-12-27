@@ -1,37 +1,37 @@
 {
-  "uppdaterad": "2026-12-26",
+  "uppdaterad": "2026-12-27",
   "tema": "Nya bilar i världen",
   "nyheter": [
     {
-      "rubrik": "Fem meter terrängbil med Defender-profil – för 109 900 yuan",
-      "betyder": "BAIC började sälja bensinversionen av Xingtan 5X i Kina på juldagen. Den är 5 meter lång och har en tvåliters turbomotor på 187 kW (251 hk) och åttastegad automatlåda. Priset är 109 900–124 900 yuan. Några exportplaner har inte presenterats.",
-      "kalla": "CarNewsChina",
-      "url": "https://carnewschina.com/2026/12/25/defender-resembling-petrol-powered-baic-xingtan-5x-launched-in-china/",
-      "datum": "2026-12-25",
+      "rubrik": "Fem och en halv minut vid laddaren – om laddaren klarar 1,3 megawatt",
+      "betyder": "Zeekr öppnade förköpen av uppdaterade 001 i Kina på julafton. Med standardbatteriet på 95 kWh ska den gå från 10 till 80 procent på 5,5 minuter, med en laddeffekt på upp till 1,32 MW. Priset är inte satt, lanseringen i Kina är den 8 januari. Om uppdateringen kommer till Europa är inte sagt.",
+      "kalla": "CnEVPost",
+      "url": "https://cnevpost.com/2026/12/24/zeekr-starts-pre-sales-2027-001/",
+      "datum": "2026-12-24",
       "land": "🇨🇳 Kina"
     },
     {
-      "rubrik": "Volkswagens största bil är utvecklad i Kina – nu säljs den i Vietnam",
-      "betyder": "Sexsitsiga ID. Era 9X är 5,2 meter lång och visades i Vietnam den 24 december. Två elmotorer på totalt 380 kW driver hjulen, och en 1,5-liters bensinmotor laddar batteriet: upp till 406 km på el enligt Volkswagen. Priset börjar på knappt 3 miljarder dong. Några Europaplaner har inte presenterats.",
-      "kalla": "VietNamNet",
-      "url": "https://vietnamnet.vn/volkswagen-ra-mau-suv-dien-erev-dau-tien-tai-viet-nam-id-era-9x-2587966.html",
-      "datum": "2026-12-24",
-      "land": "🇻🇳 Vietnam"
-    },
-    {
-      "rubrik": "KGM Rexton – den gamla terrängsuven blir laddhybrid som går 14 mil på el",
-      "betyder": "KGM, tidigare Ssangyong, visade nya Rexton den 23 december och tog emot förbeställningar samma dag. Den har en 1,5-liters turbomotor och upp till 32,4 kWh batteri: 141 km på el och 1 191 km totalt enligt KGM. Priset börjar på 43,9 miljoner won, och försäljningen startar i januari. Om den kommer till Sverige är inte sagt.",
-      "kalla": "Asia Business Daily",
-      "url": "https://view.asiae.co.kr/en/article/2026122315485269145",
+      "rubrik": "Kinesisk elroadster ska byggas i Italien – och blir billigare för varje dag du väntar",
+      "betyder": "Förköpen av SC01 i Europa öppnade på juldagen. Lanseringsupplagan på 100 bilar kostar 75 000 euro och sjunker med 1 000 euro per dygn, ner till 60 000 euro som standardbilen kostar. Den väger 1 365 kg och har 320 kW och ett batteri på 60 kWh. Italienska FIPA ska montera den, leveranserna startar i maj 2027 och högst 1 000 bilar byggs det året.",
+      "kalla": "CarNewsChina",
+      "url": "https://carnewschina.com/2026/12/23/sc01-chinese-electric-roadster-opens-presales-in-europe-at-75000-eur/",
       "datum": "2026-12-23",
-      "land": "🇰🇷 Sydkorea"
+      "land": "🇮🇹 Italien"
     },
     {
-      "rubrik": "Toyota Camry – Japans nya sedan kommer med båt från Kentucky",
-      "betyder": "Efter tre års uppehåll säljs Camry i Japan igen från den 23 december, byggd i USA men med ratten till höger. Det är en hybrid med 2,5-liters bensinmotor på 186 hk och en elmotor på 136 hk. Priset är 4,3–5,2 miljoner yen. Toyota pekar på handeln med USA och på unga japaner som börjat gilla sedaner. Om den kommer till Sverige är inte sagt.",
-      "kalla": "Best Car Web",
-      "url": "https://bestcarweb.jp/?p=1683397",
-      "datum": "2026-11-25",
+      "rubrik": "Elpickupen för 24 950 dollar rullar ut ur fabriken – målet under 20 000 föll på vägen",
+      "betyder": "Amerikanska Slate har börjat bygga sin tvåsitsiga elpickup i Warsaw, Indiana. Grundpriset är 24 950 dollar, batteriet 65 kWh LFP och räckvidden upp till 330 km enligt Slate. Det ursprungliga målet under 20 000 dollar byggde på den federala elbilspremien på 7 500 dollar, som är borttagen. Någon export har inte presenterats.",
+      "kalla": "electrive",
+      "url": "https://electrive.com/2026/12/23/slate-begins-production-of-its-affordable-electric-pickup",
+      "datum": "2026-12-23",
+      "land": "🇺🇸 USA"
+    },
+    {
+      "rubrik": "Två säten, sängbotten och en motor på 0,66 liter – för under två miljoner yen",
+      "betyder": "Suzukis nya minivan Spacia Base började säljas i Japan den 21 december, från 1 975 600 yen. Baksätet är borta, och med skivorna och rören som ingår blir lastgolvet en liggyta. Med passagerarsätet nedfällt är lastlängden över 1,9 meter. Trecylindriga turbomotorn med mildhybrid ger 64 hk. Om den kommer till Europa är inte sagt.",
+      "kalla": "auto motor und sport",
+      "url": "https://www.auto-motor-und-sport.de/neuheiten/suzuki-spacia-base-2027-als-neuer-kei-car-van-so-klein-und-schon-so-nuetzlich/",
+      "datum": "2026-12-23",
       "land": "🇯🇵 Japan"
     }
   ]
