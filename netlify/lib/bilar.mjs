@@ -38,7 +38,9 @@ export const OMRADEN = [
 ];
 export const FEL = ["Inget alls", "Batteri", "Laddning", "Motor och drivlina", "Skärm och elektronik", "App", "Bromsar", "Chassi och fjädring", "Lack och rost", "Inredning"];
 export const ANVANDNING = ["Pendling", "Andrabil och ärenden", "Familjens enda bil", "Långresor", "Jobbet"];
-export const VARFOR = ["Priset", "Låg kostnad per mil", "Räckvidden", "Miljön", "Körglädjen", "Utseendet", "Storleken", "Nyfiken på elbil"];
+export const VARFOR = ["Priset", "Låg kostnad per mil", "Räckvidden", "Miljön", "Körglädjen", "Utseendet", "Storleken", "Nyfiken på elbil", "Lågt förmånsvärde"];
+// Hur ägaren har bilen. Frågas först, och resultatet delas upp på det.
+export const INNEHAV = ["Köpt ny", "Köpt begagnad", "Privatleasing", "Tjänstebil"];
 export const DRIVMEDEL = ["El", "Laddhybrid", "Hybrid", "Bensin", "Diesel", "Annat"];
 
 // Fasta priser i kostnadskalkylen, samma som i Alriks biltester så att bilar går att jämföra över tid. Kronor per kWh och liter.

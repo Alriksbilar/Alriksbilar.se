@@ -8,7 +8,7 @@
   const SIDOR = [
     { u: '/planboken/', r: 'Plånboken', i: 'Allt om bilens ekonomi', o: 'bilekonomi ekonomi pengar kostnad spara' },
     { u: '/bilkostnad/', r: 'Vad kostar bilen? Räkna själv', i: 'Räkna ut vad bilen kostar per månad', o: 'kalkyl kalkylator bilkostnad månadskostnad värdeminskning försäkring' },
-    { u: '/agarbetyg/', r: 'Ägarbetyget – sätt betyg på din bil', i: 'Så nöjda är ägarna, och så röstar du', o: 'ägare betyg omdöme enkät databas nissan leaf renault zoe mg zs' },
+    { u: '/agarbetyg/', r: 'Ägarbetyget – sätt betyg på din bil', i: 'Så nöjda är ägarna, och så röstar du', o: 'ägare betyg omdöme enkät databas' },
     { u: '/privatleasing/', r: 'Privatleasing – billigast just nu', i: 'Listan med låga månadskostnader', o: 'leasing leasa privatleasa hyra erbjudande' },
     { u: '/#podd', r: 'Podden Varför? – Därför!', i: 'Alrik och Felix Björklund', o: 'podd podcast poddcast spotify avsnitt felix' },
     { u: '/#fragan', r: 'Veckans fråga och tipsa Alrik', i: 'Rösta, fråga eller tipsa', o: 'omröstning rösta tips fråga' },
@@ -78,6 +78,7 @@
   const ladda = () => laddar ||= Promise.all([
     json('/sokindex.json').catch(() => json('/artiklar.json')).then(d => {
       const nu = new Date();
+      SIDOR.push(...(d.sidor || []));
       artiklar = (d.artiklar || []).filter(a => !a.publiceras || new Date(a.publiceras.replace(' ', 'T')) <= nu)
         .map(a => ({ ...a, _r: falt(a.rubrik), _m: falt([...(a.marken || []), ...(a.amnen || []), a.kategori].join(' ')), _i: falt(a.ingress), _t: falt(a.text) }));
     }).catch(() => { laddar = null; }),

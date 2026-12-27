@@ -1,7 +1,7 @@
 // /api/agarbetyg – Ägarbetyget. GET: bilar, frågor och statistik. POST: spara eller uppdatera ett svar. DELETE: ta bort sitt eget svar.
 // Id:t är slumpat, sparas i läsarens webbläsare och fungerar som nyckel till det egna svaret.
 import { createHash, randomUUID } from "node:crypto";
-import { BILAR, OMRADEN, FEL, ANVANDNING, VARFOR, DRIVMEDEL, MIN_SNITT, MIN_PROCENT, ANKA_MINST } from "../lib/bilar.mjs";
+import { BILAR, OMRADEN, FEL, ANVANDNING, VARFOR, DRIVMEDEL, INNEHAV, MIN_SNITT, MIN_PROCENT, ANKA_MINST } from "../lib/bilar.mjs";
 import { granska, statistik, arAnka, slaIhop, lopande } from "../lib/agarbetyg.mjs";
 import { lager, allaSvar } from "../lib/agarlager.mjs";
 
@@ -28,7 +28,7 @@ export default async (req, context) => {
   const l = lager();
   try {
     if (req.method === "GET") return json({
-      bilar: BILAR.map(({ alias, ...b }) => b), omraden: OMRADEN, fel: FEL, anvandning: ANVANDNING, varfor: VARFOR, drivmedel: DRIVMEDEL,
+      bilar: BILAR.map(({ alias, ...b }) => b), omraden: OMRADEN, fel: FEL, anvandning: ANVANDNING, varfor: VARFOR, drivmedel: DRIVMEDEL, innehav: INNEHAV,
       granser: { snitt: MIN_SNITT, procent: MIN_PROCENT, anka: ANKA_MINST }, statistik: statistik(await allaSvar(l)) }, 200, true);
 
     const ra = await req.text();

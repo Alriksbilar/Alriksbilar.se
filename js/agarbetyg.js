@@ -56,11 +56,11 @@
     });
   };
   const samla = () => ({
-    id: minne[nyckel()], modell: bil.id, gen: val.gen?.id, batteri: val.batteri, drivmedel: drivs(),
+    id: minne[nyckel()], modell: bil.id, gen: val.gen?.id, batteri: val.batteri, drivmedel: drivs(), kop: val.kop, formanskostnad: siffra('formanskostnad'),
     annan: bil.id === 'annan' ? { marke: $('annanMarke').value, modell: $('annanModell').value, drivmedel: val.drivmedel } : undefined,
     nojd: betyg('nojd').nojd, igen: val.igen, istallet: $('istallet').value, webbplats: $('webbplats').value,
     ...($('langForm').hidden ? {} : {
-      anv: val.anv, varfor: val.varfor, omr: betyg('omr'), fel: val.fel, kop: { 'Köpte den ny': 'Ny', 'Köpte den begagnad': 'Begagnad', 'Leasar den': 'Leasing' }[val.kop], hyr: val.hyr,
+      anv: val.anv, varfor: val.varfor, omr: betyg('omr'), fel: val.fel, hyr: val.hyr,
       pris: siffra('pris'), leasing: siffra('leasing'), batterihyra: siffra('batterihyra'), milar: siffra('milar'), forsakring: siffra('forsakring'), service: siffra('service'), saldar: siffra('saldar'), kopar: siffra('kopar'), rep: siffra('rep'), artal: siffra('artal'), mil: siffra('mil'),
       sommar: rimlig('sommar', 1, 100, 'Räckvidden ska anges i mil, inte kilometer.'), vinter: rimlig('vinter', 1, 100, 'Räckvidden ska anges i mil, inte kilometer.'),
       kwhSommar: rimlig('kwhSommar', 0.5, 6, 'Förbrukningen ska anges i kWh per mil. 18 kWh/100 km blir 1,8.'), kwhVinter: rimlig('kwhVinter', 0.5, 6, 'Förbrukningen ska anges i kWh per mil. 18 kWh/100 km blir 1,8.'),
@@ -76,21 +76,29 @@
   const tack = (rubrik, txt, klar) => { const t = $('tack'); t.hidden = false; t.querySelector('h2').textContent = rubrik; t.querySelector('p').textContent = txt; $('dela').hidden = !klar || bil?.id === 'annan'; $('dela').textContent = 'Kopiera länken till din bil'; t.querySelector('[data-tabort]').hidden = !(bil && minne[nyckel()]); t.scrollIntoView({ behavior: 'smooth', block: 'center' }); t.focus({ preventScroll: true }); };
   const med = async (knapp, jobb) => { fel(''); knapp.disabled = true; try { await jobb(); } catch (e) { fel(e.message); } finally { knapp.disabled = false; } };
 
+  if ($('abForm')) { // bilarnas egna sidor har inget formulär
   $('abForm').onsubmit = e => { e.preventDefault(); med($('skicka1'), async () => {
     const d = samla();
     if (bil.id === 'annan' && (!d.annan.marke.trim() || !d.annan.modell.trim() || !d.annan.drivmedel)) throw new Error('Fyll i märke, modell och drivmedel.');
-    if (d.nojd === undefined || !d.igen) throw new Error('Svara på om du skulle göra om köpet och dra i reglaget.');
+    if (!d.kop) throw new Error('Välj om bilen är köpt, privatleasad eller tjänstebil.');
+    if (d.nojd === undefined || !d.igen) throw new Error('Svara på om du skulle välja bilen igen och dra i reglaget.');
     minne[nyckel()] = (await skicka('POST', d)).id; kom();
     const driv = drivs(); el = ['El', 'Laddhybrid'].includes(driv);
     reglage('omr', D.omraden.filter(o => !o.el || (o.el === 'ja' ? el : driv !== 'El')), true);
     knappar('fel', D.fel.filter(f => el || !['Batteri', 'Laddning'].includes(f)), null, true);
     document.querySelectorAll('.ab .el').forEach(x => { x.hidden = !el; }); document.querySelector('.ab .bransle').hidden = driv === 'El'; $('hyrDel').hidden = !bil.batterihyra;
+    const kopt = val.kop.startsWith('Köpt'), tj = val.kop === 'Tjänstebil';
+    document.querySelectorAll('.ab .kopt').forEach(x => { x.hidden = !kopt; }); document.querySelector('.ab .leasad').hidden = val.kop !== 'Privatleasing'; document.querySelector('.ab .tjanst').hidden = !tj;
+    $('kvarDel').hidden = !kopt; $('rakningar').hidden = tj; if (!kopt) $('hyrDel').hidden = true;
+    $('ekoNb').textContent = (tj ? '' : 'Fyll i så räknar jag ut vad bilen kostar dig i månaden. ') + 'Ungefärliga siffror räcker. De visas bara sammanslagna, aldrig en och en.';
+    knappar('varfor', D.varfor.filter(x => tj || x !== 'Lågt förmånsvärde'), null, true);
     $('skicka1').hidden = true; $('langForm').hidden = false;
     tack('Tack, betyget räknas!', bil.id === 'annan' ? 'Det är sparat och tas med när bilen läggs till. Har du två minuter till? Då hjälper du nästa köpare på riktigt.' : 'Har du två minuter till? Då hjälper du nästa köpare på riktigt. Hoppa över det du inte vet.');
   }); };
   $('langForm').onsubmit = e => { e.preventDefault(); med($('skicka2'), async () => {
     const d = samla(), v = Object.values(d.omr);
-    if (d.nojd === undefined || !d.igen) throw new Error('Svara på om du skulle göra om köpet och dra i reglaget.');
+    if (!d.kop) throw new Error('Välj om bilen är köpt, privatleasad eller tjänstebil.');
+    if (d.nojd === undefined || !d.igen) throw new Error('Svara på om du skulle välja bilen igen och dra i reglaget.');
     if (v.length >= D.granser.anka && (v.every(x => x === 5) || v.every(x => x === 0)) && !ankVarnad) {
       ankVarnad = true;
       throw new Error((v[0] ? 'Full pott på allt? Finns det verkligen inget som kunde vara bättre?' : 'Bottenbetyg på allt? Finns det verkligen inget som är bra?') + ' Ändra något betyg. Skickar du ändå raderas hela svaret.');
@@ -99,34 +107,47 @@
     $('langForm').hidden = true;
     if (s.anka) { delete minne[nyckel()]; kom(); return tack('Kalle Anka-betyg!', 'Alla betyg var likadana, så svaret är raderat. Välj bilen igen om du vill göra ett nytt försök.'); }
     minne[nyckel()] = s.id; kom();
-    tack(s.lopande ? `Din bil kostar dig ${kr(s.lopande)} kronor i månaden` : 'Tack för hjälpen!', (s.lopande ? (d.kop === 'Leasing' ? 'Då är leasingavgiften inte med. ' : 'Då är värdetapp, skatt och ränta inte med. ') : '') + 'Nu vet nästa köpare lite mer. Känner du någon med samma bil? Skicka gärna länken.', true);
+    tack(s.lopande ? `Din bil kostar dig ${kr(s.lopande)} kronor i månaden` : 'Tack för hjälpen!', (s.lopande ? (d.kop === 'Privatleasing' ? 'Då är leasingavgiften inte med. ' : 'Då är värdetapp, skatt och ränta inte med. ') : '') + 'Nu vet nästa köpare lite mer. Känner du någon med samma bil? Skicka gärna länken.', true);
   }); };
-  $('dela').onclick = async e => { const u = 'https://alriksbilar.se/agarbetyg/#' + bil.id; try { await navigator.clipboard.writeText(u); e.target.textContent = 'Länken är kopierad'; } catch { e.target.textContent = u; } };
+  $('dela').onclick = async e => { const u = 'https://alriksbilar.se/agarbetyg/' + bil.id + '/'; try { await navigator.clipboard.writeText(u); e.target.textContent = 'Länken är kopierad'; } catch { e.target.textContent = u; } };
   document.querySelector('[data-tabort]').onclick = e => med(e.target, async () => {
     await skicka('DELETE', { id: minne[nyckel()], modell: bil.id }); delete minne[nyckel()]; kom();
     $('langForm').hidden = true; $('skicka1').hidden = false; tack('Svaret är borttaget', 'Inget finns kvar i betyget. Du kan svara på nytt när du vill.');
   });
 
+  }
   const ett = n => n.toFixed(1).replace('.', ',');
   const rader = (l, max, enhet = '') => l.map(([n, v]) => `<div class="ab-rad"><span>${esc(n)}</span><i style="--p:${v / max * 100}%"></i><b>${enhet ? v + enhet : ett(v)}</b></div>`).join('');
+  const citat = s => s.citat?.length ? '<h2>Ägarna med egna ord</h2>' + s.citat.map(c => `<blockquote class="ab-citat">${[['Önskar jag hade vetat', c.vet], ['Bäst', c.bast], ['Sämst', c.samst]].filter(x => x[1]).map(([r, t]) => `<p><b>${r}:</b> ${esc(t)}</p>`).join('')}<footer>${esc([c.kop, c.gen, c.batteri].filter(Boolean).join(' · '))}</footer></blockquote>`).join('') : '';
+  const rad = s => {
+    const b = D.bilar.find(x => x.id === s.id), klar = s.nojd !== undefined;
+    return `<a class="ab-kort ab-lankkort" href="/agarbetyg/${b.id}/"><h3>${esc(b.namn)}</h3><span>${klar ? `<strong>${ett(s.nojd)}</strong> av 5` : `${s.n} av ${D.granser.snitt} svar`}</span><span>${klar ? `<strong>${s.igen.procent ? s.igen.procent.Ja + ' %' : `${s.igen.ja} av ${s.n}`}</strong> skulle välja den igen` : 'Snart har vi ett snitt'}</span></a>`;
+  };
   const kort = s => {
     const b = D.bilar.find(x => x.id === s.id), g = D.granser.snitt;
-    if (!s.nojd && s.nojd !== 0) return `<div class="ab-kort ab-vantar"><h3>${esc(b.namn)}</h3><span>${s.n} av ${g} svar</span></div>`;
+    if (!s.nojd && s.nojd !== 0) return `<div class="ab-kort ab-vantar"><h3>Snart har vi ett snitt</h3><span>${s.n} av ${g} svar</span></div>`;
     const f2 = n => (Math.round(n * 100) / 100).toString().replace('.', ',');
-    const tal = [[s.igen.procent ? s.igen.procent.Ja + ' %' : `${s.igen.ja} av ${s.n}`, 'skulle göra om köpet'], [ett(s.nojd), 'nöjdhet av 5'], s.sommar && [sv(s.sommar) + ' mil', 'räckvidd sommar'], s.vinter && [sv(s.vinter) + ' mil', 'räckvidd vinter'], s.kwhSommar && [f2(s.kwhSommar) + ' kWh/mil', 'förbrukning sommar'], s.kwhVinter && [f2(s.kwhVinter) + ' kWh/mil', 'förbrukning vinter'], s.liter && [f2(s.liter) + ' l/mil', 'förbrukning'], s.soh && [Math.round(s.soh) + ' %', 'batterihälsa, median'], s.lopande && [kr(s.lopande) + ' kr/mån', 'löpande kostnad'], s.vardetapp && [kr(s.vardetapp) + ' kr/år', 'verkligt värdetapp'], s.leasing && [kr(s.leasing) + ' kr/mån', 'leasing'], s.prisBeg && [kr(s.prisBeg) + ' kr', 'pris som begagnad, median']].filter(Boolean);
+    const tal = [[s.igen.procent ? s.igen.procent.Ja + ' %' : `${s.igen.ja} av ${s.n}`, 'skulle välja samma bil igen'], [ett(s.nojd), 'nöjdhet av 5'], s.sommar && [sv(s.sommar) + ' mil', 'räckvidd sommar'], s.vinter && [sv(s.vinter) + ' mil', 'räckvidd vinter'], s.kwhSommar && [f2(s.kwhSommar) + ' kWh/mil', 'förbrukning sommar'], s.kwhVinter && [f2(s.kwhVinter) + ' kWh/mil', 'förbrukning vinter'], s.liter && [f2(s.liter) + ' l/mil', 'förbrukning'], s.soh && [Math.round(s.soh) + ' %', 'batterihälsa, median'], s.lopande && [kr(s.lopande) + ' kr/mån', 'löpande kostnad'], s.vardetapp && [kr(s.vardetapp) + ' kr/år', 'verkligt värdetapp'], s.formanskostnad && [kr(s.formanskostnad) + ' kr/mån', 'tjänstebil, netto'], s.leasing && [kr(s.leasing) + ' kr/mån', 'leasing'], s.prisBeg && [kr(s.prisBeg) + ' kr', 'pris som begagnad, median']].filter(Boolean);
     const del = (r, l) => l?.length ? `<h4>${r}</h4>${l}` : '';
     const grupp = l => l?.length ? rader(l.map(x => [x.namn, x.nojd]), 5) : '';
-    return `<div class="ab-kort"><div class="ab-vantar"><h3>${esc(b.namn)}</h3><span>${s.n} ägare har svarat</span></div><div class="ab-tal">${tal.map(([v, t]) => `<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>${del('Så nöjda är de med delarna', rader((s.omr || []).map(o => [o.namn, o.snitt]), 5))}${del('Nöjdhet efter användning', grupp(s.anv))}${del('Efter drivmedel', (s.driv || []).map(d => `<p>${esc(d.namn)}: ${ett(d.nojd)} av 5${d.liter ? `, ${f2(d.liter)} l/mil` : ''}${d.lopande ? `, ${kr(d.lopande)} kr/mån` : ''} (${d.n} svar)</p>`).join(''))}${del('Nöjdhet efter version', grupp(s.gen))}${del('Nöjdhet efter batteri', grupp(s.batteri))}${del('Det här har krånglat', s.fel ? rader(s.fel, 100, ' %') : '')}</div>`;
+    const agare = (s.kop || []).map(x => `<div class="ab-ag"><b>${esc(x.namn)}</b><span><strong>${ett(x.nojd)}</strong> av 5</span><span><strong>${x.ja} av ${x.n}</strong> skulle välja den igen</span></div>`).join('');
+    return `<div class="ab-kort"><div class="ab-vantar"><h3>I korthet</h3><span>${s.n} ägare har svarat</span></div><div class="ab-tal">${tal.map(([v, t]) => `<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>${del('Köpt, leasad eller tjänstebil', agare)}${del('Så nöjda är de med delarna', rader((s.omr || []).map(o => [o.namn, o.snitt]), 5))}${del('Nöjdhet efter användning', grupp(s.anv))}${del('Efter drivmedel', (s.driv || []).map(d => `<p>${esc(d.namn)}: ${ett(d.nojd)} av 5${d.liter ? `, ${f2(d.liter)} l/mil` : ''}${d.lopande ? `, ${kr(d.lopande)} kr/mån` : ''} (${d.n} svar)</p>`).join(''))}${del('Nöjdhet efter version', grupp(s.gen))}${del('Nöjdhet efter batteri', grupp(s.batteri))}${del('Det här har krånglat', s.fel ? rader(s.fel, 100, ' %') : '')}</div>`;
   };
 
   fetch(API).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
     D = d;
+    const sida = document.body.dataset.bil; // bilens egen sida: bara resultat
+    if (sida) {
+      const s = d.statistik.find(x => x.id === sida), andra = d.statistik.filter(x => x.id !== sida);
+      $('resultat').innerHTML = kort(s) + citat(s) + (andra.length ? '<h2>Fler bilar</h2>' + andra.map(rad).join('') : '');
+      return;
+    }
     knappar('bil', [...d.bilar.map(b => ({ ...b })), { id: 'annan', namn: 'Min bil saknas', info: 'Föreslå den och sätt betyg direkt' }], valjBil);
     knappar('drivmedel', d.drivmedel); knappar('igen', ['Ja', 'Kanske', 'Nej'], x => { $('istalletDel').hidden = x === 'Ja'; }); knappar('kvar', ['Ja', 'Nej, såld'], x => { $('saldDel').hidden = x === 'Ja'; });
     reglage('nojd', [{ id: 'nojd', namn: 'Så nöjd är jag med bilen' }]);
-    knappar('anv', d.anvandning); knappar('varfor', d.varfor, null, true); knappar('kop', ['Köpte den ny', 'Köpte den begagnad', 'Leasar den'], x => { const l = x === 'Leasar den'; document.querySelectorAll('.ab .kopt').forEach(y => { y.hidden = l; }); document.querySelector('.ab .leasad').hidden = !l; }); knappar('hyr', ['Köpt', 'Hyrt', VET], x => { $('hyrKr').hidden = x !== 'Hyrt'; });
+    knappar('anv', d.anvandning); knappar('varfor', d.varfor, null, true); knappar('kop', d.innehav, x => { $('igenFraga').textContent = x.startsWith('Köpt') ? 'Med facit i hand: skulle du göra om köpet?' : 'Med facit i hand: skulle du välja samma bil igen?'; }); knappar('hyr', ['Köpt', 'Hyrt', VET], x => { $('hyrKr').hidden = x !== 'Hyrt'; });
     $('abForm').hidden = false;
-    $('resultat').innerHTML = '<h2>Så tycker ägarna</h2>' + d.statistik.map(kort).join('');
+    $('resultat').innerHTML = '<h2>Så tycker ägarna</h2><p class="ab-nb">Tryck på en bil för alla betyg, kostnader och ägarnas egna ord.</p>' + d.statistik.map(rad).join('');
     const nu = d.bilar.findIndex(b => '#' + b.id === location.hash); if (nu >= 0) $('bil').children[nu].click(); // länkbar: /agarbetyg/#renault-zoe
-  }).catch(() => fel('Formuläret gick inte att ladda. Försök igen om en stund.'));
+  }).catch(() => fel('Betygen gick inte att ladda. Försök igen om en stund.'));
 })();

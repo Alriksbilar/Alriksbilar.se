@@ -6,6 +6,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { arPublicerad } from "./publicering.mjs";
+import { BILAR } from "../netlify/lib/bilar.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TEST = process.argv.includes("--test");
@@ -38,7 +39,7 @@ try {
     ut.push({ slug: a.slug, rubrik: a.rubrik, ingress: a.ingress, datum: a.datum, kategori: a.kategori, bild: a.bild, marken: a.marken, amnen: a.amnen, film: a.film, text: t });
   }
   const fil = TEST ? "/tmp/sokindex.json" : path.join(ROOT, "sokindex.json");
-  await writeFile(fil, JSON.stringify({ artiklar: ut }));
+  await writeFile(fil, JSON.stringify({ artiklar: ut, sidor: BILAR.map(b => ({ u: `/agarbetyg/${b.id}/`, r: `${b.namn}: så tycker ägarna`, i: "Betyg, kostnad och brister", o: b.alias.join(" ") + " ägare betyg" })) }));
   console.log(`Sökindex: ${ut.length} artiklar -> ${fil}`);
 } catch (e) {
   console.log("Sökindexet hoppades över:", e.message);

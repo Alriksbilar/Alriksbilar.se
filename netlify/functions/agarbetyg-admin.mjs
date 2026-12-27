@@ -12,9 +12,15 @@ export default async (req) => {
   if (!timingSafeEqual(hash(req.headers.get("x-nyckel") || ""), hash(ratt))) return json({ fel: "Fel nyckel." }, 401);
   const l = lager();
   if (req.method === "GET") return json({ svar: (await allaSvar(l)).map(s => ({ ...s, hemma: hemma(s) })) });
-  if (req.method === "DELETE") {
+  if (req.method === "DELETE" || req.method === "POST") {
     const b = await req.json().catch(() => ({}));
     if (!/^[a-z0-9-]{1,60}$/.test(b.modell || "") || !/^[0-9a-f-]{36}$/.test(b.id || "")) return json({ fel: "ogiltigt id" }, 400);
+    if (req.method === "POST") { // visa eller dölj ägarens egna ord på sajten
+      const s = await l.get(`svar/${b.modell}/${b.id}`, { type: "json" });
+      if (!s) return json({ fel: "Svaret finns inte längre." }, 404);
+      await l.setJSON(`svar/${b.modell}/${b.id}`, { ...s, visa: b.visa === true });
+      return json({ visa: b.visa === true });
+    }
     await l.delete(`svar/${b.modell}/${b.id}`);
     return json({ borttaget: true });
   }

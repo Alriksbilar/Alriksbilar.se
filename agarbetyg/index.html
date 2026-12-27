@@ -53,6 +53,7 @@
     <div class="kicker"><a class="pb-etikett" href="/planboken/">Plånboken</a>Ägarbetyget</div>
     <h1>Blev det ett bra köp?</h1>
     <p class="ab-in">Jag testar en bil i några veckor. Du har levt med den. Berätta vad jag missar!</p>
+    <p class="ab-vag"><a class="btn yellow" href="#ab">Sätt betyg på din bil</a> <a class="btn line" href="#resultat">Läs vad ägarna tycker</a></p>
     <p class="ab-anka"><b>Kalle Anka-betyg raderas.</b> Full pott rakt över eller bottenbetyg rakt över försvinner automatiskt. Ingen bil är perfekt, och nästan ingen är värdelös.</p>
   </div>
 </div>
@@ -73,11 +74,12 @@
     <div id="drivDel" hidden><h2>Vad drivs den av?</h2><div class="ab-val" id="bildriv"></div></div>
 
     <div id="kortDel" hidden>
-      <h2>Med facit i hand: skulle du göra om köpet?</h2>
+      <h2>Hur har du bilen?</h2><div class="ab-val" id="kop"></div>
+      <h2 id="igenFraga">Med facit i hand: skulle du göra om köpet?</h2>
       <div class="ab-val tre" id="igen"></div>
-      <div class="ab-f" id="istalletDel" hidden><label>Vad skulle du ha köpt i stället?<input id="istallet" maxlength="60" placeholder="Hoppa över om du inte vet"></label></div>
+      <div class="ab-f" id="istalletDel" hidden><label>Vad skulle du ha valt i stället?<input id="istallet" maxlength="60" placeholder="Hoppa över om du inte vet"></label></div>
       <h2>Hur nöjd är du?</h2>
-      <p class="ab-nb">Utgå från vad du köpte bilen till och vad den kostade.</p>
+      <p class="ab-nb">Utgå från vad du skaffade bilen till och vad den kostar dig.</p>
       <div id="nojd"></div>
       <label class="ab-hp" aria-hidden="true">Webbplats<input id="webbplats" tabindex="-1" autocomplete="off"></label>
       <button type="submit" class="btn yellow ab-go" id="skicka1">Lämna betyget</button>
@@ -87,20 +89,19 @@
   <section id="tack" class="ab-tack" tabindex="-1" hidden><h2>Tack, betyget räknas!</h2><p>Har du två minuter till? Då hjälper du nästa köpare på riktigt. Hoppa över det du inte vet.</p><button type="button" class="btn yellow" id="dela" hidden>Kopiera länken till din bil</button> <button type="button" class="ab-lank" data-tabort>Ta bort mitt svar</button></section>
 
   <form id="langForm" novalidate hidden>
-    <h2>Det här önskar jag att jag hade vetat före köpet</h2>
-    <label class="ab-sr" for="vet">Det här önskar jag att jag hade vetat före köpet</label><textarea id="vet" rows="3" maxlength="300"></textarea>
-    <h2>Vad kostar den dig?</h2><p class="ab-nb">Fyll i så räknar jag ut vad bilen kostar dig i månaden. Ungefärliga siffror räcker. De visas bara sammanslagna, aldrig en och en.</p>
-    <div class="ab-val tre" id="kop"></div>
-    <div class="ab-f"><label class="kopt">Vad betalade du, kronor<input id="pris" inputmode="numeric" placeholder="Till exempel 140 000"></label><label class="kopt">Året du köpte den<input id="kopar" inputmode="numeric" placeholder="Till exempel 2024"></label><label class="leasad" hidden>Leasingavgift, kronor per månad<input id="leasing" inputmode="numeric"></label></div>
+    <h2>Det här önskar jag att jag hade vetat från början</h2>
+    <label class="ab-sr" for="vet">Det här önskar jag att jag hade vetat från början</label><textarea id="vet" rows="3" maxlength="300"></textarea>
+    <h2>Vad kostar den dig?</h2><p class="ab-nb" id="ekoNb">Fyll i så räknar jag ut vad bilen kostar dig i månaden. Ungefärliga siffror räcker. De visas bara sammanslagna, aldrig en och en.</p>
+    <div class="ab-f"><label class="kopt">Vad betalade du, kronor<input id="pris" inputmode="numeric" placeholder="Till exempel 140 000"></label><label class="kopt">Året du köpte den<input id="kopar" inputmode="numeric" placeholder="Till exempel 2024"></label><label class="leasad" hidden>Leasingavgift, kronor per månad<input id="leasing" inputmode="numeric"></label><label class="tjanst" hidden>Vad kostar den dig netto, kronor per månad<input id="formanskostnad" inputmode="numeric" placeholder="Förmånsskatt och löneavdrag"></label></div>
     <div id="hyrDel" hidden><h3>Är batteriet köpt eller hyrt?</h3><div class="ab-val tre" id="hyr"></div><div class="ab-f" id="hyrKr" hidden><label>Batterihyra, kronor per månad<input id="batterihyra" inputmode="numeric"></label></div></div>
     <h3>Så mycket drar den</h3><p class="ab-nb">Titta i färddatorn. Hoppa över det du inte vet.</p>
     <div class="ab-f"><label class="el">Sommar, kWh per mil<input id="kwhSommar" inputmode="decimal" placeholder="Till exempel 1,5"></label><label class="el">Vinter, kWh per mil<input id="kwhVinter" inputmode="decimal" placeholder="Till exempel 2,1"></label><label class="bransle">Liter per mil<input id="liter" inputmode="decimal" placeholder="Till exempel 0,7"></label><label>Så långt kör jag på ett år, mil<input id="milar" inputmode="numeric" placeholder="Till exempel 1 500"></label></div>
-    <h3>Räkningarna</h3>
-    <div class="ab-f"><label>Försäkring, kronor per månad<input id="forsakring" inputmode="numeric"></label><label>Service senaste året, kronor<input id="service" inputmode="numeric" placeholder="0 om ingen"></label><label>Reparationer senaste året, kronor<input id="rep" inputmode="numeric" placeholder="0 om inget har gått sönder"></label></div>
-    <h3>Har du bilen kvar?</h3><div class="ab-val tre" id="kvar"></div>
-    <div class="ab-f" id="saldDel" hidden><label>Vad sålde du den för, kronor<input id="saldfor" inputmode="numeric"></label><label>Året du sålde den<input id="saldar" inputmode="numeric"></label></div>
+    <div id="rakningar"><h3>Räkningarna</h3>
+    <div class="ab-f"><label>Försäkring, kronor per månad<input id="forsakring" inputmode="numeric"></label><label>Service senaste året, kronor<input id="service" inputmode="numeric" placeholder="0 om ingen"></label><label>Reparationer senaste året, kronor<input id="rep" inputmode="numeric" placeholder="0 om inget har gått sönder"></label></div></div>
+    <div id="kvarDel"><h3>Har du bilen kvar?</h3><div class="ab-val tre" id="kvar"></div>
+    <div class="ab-f" id="saldDel" hidden><label>Vad sålde du den för, kronor<input id="saldfor" inputmode="numeric"></label><label>Året du sålde den<input id="saldar" inputmode="numeric"></label></div></div>
     <h2>Vad använder du bilen mest till?</h2><div class="ab-val" id="anv"></div>
-    <h2>Varför köpte du den?</h2><p class="ab-nb">Välj gärna flera.</p><div class="ab-val" id="varfor"></div>
+    <h2>Varför valde du den?</h2><p class="ab-nb">Välj gärna flera.</p><div class="ab-val" id="varfor"></div>
     <h2>Sätt betyg på delarna</h2><p class="ab-nb">0 är missnöjd, 5 är supernöjd. Kom ihåg: samma ytterbetyg på allt raderas.</p><div id="omr"></div>
     <h2>Vad har krånglat?</h2><p class="ab-nb">Kryssa i allt som har behövt åtgärdas under din tid med bilen.</p><div class="ab-val" id="fel"></div>
     <h2>Lite om just din bil</h2>
@@ -111,7 +112,7 @@
     <button type="submit" class="btn yellow ab-go" id="skicka2">Skicka resten</button>
   </form>
 
-  <section id="resultat"></section>
+  <section id="resultat"><!--resultat--></section>
 
   <section class="ab-info">
     <h2>Så fungerar det</h2>
