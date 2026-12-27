@@ -1,6 +1,7 @@
 // Testar Ägarbetygets kontroller och statistik: node verktyg/test-agarbetyg.mjs
 import assert from "node:assert/strict";
-import { granska, statistik, arAnka, hemma, slaIhop } from "../netlify/lib/agarbetyg.mjs";
+import { BILAR } from "../netlify/lib/bilar.mjs";
+import { granska, statistik, arAnka, hemma, slaIhop, lopande, vardetapp } from "../netlify/lib/agarbetyg.mjs";
 const bas = { modell: "renault-zoe", gen: "g1", batteri: "41 kWh", nojd: 4.5, igen: "Ja" };
 assert.equal(granska(bas).svar.batteri, "41 kWh");
 assert.ok(granska({ ...bas, nojd: 4.3 }).fel); assert.ok(granska({ ...bas, nojd: "5" }).fel); assert.ok(granska({ ...bas, modell: "__proto__" }).fel);
@@ -20,4 +21,14 @@ assert.equal(f.kwhSommar, 1.45); assert.equal(f.kwhVinter, null); assert.equal(f
 assert.equal(granska({ modell: "annan", annan: { marke: "Volvo", modell: "V70", drivmedel: "Diesel" }, nojd: 4, igen: "Ja", liter: "0,65", kwhSommar: 2 }).svar.liter, 0.65);
 const h = slaIhop({ ...f, omr: { komfort: 3 } }, granska({ ...bas, nojd: 2, omr: { utrymme: 4 } }).svar);
 assert.equal(h.soh, 91); assert.equal(h.nojd, 2); assert.equal(h.istallet, null); assert.deepEqual(h.omr, { komfort: 3, utrymme: 4 });
+// Kostnad: 1,8 kWh/mil i snitt x 3 kr x 100 mil/mån = 540, + 400 försäkring + (1200 + 2400) / 12 = 300
+const e = { ...bas, kwhSommar: 1.5, kwhVinter: 2.1, milar: 1200, forsakring: 400, service: 1200, rep: 2400 };
+assert.equal(lopande(granska(e).svar), 1240); assert.equal(lopande(granska({ ...e, rep: "" }).svar), null); assert.equal(lopande(granska({ ...e, rep: 0 }).svar), 1040);
+assert.equal(lopande(granska({ ...e, hyr: "Hyrt" }).svar), null); assert.equal(lopande(granska({ ...e, hyr: "Hyrt", batterihyra: 700 }).svar), 1940);
+assert.equal(vardetapp(granska({ ...bas, kop: "Begagnad", pris: 140000, kopar: 2022, kvar: "Såld", saldfor: 80000, saldar: 2025 }).svar), 20000);
+assert.equal(granska({ ...bas, kop: "Leasing", pris: 3000, leasing: 2995 }).svar.pris, null);
+BILAR.push({ id: "test-v70", namn: "Test", drivmedel: ["Bensin", "Diesel"], alias: [], gen: [{ id: "g1", namn: "A" }] });
+const v = (d, n) => Array.from({ length: n }, () => granska({ modell: "test-v70", gen: "g1", drivmedel: d, nojd: 4, igen: "Ja", liter: d === "Diesel" ? 0.6 : 0.9, omr: { laddhemma: 2, forbrukning: 3 }, milar: 1200, forsakring: 300, service: 0, rep: 0 }).svar);
+assert.ok(granska({ modell: "test-v70", nojd: 4, igen: "Ja" }).fel); assert.deepEqual(v("Diesel", 1)[0].omr, { forbrukning: 3 });
+const vs = statistik([...v("Diesel", 10), ...v("Bensin", 12)]).at(-1); assert.equal(vs.liter, undefined); assert.deepEqual(vs.driv.map(d => [d.namn, d.liter, d.lopande]), [["Bensin", 0.9, 1830], ["Diesel", 0.6, 1380]]);
 console.log("Ägarbetyget: alla tester gick igenom");

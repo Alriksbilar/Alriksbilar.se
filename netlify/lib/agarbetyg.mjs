@@ -1,5 +1,5 @@
 // Kontroll och statistik för Ägarbetyget. Ren logik utan lagring, så att den går att testa (verktyg/test-agarbetyg.mjs).
-import { BILAR, OMRADEN, FEL, ANVANDNING, VARFOR, DRIVMEDEL, MIN_SNITT, MIN_PROCENT, ANKA_MINST } from "./bilar.mjs";
+import { BILAR, OMRADEN, FEL, ANVANDNING, VARFOR, DRIVMEDEL, PRIS, MIN_SNITT, MIN_PROCENT, ANKA_MINST } from "./bilar.mjs";
 
 const text = (v, max) => typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, max) || null : null;
 const tal = (v, min, max) => { const n = typeof v === "number" ? v : typeof v === "string" && v.trim() ? Number(v) : NaN; return Number.isFinite(n) && n >= min && n <= max ? Math.round(n) : null; };
@@ -20,15 +20,18 @@ export function granska(b, nu = new Date()) {
     s.modell = bil.id;
     const g = bil.gen.find(x => x.id === b.gen);
     s.gen = g ? g.id : null;
-    s.batteri = g ? ur(b.batteri, g.batteri) : null;
+    s.batteri = g ? ur(b.batteri, g.batteri || []) : null;
+    s.drivmedel = bil.drivmedel.length === 1 ? bil.drivmedel[0] : ur(b.drivmedel, bil.drivmedel);
+    if (!s.drivmedel) return { fel: "Välj drivmedel." };
     if (bil.batterihyra) s.hyr = ur(b.hyr, ["Köpt", "Hyrt", "Vet inte"]);
   } else if (b.modell === "annan") {
     const a = b.annan || {};
     s.modell = "annan";
     s.annan = { marke: text(a.marke, 30), modell: text(a.modell, 40), drivmedel: ur(a.drivmedel, DRIVMEDEL) };
     if (!s.annan.marke || !s.annan.modell || !s.annan.drivmedel) return { fel: "Fyll i märke, modell och drivmedel." };
+    s.drivmedel = s.annan.drivmedel;
   } else return { fel: "Välj en bil." };
-  const el = bil ? bil.el : s.annan.drivmedel === "El" || s.annan.drivmedel === "Laddhybrid";
+  const ren = s.drivmedel === "El", el = ren || s.drivmedel === "Laddhybrid";
   s.nojd = betyg(b.nojd);
   s.igen = ur(b.igen, ["Ja", "Kanske", "Nej"]);
   if (s.nojd === null || !s.igen) return { fel: "Svara på om du skulle göra om köpet och dra i reglaget." };
@@ -36,16 +39,19 @@ export function granska(b, nu = new Date()) {
   const ar = nu.getFullYear() + 1;
   s.anv = ur(b.anv, ANVANDNING); s.varfor = flera(b.varfor, VARFOR);
   s.artal = tal(b.artal, 1950, ar); s.mil = tal(b.mil, 0, 100000);
-  const ren = bil ? bil.el : s.annan.drivmedel === "El"; // ren elbil: ingen bränsleförbrukning
   if (el) { s.kwhSommar = deci(b.kwhSommar, 0.5, 6); s.kwhVinter = deci(b.kwhVinter, 0.5, 6); s.soh = tal(b.soh, 30, 100); }
   if (!ren) s.liter = deci(b.liter, 0.1, 4);
   if (el) { s.sommar = tal(b.sommar, 1, 100); s.vinter = tal(b.vinter, 1, 100); }
   s.kop = ur(b.kop, ["Ny", "Begagnad", "Leasing"]);
-  s.pris = tal(b.pris, 1000, 5000000); s.kopar = tal(b.kopar, 1950, ar); s.rep = tal(b.rep, 0, 1000000);
-  s.kvar = ur(b.kvar, ["Ja", "Såld"]); s.saldfor = s.kvar === "Såld" ? tal(b.saldfor, 0, 5000000) : null;
+  const leasar = s.kop === "Leasing";
+  s.pris = leasar ? null : tal(b.pris, 1000, 5000000); s.leasing = leasar ? tal(b.leasing, 100, 50000) : null;
+  s.batterihyra = s.hyr === "Hyrt" ? tal(b.batterihyra, 50, 5000) : null;
+  s.milar = tal(b.milar, 10, 15000); s.forsakring = tal(b.forsakring, 0, 10000); s.service = tal(b.service, 0, 200000);
+  s.kopar = tal(b.kopar, 1950, ar); s.rep = tal(b.rep, 0, 1000000);
+  s.kvar = ur(b.kvar, ["Ja", "Såld"]); s.saldfor = s.kvar === "Såld" ? tal(b.saldfor, 0, 5000000) : null; s.saldar = s.kvar === "Såld" ? tal(b.saldar, 1950, ar) : null;
   s.omr = {};
   for (const o of OMRADEN) {
-    if (o.el === "ja" && !el || o.el === "nej" && bil?.el) continue;
+    if (o.el === "ja" && !el || o.el === "nej" && ren) continue;
     const v = betyg(b.omr?.[o.id]);
     if (v !== null) s.omr[o.id] = v;
   }
@@ -60,13 +66,25 @@ export function slaIhop(gammal, ny) {
   if (!gammal) return ny;
   const tomt = v => v === null || v === undefined || (Array.isArray(v) && !v.length);
   const ut = { ...gammal };
-  for (const [k, v] of Object.entries(ny)) if (!tomt(v) || ["gen", "batteri", "istallet"].includes(k)) ut[k] = v;
+  for (const [k, v] of Object.entries(ny)) if (!tomt(v) || ["gen", "batteri", "istallet", "drivmedel"].includes(k)) ut[k] = v;
   ut.omr = { ...gammal.omr, ...ny.omr };
   return ut;
 }
 
 const snitt = l => Math.round(l.reduce((a, b) => a + b, 0) / l.length * 10) / 10;
 const median = l => { const s = [...l].sort((a, b) => a - b), m = s.length >> 1; return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; };
+const finns = v => v !== null && v !== undefined;
+// Löpande kostnad i kronor per månad: energi, försäkring, service, reparationer och batterihyra. Inte värdetapp, skatt eller ränta.
+// null om något saknas. Laddhybrider räknas inte, eftersom vi inte vet hur stor del som är el.
+export function lopande(s) {
+  let perMil = null;
+  if (s.drivmedel === "El") { const k = [s.kwhSommar, s.kwhVinter].filter(finns); if (k.length) perMil = k.reduce((a, b) => a + b, 0) / k.length * PRIS.el; }
+  else if (PRIS[s.drivmedel] && finns(s.liter)) perMil = s.liter * PRIS[s.drivmedel];
+  if (perMil === null || ![s.milar, s.forsakring, s.service, s.rep].every(finns) || (s.hyr === "Hyrt" && !finns(s.batterihyra))) return null;
+  return Math.round(perMil * s.milar / 12 + s.forsakring + (s.service + s.rep) / 12 + (s.batterihyra || 0));
+}
+// Verkligt värdetapp i kronor per år, för den som har köpt och sålt.
+export const vardetapp = s => finns(s.pris) && finns(s.saldfor) && s.saldar >= s.kopar && finns(s.kopar) ? Math.round((s.pris - s.saldfor) / Math.max(1, s.saldar - s.kopar)) : null;
 const varden = (l, f) => l.map(f).filter(v => v !== null && v !== undefined);
 const omNog = (l, f, min = MIN_SNITT) => l.length >= min ? f(l) : null;
 const procent = (l, val) => Object.fromEntries(val.map(v => [v, Math.round(l.filter(x => [].concat(x).includes(v)).length / l.length * 100)]));
@@ -81,14 +99,17 @@ export function statistik(svar) {
     if (l.length < MIN_SNITT) return ut;
     ut.nojd = snitt(l.map(s => s.nojd));
     ut.igen = { ja: l.filter(s => s.igen === "Ja").length, procent: l.length >= MIN_PROCENT ? procent(l.map(s => s.igen), ["Ja", "Kanske", "Nej"]) : null };
-    for (const k of ["kwhSommar", "kwhVinter", "liter", "soh"]) ut[k] = omNog(varden(l, s => s[k]), median);
+    for (const k of ["kwhSommar", "kwhVinter", "soh", ...(b.drivmedel.length === 1 ? ["liter"] : [])]) ut[k] = omNog(varden(l, s => s[k]), median);
     ut.sommar = omNog(varden(l, s => s.sommar), median); ut.vinter = omNog(varden(l, s => s.vinter), median);
     ut.prisBeg = omNog(varden(l.filter(s => s.kop === "Begagnad"), s => s.pris), median);
+    if (b.drivmedel.length === 1) ut.lopande = omNog(varden(l, lopande), median);
+    else ut.driv = b.drivmedel.map(d => { const x = l.filter(s => s.drivmedel === d); return { namn: d, n: x.length, nojd: x.length ? snitt(x.map(s => s.nojd)) : null, liter: omNog(varden(x, s => s.liter), median), lopande: omNog(varden(x, lopande), median) }; }).filter(d => d.n >= MIN_SNITT);
+    ut.vardetapp = omNog(varden(l, vardetapp), median); ut.leasing = omNog(varden(l, s => s.leasing), median);
     ut.rep = omNog(varden(l, s => s.rep), median);
     ut.omr = OMRADEN.map(o => ({ namn: o.namn, v: varden(l, s => s.omr?.[o.id]) })).filter(o => o.v.length >= MIN_SNITT).map(o => ({ namn: o.namn, n: o.v.length, snitt: snitt(o.v) })).sort((x, y) => y.snitt - x.snitt);
     ut.fel = omNog(l.map(s => s.fel || []).filter(f => f.length), v => Object.entries(procent(v, FEL)).filter(([, p]) => p > 0).sort((x, y) => y[1] - x[1]), MIN_PROCENT);
     ut.gen = grupper(l, "gen", b.gen.map(g => [g.id, g.namn]));
-    ut.batteri = grupper(l, "batteri", b.gen.flatMap(g => g.batteri).map(x => [x, x]));
+    ut.batteri = grupper(l, "batteri", b.gen.flatMap(g => g.batteri || []).map(x => [x, x]));
     ut.anv = grupper(l, "anv", ANVANDNING.map(x => [x, x]));
     return ut;
   });

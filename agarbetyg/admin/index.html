@@ -24,7 +24,7 @@
   };
   $('f').onsubmit = async v => { v.preventDefault(); fel(''); try { svar = (await fraga({})).svar; $('csv').hidden = false; visa(); } catch (x) { fel(x.message); } };
   $('csv').onclick = () => {
-    const omr = [...new Set(svar.flatMap(s => Object.keys(s.omr || {})))], f = ['id', 'skapad', 'andrad', 'modell', 'gen', 'batteri', 'hyr', 'nojd', 'igen', 'istallet', 'anv', 'varfor', 'artal', 'mil', 'sommar', 'vinter', 'kwhSommar', 'kwhVinter', 'liter', 'soh', 'kvar', 'saldfor', 'kop', 'pris', 'kopar', 'rep', 'fel', 'vet', 'bast', 'samst'];
+    const omr = [...new Set(svar.flatMap(s => Object.keys(s.omr || {})))], f = ['id', 'skapad', 'andrad', 'modell', 'gen', 'batteri', 'hyr', 'nojd', 'igen', 'istallet', 'anv', 'varfor', 'artal', 'mil', 'sommar', 'vinter', 'kwhSommar', 'kwhVinter', 'liter', 'soh', 'kvar', 'saldfor', 'saldar', 'drivmedel', 'milar', 'forsakring', 'service', 'leasing', 'batterihyra', 'kop', 'pris', 'kopar', 'rep', 'fel', 'vet', 'bast', 'samst'];
     // Apostrof före = + - @ så att Excel aldrig tolkar en läsares text som en formel.
     const c = v => { let t = v == null ? '' : typeof v === 'number' ? String(v).replace('.', ',') : Array.isArray(v) ? v.join(', ') : String(v); if (typeof v !== 'number' && /^[=+\-@\t]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
     const r = [[...f, 'onskad', ...omr].map(c).join(';'), ...svar.map(s => [...f.map(k => s[k]), s.annan ? namn(s) : '', ...omr.map(o => s.omr?.[o])].map(c).join(';'))];

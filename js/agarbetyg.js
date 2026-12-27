@@ -38,24 +38,30 @@
 
   const nollstall = () => { $('tack').hidden = $('langForm').hidden = true; $('skicka1').hidden = false; ankVarnad = false; };
   const visaKort = () => { $('kortDel').hidden = false; };
+  // Efter version och batteri: fråga om drivmedel om bilen finns med flera.
+  const visaDriv = () => {
+    if (bil.drivmedel.length === 1) return visaKort();
+    $('drivDel').hidden = false; $('kortDel').hidden = true; knappar('bildriv', bil.drivmedel, visaKort);
+  };
+  const drivs = () => bil.id === 'annan' ? val.drivmedel : bil.drivmedel.length === 1 ? bil.drivmedel[0] : val.bildriv;
   const valjBil = b => {
     bil = b; nollstall();
-    const annan = b.id === 'annan'; el = annan ? true : b.el;
+    const annan = b.id === 'annan'; $('drivDel').hidden = true;
     $('annanDel').hidden = !annan; $('genDel').hidden = annan; $('batDel').hidden = true; $('kortDel').hidden = !annan;
     val.gen = val.batteri = null;
     if (!annan) knappar('gen', [...b.gen, { id: null, namn: VET }], g => {
-      val.batteri = null;
-      if (g.batteri?.length > 1) { $('batDel').hidden = false; $('kortDel').hidden = true; knappar('batteri', [...g.batteri, VET], visaKort); }
-      else { $('batDel').hidden = true; val.batteri = g.batteri?.[0] || null; visaKort(); }
+      val.batteri = null; $('drivDel').hidden = true;
+      if (g.batteri?.length > 1) { $('batDel').hidden = false; $('kortDel').hidden = true; knappar('batteri', [...g.batteri, VET], visaDriv); }
+      else { $('batDel').hidden = true; val.batteri = g.batteri?.[0] || null; visaDriv(); }
     });
   };
   const samla = () => ({
-    id: minne[nyckel()], modell: bil.id, gen: val.gen?.id, batteri: val.batteri,
+    id: minne[nyckel()], modell: bil.id, gen: val.gen?.id, batteri: val.batteri, drivmedel: drivs(),
     annan: bil.id === 'annan' ? { marke: $('annanMarke').value, modell: $('annanModell').value, drivmedel: val.drivmedel } : undefined,
     nojd: betyg('nojd').nojd, igen: val.igen, istallet: $('istallet').value, webbplats: $('webbplats').value,
     ...($('langForm').hidden ? {} : {
       anv: val.anv, varfor: val.varfor, omr: betyg('omr'), fel: val.fel, kop: { 'Köpte den ny': 'Ny', 'Köpte den begagnad': 'Begagnad', 'Leasar den': 'Leasing' }[val.kop], hyr: val.hyr,
-      pris: siffra('pris'), kopar: siffra('kopar'), rep: siffra('rep'), artal: siffra('artal'), mil: siffra('mil'),
+      pris: siffra('pris'), leasing: siffra('leasing'), batterihyra: siffra('batterihyra'), milar: siffra('milar'), forsakring: siffra('forsakring'), service: siffra('service'), saldar: siffra('saldar'), kopar: siffra('kopar'), rep: siffra('rep'), artal: siffra('artal'), mil: siffra('mil'),
       sommar: rimlig('sommar', 1, 100, 'Räckvidden ska anges i mil, inte kilometer.'), vinter: rimlig('vinter', 1, 100, 'Räckvidden ska anges i mil, inte kilometer.'),
       kwhSommar: rimlig('kwhSommar', 0.5, 6, 'Förbrukningen ska anges i kWh per mil. 18 kWh/100 km blir 1,8.'), kwhVinter: rimlig('kwhVinter', 0.5, 6, 'Förbrukningen ska anges i kWh per mil. 18 kWh/100 km blir 1,8.'),
       liter: rimlig('liter', 0.1, 4, 'Förbrukningen ska anges i liter per mil. 7 liter/100 km blir 0,7.'), soh: rimlig('soh', 30, 100, 'Batteriets hälsa ska vara mellan 30 och 100 procent.'),
@@ -75,10 +81,10 @@
     if (bil.id === 'annan' && (!d.annan.marke.trim() || !d.annan.modell.trim() || !d.annan.drivmedel)) throw new Error('Fyll i märke, modell och drivmedel.');
     if (d.nojd === undefined || !d.igen) throw new Error('Svara på om du skulle göra om köpet och dra i reglaget.');
     minne[nyckel()] = (await skicka('POST', d)).id; kom();
-    if (bil.id === 'annan') el = ['El', 'Laddhybrid'].includes(val.drivmedel);
-    reglage('omr', D.omraden.filter(o => !o.el || (o.el === 'ja') === el || (o.el === 'nej' && val.drivmedel === 'Laddhybrid' && bil.id === 'annan')), true);
+    const driv = drivs(); el = ['El', 'Laddhybrid'].includes(driv);
+    reglage('omr', D.omraden.filter(o => !o.el || (o.el === 'ja' ? el : driv !== 'El')), true);
     knappar('fel', D.fel.filter(f => el || !['Batteri', 'Laddning'].includes(f)), null, true);
-    document.querySelectorAll('.ab .el').forEach(x => { x.hidden = !el; }); document.querySelector('.ab .bransle').hidden = bil.id === 'annan' ? val.drivmedel === 'El' : bil.el; $('hyrDel').hidden = !bil.batterihyra;
+    document.querySelectorAll('.ab .el').forEach(x => { x.hidden = !el; }); document.querySelector('.ab .bransle').hidden = driv === 'El'; $('hyrDel').hidden = !bil.batterihyra;
     $('skicka1').hidden = true; $('langForm').hidden = false;
     tack('Tack, betyget räknas!', bil.id === 'annan' ? 'Det är sparat och tas med när bilen läggs till. Har du två minuter till? Då hjälper du nästa köpare på riktigt.' : 'Har du två minuter till? Då hjälper du nästa köpare på riktigt. Hoppa över det du inte vet.');
   }); };
@@ -93,7 +99,7 @@
     $('langForm').hidden = true;
     if (s.anka) { delete minne[nyckel()]; kom(); return tack('Kalle Anka-betyg!', 'Alla betyg var likadana, så svaret är raderat. Välj bilen igen om du vill göra ett nytt försök.'); }
     minne[nyckel()] = s.id; kom();
-    tack('Tack för hjälpen!', 'Nu vet nästa köpare lite mer. Känner du någon med samma bil? Skicka gärna länken.', true);
+    tack(s.lopande ? `Din bil kostar dig ${kr(s.lopande)} kronor i månaden` : 'Tack för hjälpen!', (s.lopande ? (d.kop === 'Leasing' ? 'Då är leasingavgiften inte med. ' : 'Då är värdetapp, skatt och ränta inte med. ') : '') + 'Nu vet nästa köpare lite mer. Känner du någon med samma bil? Skicka gärna länken.', true);
   }); };
   $('dela').onclick = async e => { const u = 'https://alriksbilar.se/agarbetyg/#' + bil.id; try { await navigator.clipboard.writeText(u); e.target.textContent = 'Länken är kopierad'; } catch { e.target.textContent = u; } };
   document.querySelector('[data-tabort]').onclick = e => med(e.target, async () => {
@@ -107,10 +113,10 @@
     const b = D.bilar.find(x => x.id === s.id), g = D.granser.snitt;
     if (!s.nojd && s.nojd !== 0) return `<div class="ab-kort ab-vantar"><h3>${esc(b.namn)}</h3><span>${s.n} av ${g} svar</span></div>`;
     const f2 = n => (Math.round(n * 100) / 100).toString().replace('.', ',');
-    const tal = [[s.igen.procent ? s.igen.procent.Ja + ' %' : `${s.igen.ja} av ${s.n}`, 'skulle göra om köpet'], [ett(s.nojd), 'nöjdhet av 5'], s.sommar && [sv(s.sommar) + ' mil', 'räckvidd sommar'], s.vinter && [sv(s.vinter) + ' mil', 'räckvidd vinter'], s.kwhSommar && [f2(s.kwhSommar) + ' kWh/mil', 'förbrukning sommar'], s.kwhVinter && [f2(s.kwhVinter) + ' kWh/mil', 'förbrukning vinter'], s.liter && [f2(s.liter) + ' l/mil', 'förbrukning'], s.soh && [Math.round(s.soh) + ' %', 'batterihälsa, median'], s.prisBeg && [kr(s.prisBeg) + ' kr', 'pris som begagnad, median']].filter(Boolean);
+    const tal = [[s.igen.procent ? s.igen.procent.Ja + ' %' : `${s.igen.ja} av ${s.n}`, 'skulle göra om köpet'], [ett(s.nojd), 'nöjdhet av 5'], s.sommar && [sv(s.sommar) + ' mil', 'räckvidd sommar'], s.vinter && [sv(s.vinter) + ' mil', 'räckvidd vinter'], s.kwhSommar && [f2(s.kwhSommar) + ' kWh/mil', 'förbrukning sommar'], s.kwhVinter && [f2(s.kwhVinter) + ' kWh/mil', 'förbrukning vinter'], s.liter && [f2(s.liter) + ' l/mil', 'förbrukning'], s.soh && [Math.round(s.soh) + ' %', 'batterihälsa, median'], s.lopande && [kr(s.lopande) + ' kr/mån', 'löpande kostnad'], s.vardetapp && [kr(s.vardetapp) + ' kr/år', 'verkligt värdetapp'], s.leasing && [kr(s.leasing) + ' kr/mån', 'leasing'], s.prisBeg && [kr(s.prisBeg) + ' kr', 'pris som begagnad, median']].filter(Boolean);
     const del = (r, l) => l?.length ? `<h4>${r}</h4>${l}` : '';
     const grupp = l => l?.length ? rader(l.map(x => [x.namn, x.nojd]), 5) : '';
-    return `<div class="ab-kort"><div class="ab-vantar"><h3>${esc(b.namn)}</h3><span>${s.n} ägare har svarat</span></div><div class="ab-tal">${tal.map(([v, t]) => `<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>${del('Så nöjda är de med delarna', rader((s.omr || []).map(o => [o.namn, o.snitt]), 5))}${del('Nöjdhet efter användning', grupp(s.anv))}${del('Nöjdhet efter version', grupp(s.gen))}${del('Nöjdhet efter batteri', grupp(s.batteri))}${del('Det här har krånglat', s.fel ? rader(s.fel, 100, ' %') : '')}</div>`;
+    return `<div class="ab-kort"><div class="ab-vantar"><h3>${esc(b.namn)}</h3><span>${s.n} ägare har svarat</span></div><div class="ab-tal">${tal.map(([v, t]) => `<div><b>${v}</b><span>${t}</span></div>`).join('')}</div>${del('Så nöjda är de med delarna', rader((s.omr || []).map(o => [o.namn, o.snitt]), 5))}${del('Nöjdhet efter användning', grupp(s.anv))}${del('Efter drivmedel', (s.driv || []).map(d => `<p>${esc(d.namn)}: ${ett(d.nojd)} av 5${d.liter ? `, ${f2(d.liter)} l/mil` : ''}${d.lopande ? `, ${kr(d.lopande)} kr/mån` : ''} (${d.n} svar)</p>`).join(''))}${del('Nöjdhet efter version', grupp(s.gen))}${del('Nöjdhet efter batteri', grupp(s.batteri))}${del('Det här har krånglat', s.fel ? rader(s.fel, 100, ' %') : '')}</div>`;
   };
 
   fetch(API).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
@@ -118,7 +124,7 @@
     knappar('bil', [...d.bilar.map(b => ({ ...b })), { id: 'annan', namn: 'Min bil saknas', info: 'Föreslå den och sätt betyg direkt' }], valjBil);
     knappar('drivmedel', d.drivmedel); knappar('igen', ['Ja', 'Kanske', 'Nej'], x => { $('istalletDel').hidden = x === 'Ja'; }); knappar('kvar', ['Ja', 'Nej, såld'], x => { $('saldDel').hidden = x === 'Ja'; });
     reglage('nojd', [{ id: 'nojd', namn: 'Så nöjd är jag med bilen' }]);
-    knappar('anv', d.anvandning); knappar('varfor', d.varfor, null, true); knappar('kop', ['Köpte den ny', 'Köpte den begagnad', 'Leasar den']); knappar('hyr', ['Köpt', 'Hyrt', VET]);
+    knappar('anv', d.anvandning); knappar('varfor', d.varfor, null, true); knappar('kop', ['Köpte den ny', 'Köpte den begagnad', 'Leasar den'], x => { const l = x === 'Leasar den'; document.querySelectorAll('.ab .kopt').forEach(y => { y.hidden = l; }); document.querySelector('.ab .leasad').hidden = !l; }); knappar('hyr', ['Köpt', 'Hyrt', VET], x => { $('hyrKr').hidden = x !== 'Hyrt'; });
     $('abForm').hidden = false;
     $('resultat').innerHTML = '<h2>Så tycker ägarna</h2>' + d.statistik.map(kort).join('');
     const nu = d.bilar.findIndex(b => '#' + b.id === location.hash); if (nu >= 0) $('bil').children[nu].click(); // länkbar: /agarbetyg/#renault-zoe

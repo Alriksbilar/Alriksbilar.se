@@ -2,7 +2,7 @@
 // Id:t är slumpat, sparas i läsarens webbläsare och fungerar som nyckel till det egna svaret.
 import { createHash, randomUUID } from "node:crypto";
 import { BILAR, OMRADEN, FEL, ANVANDNING, VARFOR, DRIVMEDEL, MIN_SNITT, MIN_PROCENT, ANKA_MINST } from "../lib/bilar.mjs";
-import { granska, statistik, arAnka, slaIhop } from "../lib/agarbetyg.mjs";
+import { granska, statistik, arAnka, slaIhop, lopande } from "../lib/agarbetyg.mjs";
 import { lager, allaSvar } from "../lib/agarlager.mjs";
 
 const PER_DYGN = 5; // nya svar per dygn från samma uppkoppling och webbläsare
@@ -54,7 +54,7 @@ export default async (req, context) => {
     if (!gammal && await forManga(l, req, context)) return json({ fel: "Det har kommit många betyg från din uppkoppling i dag. Försök igen i morgon." }, 429);
     const id = gammal ? b.id : randomUUID(), nu = new Date().toISOString().slice(0, 10);
     await l.setJSON(`svar/${svar.modell}/${id}`, { ...helt, id, skapad: gammal?.skapad || nu, andrad: nu });
-    return json({ id });
+    return json({ id, lopande: lopande(helt) });
   } catch (e) {
     console.error(e);
     return json({ fel: "Något gick fel hos oss. Försök igen om en stund." }, 500);

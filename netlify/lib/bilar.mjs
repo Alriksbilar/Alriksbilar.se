@@ -1,20 +1,20 @@
 // Bilarna i Ägarbetyget (/agarbetyg/). NY BIL = ett nytt block här, i bokstavsordning på märke. Inget annat behöver ändras.
 // id: ändra ALDRIG ett id (modell, gen) som har fått svar – svaren är sparade under det.
-// el: true visar laddning, räckvidd och batteri. batterihyra: true visar frågan om batteriet är köpt eller hyrt.
+// drivmedel: ett eller flera ur DRIVMEDEL. Finns det flera får ägaren välja, och resultatet delas upp. batteri kan utelämnas. batterihyra: true visar frågan om batteriet är köpt eller hyrt.
 // alias: hur folk skriver bilen i "Min bil saknas". De svaren räknas in automatiskt när bilen läggs till här.
 export const BILAR = [
-  { id: "mg-zs-ev", namn: "MG ZS EV", el: true, alias: ["mg zs ev", "mg zs electric", "mg zs el"],
+  { id: "mg-zs-ev", namn: "MG ZS EV", drivmedel: ["El"], alias: ["mg zs ev", "mg zs electric", "mg zs el"],
     gen: [
       { id: "g1", namn: "Första versionen", info: "Till och med ungefär 2021", batteri: ["44,5 kWh"] },
       { id: "g1f", namn: "Efter ansiktslyftet", info: "Från ungefär 2022, ny front", batteri: ["51 kWh (Standard Range)", "Drygt 70 kWh (Long Range)"] }
     ] },
-  { id: "nissan-leaf", namn: "Nissan Leaf", el: true, alias: ["nissan leaf", "nissan leaf e+"],
+  { id: "nissan-leaf", namn: "Nissan Leaf", drivmedel: ["El"], alias: ["nissan leaf", "nissan leaf e+"],
     gen: [
       { id: "g1", namn: "Första generationen", info: "Ungefär 2011–2017", batteri: ["24 kWh", "30 kWh"] },
       { id: "g2", namn: "Andra generationen", info: "Ungefär 2018–2024", batteri: ["40 kWh (senare kallat 39)", "62 kWh, e+ (senare kallat 59)"] },
       { id: "g3", namn: "Tredje generationen", info: "Från 2026, suvliknande", batteri: ["52 kWh", "75 kWh"] }
     ] },
-  { id: "renault-zoe", namn: "Renault Zoe", el: true, batterihyra: true, alias: ["renault zoe", "renault zoe e-tech"],
+  { id: "renault-zoe", namn: "Renault Zoe", drivmedel: ["El"], batterihyra: true, alias: ["renault zoe", "renault zoe e-tech"],
     gen: [
       { id: "g1", namn: "Före ansiktslyftet", info: "Ungefär 2013–2019", batteri: ["22 kWh", "41 kWh"] },
       { id: "g1f", namn: "Efter ansiktslyftet", info: "Från slutet av 2019", batteri: ["52 kWh"] }
@@ -40,6 +40,9 @@ export const FEL = ["Inget alls", "Batteri", "Laddning", "Motor och drivlina", "
 export const ANVANDNING = ["Pendling", "Andrabil och ärenden", "Familjens enda bil", "Långresor", "Jobbet"];
 export const VARFOR = ["Priset", "Låg kostnad per mil", "Räckvidden", "Miljön", "Körglädjen", "Utseendet", "Storleken", "Nyfiken på elbil"];
 export const DRIVMEDEL = ["El", "Laddhybrid", "Hybrid", "Bensin", "Diesel", "Annat"];
+
+// Fasta priser i kostnadskalkylen, samma som i Alriks biltester så att bilar går att jämföra över tid. Kronor per kWh och liter.
+export const PRIS = { el: 3, Bensin: 17, Hybrid: 17, Diesel: 18 };
 
 // Gränser. MIN_SNITT svar innan ett snitt visas, MIN_PROCENT innan procent visas.
 export const MIN_SNITT = 10, MIN_PROCENT = 30;

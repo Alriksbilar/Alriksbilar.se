@@ -70,6 +70,7 @@
     </div>
     <div id="genDel" hidden><h2>Vilken av dem är din?</h2><div class="ab-val" id="gen"></div></div>
     <div id="batDel" hidden><h2>Vilket batteri?</h2><div class="ab-val" id="batteri"></div></div>
+    <div id="drivDel" hidden><h2>Vad drivs den av?</h2><div class="ab-val" id="bildriv"></div></div>
 
     <div id="kortDel" hidden>
       <h2>Med facit i hand: skulle du göra om köpet?</h2>
@@ -88,18 +89,20 @@
   <form id="langForm" novalidate hidden>
     <h2>Det här önskar jag att jag hade vetat före köpet</h2>
     <label class="ab-sr" for="vet">Det här önskar jag att jag hade vetat före köpet</label><textarea id="vet" rows="3" maxlength="300"></textarea>
+    <h2>Vad kostar den dig?</h2><p class="ab-nb">Fyll i så räknar jag ut vad bilen kostar dig i månaden. Ungefärliga siffror räcker. De visas bara sammanslagna, aldrig en och en.</p>
+    <div class="ab-val tre" id="kop"></div>
+    <div class="ab-f"><label class="kopt">Vad betalade du, kronor<input id="pris" inputmode="numeric" placeholder="Till exempel 140 000"></label><label class="kopt">Året du köpte den<input id="kopar" inputmode="numeric" placeholder="Till exempel 2024"></label><label class="leasad" hidden>Leasingavgift, kronor per månad<input id="leasing" inputmode="numeric"></label></div>
+    <div id="hyrDel" hidden><h3>Är batteriet köpt eller hyrt?</h3><div class="ab-val tre" id="hyr"></div><div class="ab-f" id="hyrKr" hidden><label>Batterihyra, kronor per månad<input id="batterihyra" inputmode="numeric"></label></div></div>
+    <h3>Så mycket drar den</h3><p class="ab-nb">Titta i färddatorn. Hoppa över det du inte vet.</p>
+    <div class="ab-f"><label class="el">Sommar, kWh per mil<input id="kwhSommar" inputmode="decimal" placeholder="Till exempel 1,5"></label><label class="el">Vinter, kWh per mil<input id="kwhVinter" inputmode="decimal" placeholder="Till exempel 2,1"></label><label class="bransle">Liter per mil<input id="liter" inputmode="decimal" placeholder="Till exempel 0,7"></label><label>Så långt kör jag på ett år, mil<input id="milar" inputmode="numeric" placeholder="Till exempel 1 500"></label></div>
+    <h3>Räkningarna</h3>
+    <div class="ab-f"><label>Försäkring, kronor per månad<input id="forsakring" inputmode="numeric"></label><label>Service senaste året, kronor<input id="service" inputmode="numeric" placeholder="0 om ingen"></label><label>Reparationer senaste året, kronor<input id="rep" inputmode="numeric" placeholder="0 om inget har gått sönder"></label></div>
+    <h3>Har du bilen kvar?</h3><div class="ab-val tre" id="kvar"></div>
+    <div class="ab-f" id="saldDel" hidden><label>Vad sålde du den för, kronor<input id="saldfor" inputmode="numeric"></label><label>Året du sålde den<input id="saldar" inputmode="numeric"></label></div>
     <h2>Vad använder du bilen mest till?</h2><div class="ab-val" id="anv"></div>
     <h2>Varför köpte du den?</h2><p class="ab-nb">Välj gärna flera.</p><div class="ab-val" id="varfor"></div>
     <h2>Sätt betyg på delarna</h2><p class="ab-nb">0 är missnöjd, 5 är supernöjd. Kom ihåg: samma ytterbetyg på allt raderas.</p><div id="omr"></div>
     <h2>Vad har krånglat?</h2><p class="ab-nb">Kryssa i allt som har behövt åtgärdas under din tid med bilen.</p><div class="ab-val" id="fel"></div>
-    <h2>Pengarna</h2><p class="ab-nb">Ungefärliga siffror räcker. De visas bara sammanslagna, aldrig en och en.</p>
-    <div class="ab-val tre" id="kop"></div>
-    <div id="hyrDel" hidden><h3>Är batteriet köpt eller hyrt?</h3><div class="ab-val tre" id="hyr"></div></div>
-    <div class="ab-f"><label>Vad betalade du, kronor<input id="pris" inputmode="numeric" placeholder="Till exempel 140 000"></label><label>Året du köpte den<input id="kopar" inputmode="numeric" placeholder="Till exempel 2024"></label><label>Reparationer senaste året, kronor<input id="rep" inputmode="numeric" placeholder="0 om inget har gått sönder"></label></div>
-    <h3>Har du bilen kvar?</h3><div class="ab-val tre" id="kvar"></div>
-    <div class="ab-f" id="saldDel" hidden><label>Vad sålde du den för, kronor<input id="saldfor" inputmode="numeric"></label></div>
-    <h2>Så mycket drar den</h2><p class="ab-nb">Titta i färddatorn. Hoppa över det du inte vet.</p>
-    <div class="ab-f"><label class="el">Förbrukning sommar, kWh per mil<input id="kwhSommar" inputmode="decimal" placeholder="Till exempel 1,5"></label><label class="el">Förbrukning vinter, kWh per mil<input id="kwhVinter" inputmode="decimal" placeholder="Till exempel 2,1"></label><label class="bransle">Förbrukning, liter per mil<input id="liter" inputmode="decimal" placeholder="Till exempel 0,7"></label></div>
     <h2>Lite om just din bil</h2>
     <div class="ab-f"><label>Året den togs i trafik<input id="artal" inputmode="numeric" placeholder="Till exempel 2021"></label><label>Mätarställning, mil<input id="mil" inputmode="numeric" placeholder="Till exempel 7 500"></label><label class="el">Verklig räckvidd sommar, mil<input id="sommar" inputmode="numeric"></label><label class="el">Verklig räckvidd vinter, mil<input id="vinter" inputmode="numeric"></label><label class="el">Batteriets hälsa, procent (SOH)<input id="soh" inputmode="numeric" placeholder="Bara om du har mätt"></label></div>
     <h2>Bäst och sämst</h2>
@@ -113,6 +116,7 @@
   <section class="ab-info">
     <h2>Så fungerar det</h2>
     <p>Snitt visas först när minst tio ägare har svarat. Procent visas från trettio svar. De som svarar har själva valt att göra det, så siffrorna visar vad de tycker och inte vad alla ägare i Sverige tycker. Betygen mäter hur nöjda ägarna är, inte vilken bil som är bäst.</p>
+    <p>Kostnaden per månad är energi, försäkring, service, reparationer och eventuell batterihyra. Värdetapp, skatt och ränta ingår inte. Jag räknar med samma fasta priser som i mina biltester: 3 kronor per kWh och 17 kronor per liter bensin. För diesel är det 18 kronor.</p>
     <p>Vi frågar inte efter namn eller mejl och sparar inte din ip-adress. För att stoppa fusk sparas en kod som bygger på den. Koden raderas inom två dygn. Du kan ändra eller ta bort ditt svar här på sidan, om du använder samma webbläsare. Annars mejlar du <a href="mailto:alrik@alriksbilar.se">alrik@alriksbilar.se</a>.</p>
   </section>
 </main>
