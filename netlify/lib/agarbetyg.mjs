@@ -20,7 +20,7 @@ export function granska(b, nu = new Date()) {
     s.modell = bil.id;
     const g = bil.gen.find(x => x.id === b.gen);
     s.gen = g ? g.id : null;
-    s.batteri = g ? ur(b.batteri, g.batteri || []) : null;
+    s.version = g ? ur(b.version, g.version || []) : null;
     s.drivmedel = bil.drivmedel.length === 1 ? bil.drivmedel[0] : ur(b.drivmedel, bil.drivmedel);
     if (!s.drivmedel) return { fel: "Välj drivmedel." };
     if (bil.batterihyra) s.hyr = ur(b.hyr, ["Köpt", "Hyrt", "Vet inte"]);
@@ -41,6 +41,7 @@ export function granska(b, nu = new Date()) {
   s.istallet = s.igen === "Ja" ? null : text(b.istallet, 60);
   const ar = nu.getFullYear() + 1;
   s.anv = ur(b.anv, ANVANDNING); s.varfor = flera(b.varfor, VARFOR.filter(x => !x.bara || (x.bara === "el" ? el : s.kop === "Tjänstebil")).map(x => x.namn));
+  s.exakt = text(b.exakt, 60);
   s.artal = tal(b.artal, 1950, ar); s.mil = tal(b.mil, 0, 100000);
   if (el) { s.kwhSommar = deci(b.kwhSommar, 0.5, 6); s.kwhVinter = deci(b.kwhVinter, 0.5, 6); s.soh = tal(b.soh, 30, 100); }
   if (!ren) s.liter = deci(b.liter, 0.1, 4);
@@ -69,7 +70,7 @@ export function slaIhop(gammal, ny) {
   if (!gammal) return ny;
   const tomt = v => v === null || v === undefined || (Array.isArray(v) && !v.length);
   const ut = { ...gammal };
-  for (const [k, v] of Object.entries(ny)) if (!tomt(v) || ["gen", "batteri", "istallet", "drivmedel"].includes(k)) ut[k] = v;
+  for (const [k, v] of Object.entries(ny)) if (!tomt(v) || ["gen", "version", "istallet", "drivmedel"].includes(k)) ut[k] = v;
   ut.omr = { ...gammal.omr, ...ny.omr };
   if (["vet", "bast", "samst"].some(k => ut[k] !== gammal[k])) ut.visa = false; // ändrad text måste godkännas på nytt
   return ut;
@@ -103,7 +104,7 @@ export function statistik(svar) {
     const l = svar.filter(s => hemma(s) === b.id && !arAnka(s.omr)), ut = { id: b.id, n: l.length };
     // Ägarnas egna ord: bara det Alrik har godkänt på /agarbetyg/admin/. Visas från första svaret.
     ut.citat = l.filter(s => s.visa && (s.vet || s.bast || s.samst)).sort((x, y) => y.andrad.localeCompare(x.andrad)).slice(0, 30)
-      .map(s => ({ vet: s.vet, bast: s.bast, samst: s.samst, kop: s.kop, gen: b.gen.find(g => g.id === s.gen)?.namn || null, batteri: s.batteri }));
+      .map(s => ({ vet: s.vet, bast: s.bast, samst: s.samst, kop: s.kop, gen: b.gen.find(g => g.id === s.gen)?.namn || null, version: s.version, exakt: s.exakt }));
     if (l.length < MIN_SNITT) return ut;
     ut.nojd = snitt(l.map(s => s.nojd));
     ut.igen = { ja: l.filter(s => s.igen === "Ja").length, procent: l.length >= MIN_PROCENT ? procent(l.map(s => s.igen), ["Ja", "Kanske", "Nej"]) : null };
@@ -125,7 +126,18 @@ export function statistik(svar) {
     ut.kop = grupper(l, "kop", INNEHAV.map(x => [x, x]));
     ut.formanskostnad = omNog(varden(l, s => s.formanskostnad), median);
     ut.gen = grupper(l, "gen", b.gen.map(g => [g.id, g.namn]));
-    ut.batteri = grupper(l, "batteri", b.gen.flatMap(g => g.batteri || []).map(x => [x, x]));
+    // Räckvidd, förbrukning och pris skiljer för mycket mellan versionerna för att slås ihop. Finns det flera visas de bara var för sig.
+    const versioner = b.gen.flatMap(g => (g.version || []).map(v => ({ g, v })));
+    if (versioner.length > 1) {
+      for (const k of ["sommar", "vinter", "kwhSommar", "kwhVinter", "prisBeg", "vardetapp", "soh"]) ut[k] = null;
+      ut.version = versioner.map(({ g, v }) => {
+        const d = l.filter(s => s.gen === g.id && s.version === v), m = k => omNog(varden(d, s => s[k]), median);
+        return { namn: v, gen: g.namn, n: d.length, nojd: d.length ? snitt(d.map(s => s.nojd)) : null, ja: d.filter(s => s.igen === "Ja").length,
+          sommar: m("sommar"), vinter: m("vinter"), kwhSommar: m("kwhSommar"), kwhVinter: m("kwhVinter"), soh: m("soh"),
+          pris: omNog(varden(d.filter(s => s.kop === "Köpt begagnad"), s => s.pris), median), vardetapp: omNog(varden(d, vardetapp), median) };
+      }).filter(x => x.n >= MIN_SNITT);
+      ut.versioner = versioner.length;
+    }
     ut.anv = grupper(l, "anv", ANVANDNING.map(x => [x, x]));
     return ut;
   });

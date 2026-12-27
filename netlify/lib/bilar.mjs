@@ -1,23 +1,27 @@
 // Bilarna i Ägarbetyget (/agarbetyg/). NY BIL = ett nytt block här, i bokstavsordning på märke. Inget annat behöver ändras.
 // id: ändra ALDRIG ett id (modell, gen) som har fått svar – svaren är sparade under det.
-// drivmedel: ett eller flera ur DRIVMEDEL. Finns det flera får ägaren välja, och resultatet delas upp. batteri kan utelämnas. batterihyra: true visar frågan om batteriet är köpt eller hyrt.
+// drivmedel: ett eller flera ur DRIVMEDEL. Finns det flera får ägaren välja, och resultatet delas upp. 
+// version: det som ägaren märker till vardags och känner igen utan att leta: batteri, räckvidd, motor eller drivning ("Long Range AWD", "T5").
+//   Högst sex per generation. Ta bara med det som ändrar räckvidd, förbrukning, prestanda eller pris. Utrustning (DL, R-Design) skriver
+//   ägaren själv i fritext ("exakt"). Kan utelämnas. Två likadana bilar i olika versioner blandas aldrig i räckvidd, förbrukning och pris.
+// batterihyra: true visar frågan om batteriet är köpt eller hyrt.
 // alias: hur folk skriver bilen i "Min bil saknas". De svaren räknas in automatiskt när bilen läggs till här.
 export const BILAR = [
   { id: "mg-zs-ev", namn: "MG ZS EV", drivmedel: ["El"], alias: ["mg zs ev", "mg zs electric", "mg zs el"],
     gen: [
-      { id: "g1", namn: "Första versionen", info: "Till och med ungefär 2021", batteri: ["44,5 kWh"] },
-      { id: "g1f", namn: "Efter ansiktslyftet", info: "Från ungefär 2022, ny front", batteri: ["51 kWh (Standard Range)", "Drygt 70 kWh (Long Range)"] }
+      { id: "g1", namn: "Första versionen", info: "Till och med ungefär 2021", version: ["44,5 kWh"] },
+      { id: "g1f", namn: "Efter ansiktslyftet", info: "Från ungefär 2022, ny front", version: ["51 kWh (Standard Range)", "Drygt 70 kWh (Long Range)"] }
     ] },
   { id: "nissan-leaf", namn: "Nissan Leaf", drivmedel: ["El"], alias: ["nissan leaf", "nissan leaf e+"],
     gen: [
-      { id: "g1", namn: "Första generationen", info: "Ungefär 2011–2017", batteri: ["24 kWh", "30 kWh"] },
-      { id: "g2", namn: "Andra generationen", info: "Ungefär 2018–2024", batteri: ["40 kWh (senare kallat 39)", "62 kWh, e+ (senare kallat 59)"] },
-      { id: "g3", namn: "Tredje generationen", info: "Från 2026, suvliknande", batteri: ["52 kWh", "75 kWh"] }
+      { id: "g1", namn: "Första generationen", info: "Ungefär 2011–2017", version: ["24 kWh", "30 kWh"] },
+      { id: "g2", namn: "Andra generationen", info: "Ungefär 2018–2024", version: ["40 kWh (senare kallat 39)", "62 kWh, e+ (senare kallat 59)"] },
+      { id: "g3", namn: "Tredje generationen", info: "Från 2026, suvliknande", version: ["52 kWh", "75 kWh"] }
     ] },
   { id: "renault-zoe", namn: "Renault Zoe", drivmedel: ["El"], batterihyra: true, alias: ["renault zoe", "renault zoe e-tech"],
     gen: [
-      { id: "g1", namn: "Före ansiktslyftet", info: "Ungefär 2013–2019", batteri: ["22 kWh", "41 kWh"] },
-      { id: "g1f", namn: "Efter ansiktslyftet", info: "Från slutet av 2019", batteri: ["52 kWh"] }
+      { id: "g1", namn: "Före ansiktslyftet", info: "Ungefär 2013–2019", version: ["22 kWh", "41 kWh"] },
+      { id: "g1f", namn: "Efter ansiktslyftet", info: "Från slutet av 2019", version: ["52 kWh"] }
     ] }
 ];
 

@@ -2,10 +2,10 @@
 import assert from "node:assert/strict";
 import { BILAR } from "../netlify/lib/bilar.mjs";
 import { granska, statistik, arAnka, hemma, slaIhop, lopande, vardetapp } from "../netlify/lib/agarbetyg.mjs";
-const bas = { modell: "renault-zoe", gen: "g1", batteri: "41 kWh", kop: "Köpt begagnad", nojd: 4.5, igen: "Ja" };
-assert.equal(granska(bas).svar.batteri, "41 kWh");
+const bas = { modell: "renault-zoe", gen: "g1", version: "41 kWh", kop: "Köpt begagnad", nojd: 4.5, igen: "Ja" };
+assert.equal(granska(bas).svar.version, "41 kWh");
 assert.ok(granska({ ...bas, nojd: 4.3 }).fel); assert.ok(granska({ ...bas, nojd: "5" }).fel); assert.ok(granska({ ...bas, modell: "__proto__" }).fel);
-assert.equal(granska({ ...bas, batteri: "<b>" }).svar.batteri, null);
+assert.equal(granska({ ...bas, version: "<b>" }).svar.version, null);
 assert.equal(granska({ ...bas, sommar: 900, pris: "140000" }).svar.sommar, null);
 assert.equal(granska({ ...bas, pris: "140000" }).svar.pris, 140000);
 assert.deepEqual(granska({ ...bas, fel: ["Inget alls", "App", "x"] }).svar.fel, ["App"]);
@@ -15,7 +15,10 @@ const v70 = granska({ modell: "annan", annan: { marke: "Volvo", modell: "V70", d
 assert.deepEqual(v70.omr, { forbrukning: 4 }); assert.equal(v70.sommar, undefined); assert.equal(hemma(v70), null);
 assert.equal(hemma({ modell: "annan", annan: { marke: "nissan", modell: " LEAF" } }), "nissan-leaf");
 const z = n => statistik(Array.from({ length: n }, (_, i) => granska({ ...bas, nojd: i % 2 ? 4 : 5, sommar: 20 + i % 3, anv: "Pendling" }).svar)).find(s => s.id === "renault-zoe");
-assert.equal(z(9).nojd, undefined); assert.equal(z(10).nojd, 4.5); assert.deepEqual(z(10).igen, { ja: 10, procent: null }); assert.equal(z(30).igen.procent.Ja, 100); assert.equal(z(12).anv[0].namn, "Pendling"); assert.equal(z(30).sommar, 21);
+assert.equal(z(9).nojd, undefined); assert.equal(z(10).nojd, 4.5); assert.deepEqual(z(10).igen, { ja: 10, procent: null }); assert.equal(z(30).igen.procent.Ja, 100); assert.equal(z(12).anv[0].namn, "Pendling"); assert.equal(z(30).sommar, null); assert.equal(z(30).version[0].sommar, 21);
+// Olika batterier får aldrig blandas i räckvidden
+const tva = statistik([[ "g1", "22 kWh", 12, 10], ["g1", "41 kWh", 25, 11], ["g1f", "52 kWh", 32, 9]].flatMap(([gen, version, sommar, n]) => Array(n).fill(granska({ ...bas, gen, version, sommar }).svar))).find(s => s.id === "renault-zoe");
+assert.deepEqual(tva.version.map(x => [x.namn, x.n, x.sommar]), [["22 kWh", 10, 12], ["41 kWh", 11, 25]]); assert.equal(tva.sommar, null);
 const f = granska({ ...bas, igen: "Nej", istallet: "Kia e-Niro", kwhSommar: "1,45", kwhVinter: 22, liter: "0,7", soh: "91", kvar: "Såld", saldfor: "60000" }).svar;
 assert.equal(f.kwhSommar, 1.45); assert.equal(f.kwhVinter, null); assert.equal(f.liter, undefined); assert.equal(f.soh, 91); assert.equal(f.istallet, "Kia e-Niro"); assert.equal(f.saldfor, 60000);
 assert.equal(granska({ modell: "annan", annan: { marke: "Volvo", modell: "V70", drivmedel: "Diesel" }, kop: "Köpt ny", nojd: 4, igen: "Ja", liter: "0,65", kwhSommar: 2 }).svar.liter, 0.65);

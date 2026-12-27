@@ -54,3 +54,5 @@
 .ab-mejlrad{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}.ab-mejlrad input{flex:1 1 220px;width:auto!important;margin:0!important}
 .ab-kryss{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:.95rem}.ab-kryss input{width:22px;height:22px;flex:none;accent-color:var(--teal)}
 .ab-val.chip{display:flex;flex-wrap:wrap;gap:8px}.ab-val.chip button{border-radius:999px;padding:9px 16px;min-height:44px}
+.ab-ver{padding:10px 0;border-top:1px solid var(--line)}.ab-ver b{color:var(--black)}.ab-ver strong{color:var(--teal);font-weight:900;font-style:italic;font-size:1.15rem}.ab-ver p{margin:4px 0 0;font-size:.95rem}
+@media (max-width:560px){.ab-ver .ab-vantar{display:block}.ab-ver .ab-vantar span{display:block;text-align:left}}
