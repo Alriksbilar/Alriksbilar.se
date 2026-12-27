@@ -1,5 +1,5 @@
 // Kontroll och statistik för Ägarbetyget. Ren logik utan lagring, så att den går att testa (verktyg/test-agarbetyg.mjs).
-import { BILAR, OMRADEN, FEL, ANVANDNING, VARFOR, DRIVMEDEL, INNEHAV, PRIS, MIN_SNITT, MIN_PROCENT, ANKA_MINST } from "./bilar.mjs";
+import { BILAR, OMRADEN, FEL, FEL_EL, ANVANDNING, VARFOR, DRIVMEDEL, INNEHAV, PRIS, MIN_SNITT, MIN_PROCENT, ANKA_MINST } from "./bilar.mjs";
 
 const text = (v, max) => typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, max) || null : null;
 const tal = (v, min, max) => { const n = typeof v === "number" ? v : typeof v === "string" && v.trim() ? Number(v) : NaN; return Number.isFinite(n) && n >= min && n <= max ? Math.round(n) : null; };
@@ -58,7 +58,7 @@ export function granska(b, nu = new Date()) {
     const v = betyg(b.omr?.[o.id]);
     if (v !== null) s.omr[o.id] = v;
   }
-  s.fel = flera(b.fel, FEL);
+  s.fel = flera(b.fel, FEL.filter(x => el || !FEL_EL.includes(x)));
   if (s.fel.length > 1) s.fel = s.fel.filter(x => x !== "Inget alls");
   s.vet = text(b.vet, 300); s.bast = text(b.bast, 300); s.samst = text(b.samst, 300);
   return { svar: s };

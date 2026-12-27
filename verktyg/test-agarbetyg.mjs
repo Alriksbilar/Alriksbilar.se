@@ -37,4 +37,5 @@ const blandat = statistik([...Array(10).fill(tj), ...Array(12).fill(granska({ ..
 assert.deepEqual(blandat.kop.map(k => [k.namn, k.n, k.nojd, k.ja]), [["Köpt begagnad", 12, 2, 0], ["Tjänstebil", 10, 4.5, 10]]);
 const c = { ...granska({ ...bas, vet: "Hej" }).svar, andrad: "2026-12-27" }; assert.equal(statistik([c]).find(x => x.id === "renault-zoe").citat.length, 0); assert.equal(statistik([{ ...c, visa: true }]).find(x => x.id === "renault-zoe").citat[0].vet, "Hej");
 assert.equal(slaIhop({ ...c, visa: true }, granska({ ...bas, vet: "Nytt" }).svar).visa, false); assert.equal(slaIhop({ ...c, visa: true }, granska(bas).svar).visa, true);
+assert.deepEqual(granska({ ...bas, fel: ["12-voltsbatteriet", "Elbilsbatteriet"] }).svar.fel, ["12-voltsbatteriet", "Elbilsbatteriet"]); assert.deepEqual(v("Diesel", 1).concat(granska({ modell: "test-v70", drivmedel: "Diesel", kop: "Köpt ny", nojd: 4, igen: "Ja", fel: ["12-voltsbatteriet", "Elbilsbatteriet"] }).svar)[1].fel, ["12-voltsbatteriet"]);
 console.log("Ägarbetyget: alla tester gick igenom");

@@ -88,6 +88,14 @@
 
   <section id="tack" class="ab-tack" tabindex="-1" hidden><h2>Tack, betyget räknas!</h2><p>Har du två minuter till? Då hjälper du nästa köpare på riktigt. Hoppa över det du inte vet.</p><button type="button" class="btn yellow" id="dela" hidden>Kopiera länken till din bil</button> <button type="button" class="ab-lank" data-tabort>Ta bort mitt svar</button></section>
 
+  <form id="mejlForm" class="ab-mejl" novalidate hidden>
+    <h3>Vill du veta när jag har testat en <span id="mejlBil"></span>?</h3>
+    <p class="ab-nb">Frivilligt. Då får du ett mejl när mitt test är klart. Adressen sparas skilt från betyget, och du kan avregistrera dig när du vill.</p>
+    <div class="ab-mejlrad"><label class="ab-sr" for="epost">Din mejladress</label><input id="epost" type="email" autocomplete="email" maxlength="200" placeholder="Din mejladress"><button type="submit" class="btn yellow" id="mejlKnapp">Mejla mig testet</button></div>
+    <label class="ab-kryss"><input type="checkbox" id="medBilbrev"> Skicka också Alriks Bilbrev, mitt nyhetsbrev</label>
+  </form>
+  <p id="mejlKlart" class="ab-mejl" role="status" hidden><b>Tack! Jag hör av mig när testet är klart.</b></p>
+
   <form id="langForm" novalidate hidden>
     <h2>Det här önskar jag att jag hade vetat från början</h2>
     <label class="ab-sr" for="vet">Det här önskar jag att jag hade vetat från början</label><textarea id="vet" rows="3" maxlength="300"></textarea>
@@ -118,7 +126,7 @@
     <h2>Så fungerar det</h2>
     <p>Snitt visas först när minst tio ägare har svarat. Procent visas från trettio svar. De som svarar har själva valt att göra det, så siffrorna visar vad de tycker och inte vad alla ägare i Sverige tycker. Betygen mäter hur nöjda ägarna är, inte vilken bil som är bäst.</p>
     <p>Kostnaden per månad är energi, försäkring, service, reparationer och eventuell batterihyra. Värdetapp, skatt och ränta ingår inte. Jag räknar med samma fasta priser som i mina biltester: 3 kronor per kWh och 17 kronor per liter bensin. För diesel är det 18 kronor.</p>
-    <p>Vi frågar inte efter namn eller mejl och sparar inte din ip-adress. För att stoppa fusk sparas en kod som bygger på den. Koden raderas inom två dygn. Du kan ändra eller ta bort ditt svar här på sidan, om du använder samma webbläsare. Annars mejlar du <a href="mailto:alrik@alriksbilar.se">alrik@alriksbilar.se</a>.</p>
+    <p>Vi frågar inte efter namn, och ip-adressen sparas inte ihop med ditt svar. Vill du ha mejl när bilen är testad sparas adressen hos MailerLite, som sköter mina utskick. Den kopplas inte till ditt betyg. För att stoppa fusk sparas en kod som bygger på den. Koden raderas inom två dygn. Du kan ändra eller ta bort ditt svar här på sidan, om du använder samma webbläsare. Annars mejlar du <a href="mailto:alrik@alriksbilar.se">alrik@alriksbilar.se</a>.</p>
   </section>
 </main>
 

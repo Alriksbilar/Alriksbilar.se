@@ -36,7 +36,8 @@ export const OMRADEN = [
   { id: "verkstad", namn: "Verkstad och garanti", info: "Bemötande, väntetid och pris" },
   { id: "ekonomi", namn: "Totalekonomi", info: "Allt den kostar, även värdetappet" }
 ];
-export const FEL = ["Inget alls", "Batteri", "Laddning", "Motor och drivlina", "Skärm och elektronik", "App", "Bromsar", "Chassi och fjädring", "Lack och rost", "Inredning"];
+export const FEL = ["Inget alls", "Mjukvara och uppdateringar", "Skärm och elektronik", "App", "12-voltsbatteriet", "Elbilsbatteriet", "Laddning", "Motor och drivlina", "Förarstöd", "Värme och klimat", "Bromsar", "Chassi och fjädring", "Lack och rost", "Inredning"];
+export const FEL_EL = ["Elbilsbatteriet", "Laddning"]; // visas bara för elbil och laddhybrid
 export const ANVANDNING = ["Pendling", "Andrabil och ärenden", "Familjens enda bil", "Långresor", "Jobbet"];
 export const VARFOR = ["Priset", "Låg kostnad per mil", "Räckvidden", "Miljön", "Körglädjen", "Utseendet", "Storleken", "Nyfiken på elbil", "Lågt förmånsvärde"];
 // Hur ägaren har bilen. Frågas först, och resultatet delas upp på det.

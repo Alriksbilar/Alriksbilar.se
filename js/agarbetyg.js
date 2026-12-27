@@ -36,7 +36,8 @@
   const rimlig = (id, min, max, hjalp) => { const t = $(id).value.trim(); if (!t || $(id).closest('[hidden]')) return null; const n = Number(t.replace(/\s/g, '').replace(',', '.')); if (!(n >= min && n <= max)) { $(id).focus(); throw new Error(hjalp); } return n; };
   const siffra = id => $(id).value.replace(/[^\d]/g, '') || null;
 
-  const nollstall = () => { $('tack').hidden = $('langForm').hidden = true; $('skicka1').hidden = false; ankVarnad = false; };
+  const mejlat = {}; // bilar man redan bett om mejl för, under det här besöket
+  const nollstall = () => { $('mejlForm').hidden = $('mejlKlart').hidden = true; $('tack').hidden = $('langForm').hidden = true; $('skicka1').hidden = false; ankVarnad = false; };
   const visaKort = () => { $('kortDel').hidden = false; };
   // Efter version och batteri: fråga om drivmedel om bilen finns med flera.
   const visaDriv = () => {
@@ -85,14 +86,15 @@
     minne[nyckel()] = (await skicka('POST', d)).id; kom();
     const driv = drivs(); el = ['El', 'Laddhybrid'].includes(driv);
     reglage('omr', D.omraden.filter(o => !o.el || (o.el === 'ja' ? el : driv !== 'El')), true);
-    knappar('fel', D.fel.filter(f => el || !['Batteri', 'Laddning'].includes(f)), null, true);
+    knappar('fel', D.fel.filter(f => el || !D.felEl.includes(f)), null, true);
     document.querySelectorAll('.ab .el').forEach(x => { x.hidden = !el; }); document.querySelector('.ab .bransle').hidden = driv === 'El'; $('hyrDel').hidden = !bil.batterihyra;
     const kopt = val.kop.startsWith('Köpt'), tj = val.kop === 'Tjänstebil';
     document.querySelectorAll('.ab .kopt').forEach(x => { x.hidden = !kopt; }); document.querySelector('.ab .leasad').hidden = val.kop !== 'Privatleasing'; document.querySelector('.ab .tjanst').hidden = !tj;
     $('kvarDel').hidden = !kopt; $('rakningar').hidden = tj; if (!kopt) $('hyrDel').hidden = true;
     $('ekoNb').textContent = (tj ? '' : 'Fyll i så räknar jag ut vad bilen kostar dig i månaden. ') + 'Ungefärliga siffror räcker. De visas bara sammanslagna, aldrig en och en.';
     knappar('varfor', D.varfor.filter(x => tj || x !== 'Lågt förmånsvärde'), null, true);
-    $('skicka1').hidden = true; $('langForm').hidden = false;
+    $('skicka1').hidden = true; $('langForm').hidden = false; $('mejlForm').hidden = bil.id === 'annan' || mejlat[bil.id];
+    $('mejlBil').textContent = bil.namn;
     tack('Tack, betyget räknas!', bil.id === 'annan' ? 'Det är sparat och tas med när bilen läggs till. Har du två minuter till? Då hjälper du nästa köpare på riktigt.' : 'Har du två minuter till? Då hjälper du nästa köpare på riktigt. Hoppa över det du inte vet.');
   }); };
   $('langForm').onsubmit = e => { e.preventDefault(); med($('skicka2'), async () => {
@@ -110,6 +112,13 @@
     tack(s.lopande ? `Din bil kostar dig ${kr(s.lopande)} kronor i månaden` : 'Tack för hjälpen!', (s.lopande ? (d.kop === 'Privatleasing' ? 'Då är leasingavgiften inte med. ' : 'Då är värdetapp, skatt och ränta inte med. ') : '') + 'Nu vet nästa köpare lite mer. Känner du någon med samma bil? Skicka gärna länken.', true);
   }); };
   $('dela').onclick = async e => { const u = 'https://alriksbilar.se/agarbetyg/' + bil.id + '/'; try { await navigator.clipboard.writeText(u); e.target.textContent = 'Länken är kopierad'; } catch { e.target.textContent = u; } };
+  $('mejlForm').onsubmit = e => { e.preventDefault(); med($('mejlKnapp'), async () => {
+    const epost = $('epost').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(epost)) throw new Error('Kontrollera mejladressen.');
+    const s = await fetch('/api/prenumerera', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ epost, samtycke: 'ja', testbil: bil.id, bilbrev: $('medBilbrev').checked ? 'ja' : '', 'bot-field': $('webbplats').value }) });
+    if (!s.ok) throw new Error('Mejladressen gick inte att spara. Försök igen om en stund.');
+    mejlat[bil.id] = true; $('epost').value = ''; $('mejlForm').hidden = true; $('mejlKlart').hidden = false;
+  }); };
   document.querySelector('[data-tabort]').onclick = e => med(e.target, async () => {
     await skicka('DELETE', { id: minne[nyckel()], modell: bil.id }); delete minne[nyckel()]; kom();
     $('langForm').hidden = true; $('skicka1').hidden = false; tack('Svaret är borttaget', 'Inget finns kvar i betyget. Du kan svara på nytt när du vill.');

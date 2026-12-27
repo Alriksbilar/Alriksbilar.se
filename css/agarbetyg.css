@@ -27,7 +27,7 @@
 .ab-lank{font:inherit;font-size:.92rem;border:0;background:none;text-decoration:underline;color:inherit;padding:10px 0;cursor:pointer}
 .ab-f{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));margin-top:14px}
 .ab-f label{font-weight:800;color:var(--black)}
-.ab input:not([type=range]),.ab textarea{display:block;width:100%;font:inherit;font-weight:400;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;padding:11px 12px;min-height:48px;margin-top:6px}
+.ab input:not([type=range],[type=checkbox]),.ab textarea{display:block;width:100%;font:inherit;font-weight:400;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:10px;padding:11px 12px;min-height:48px;margin-top:6px}
 .ab-go{font-size:1.1rem;padding:15px 30px;margin-top:26px;background:var(--black)!important;color:var(--yellow)!important}.ab-go:disabled{opacity:.5}
 .ab-tack{background:var(--teal);color:#fff;border-radius:var(--radius);padding:22px;margin-top:28px}.ab-tack h2{color:#fff;margin:0 0 6px}.ab-tack p{margin:0}
 .ab-fel{background:#fff;border:2px solid #b3261e;border-radius:12px;padding:12px 16px;font-weight:600;position:sticky;top:78px;z-index:5}
@@ -50,3 +50,6 @@
 .ab-citat{margin:12px 0;background:#fff;border-radius:var(--radius);box-shadow:0 0 0 1px var(--line);padding:16px 20px}.ab-citat p{margin:0 0 6px;overflow-wrap:anywhere}.ab-citat footer{background:none;color:var(--muted);padding:0;font-size:.9rem}
 @media (max-width:560px){.ab-lankkort,.ab-ag{grid-template-columns:minmax(0,1fr) auto}.ab-lankkort span:last-child,.ab-ag span:last-child{grid-column:1/-1;font-size:.95rem}}
 @media (max-width:560px){.ab-tal{grid-template-columns:repeat(2,minmax(0,1fr))}.ab-tal b{font-size:1.25rem}}
+.ab-mejl{background:#fff;border-radius:var(--radius);box-shadow:0 0 0 1px var(--line);padding:18px 20px;margin-top:14px}.ab-mejl h3{margin:0 0 4px}
+.ab-mejlrad{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch}.ab-mejlrad input{flex:1 1 220px;width:auto!important;margin:0!important}
+.ab-kryss{display:flex;gap:10px;align-items:center;margin-top:12px;font-size:.95rem}.ab-kryss input{width:22px;height:22px;flex:none;accent-color:var(--teal)}

@@ -3,6 +3,8 @@
 // Prenumeranten läggs i gruppen "Alriks Bilbrev" (skapas automatiskt om den saknas).
 // Har kontot dubbel bekräftelse (double opt-in) påslaget skickar MailerLite själv ett bekräftelsemejl.
 
+import { BILAR } from "../lib/bilar.mjs";
+
 const API = "https://connect.mailerlite.com/api";
 const GRUPP = "Alriks Bilbrev";
 
@@ -41,7 +43,12 @@ export default async (req) => {
   if (body?.samtycke !== "ja") return json({ fel: "samtycke saknas" }, 400);
   if (body?.["bot-field"]) return json({ ok: true }); // honeypot: låtsas lyckas
 
-  const grupper = [await gruppId(token)];
+  // Från Ägarbetyget: gruppen "Testmejl <bil>", och Bilbrevet bara om man kryssat i det.
+  const testbil = body?.testbil ? BILAR.find(b => b.id === body.testbil) : null;
+  if (body?.testbil && !testbil) return json({ fel: "okänd bil" }, 400);
+  const grupper = testbil ? [await gruppId(token, `Testmejl ${testbil.namn}`)] : [];
+  if (testbil && !grupper[0]) return json({ fel: "mailerlite" }, 502);
+  if (!testbil || body?.bilbrev === "ja") grupper.push(await gruppId(token));
   // Anmälan via medlemssidan (/bilbrev-medlem/) hamnar även i gruppen "Medlemmar".
   if (body?.medlem === "ja") grupper.push(await gruppId(token, "Medlemmar"));
   const res = await ml("/subscribers", token, {
@@ -51,7 +58,7 @@ export default async (req) => {
       fields: fornamn ? { name: fornamn } : {},
       groups: grupper.filter(Boolean).map(String),
       opted_in_at: new Date().toISOString().slice(0, 19).replace("T", " "),
-      optin_ip: req.headers.get("x-nf-client-connection-ip") || undefined
+      optin_ip: testbil ? undefined : req.headers.get("x-nf-client-connection-ip") || undefined
     })
   });
   if (!res.ok) return json({ fel: "mailerlite", status: res.status }, 502);
