@@ -52,12 +52,12 @@
     val.gen = val.version = null;
     if (!annan) knappar('gen', [...b.gen, { id: null, namn: VET }], g => {
       val.version = null; $('drivDel').hidden = true;
-      if (g.version?.length > 1) { $('batDel').hidden = false; $('kortDel').hidden = true; knappar('version', [...g.version, VET], visaDriv); }
+      if (g.version?.length > 1) { $('batDel').hidden = false; $('kortDel').hidden = true; knappar('version', [...g.version, { namn: VET, info: 'Går bra, betyget räknas ändå' }], visaDriv); }
       else { $('batDel').hidden = true; val.version = g.version?.[0] || null; visaDriv(); }
     });
   };
   const samla = () => ({
-    id: minne[nyckel()], modell: bil.id, gen: val.gen?.id, version: val.version, drivmedel: drivs(), kop: val.kop, formanskostnad: siffra('formanskostnad'),
+    id: minne[nyckel()], modell: bil.id, gen: val.gen?.id, version: val.version?.namn, drivmedel: drivs(), kop: val.kop, formanskostnad: siffra('formanskostnad'),
     annan: bil.id === 'annan' ? { marke: $('annanMarke').value, modell: $('annanModell').value, drivmedel: val.drivmedel } : undefined,
     nojd: betyg('nojd').nojd, igen: val.igen, istallet: $('istallet').value, webbplats: $('webbplats').value,
     ...($('langForm').hidden ? {} : {
@@ -97,6 +97,13 @@
     $('mejlBil').textContent = bil.namn;
     tack('Tack, betyget räknas!', bil.id === 'annan' ? 'Det är sparat och tas med när bilen läggs till. Har du två minuter till? Då hjälper du nästa köpare på riktigt.' : 'Har du två minuter till? Då hjälper du nästa köpare på riktigt. Hoppa över det du inte vet.');
   }); };
+  // Belöningen för den som fyllt i allt: den egna kostnaden mot de andra ägarnas.
+  const jamfor = min => {
+    const andra = D.statistik.find(x => x.id === bil.id)?.lopande;
+    if (!andra) return '';
+    const d = Math.round((min - andra) / 10) * 10;
+    return Math.abs(d) < 50 ? 'Det är ungefär som andra ägare. ' : `Andra ägare betalar ${kr(andra)} kronor. ${d > 0 ? 'Din kostar cirka ' + kr(d) + ' kronor mer.' : 'Du kommer undan cirka ' + kr(-d) + ' kronor billigare.'} `;
+  };
   $('langForm').onsubmit = e => { e.preventDefault(); med($('skicka2'), async () => {
     const d = samla(), v = Object.values(d.omr);
     if (!d.kop) throw new Error('Välj om bilen är köpt, privatleasad eller tjänstebil.');
@@ -109,7 +116,7 @@
     $('langForm').hidden = true;
     if (s.anka) { delete minne[nyckel()]; kom(); return tack('Kalle Anka-betyg!', 'Alla betyg var likadana, så svaret är raderat. Välj bilen igen om du vill göra ett nytt försök.'); }
     minne[nyckel()] = s.id; kom();
-    tack(s.lopande ? `Din bil kostar dig ${kr(s.lopande)} kronor i månaden` : 'Tack för hjälpen!', (s.lopande ? (d.kop === 'Privatleasing' ? 'Då är leasingavgiften inte med. ' : 'Då är värdetapp, skatt och ränta inte med. ') : '') + 'Nu vet nästa köpare lite mer. Känner du någon med samma bil? Skicka gärna länken.', true);
+    tack(s.lopande ? `Din bil kostar dig ${kr(s.lopande)} kronor i månaden` : 'Tack för hjälpen!', (s.lopande ? jamfor(s.lopande) + (d.kop === 'Privatleasing' ? 'Då är leasingavgiften inte med. ' : 'Då är värdetapp, skatt och ränta inte med. ') : '') + 'Nu vet nästa köpare lite mer. Känner du någon med samma bil? Skicka gärna länken.', true);
   }); };
   $('dela').onclick = async e => { const u = 'https://alriksbilar.se/agarbetyg/' + bil.id + '/'; try { await navigator.clipboard.writeText(u); e.target.textContent = 'Länken är kopierad'; } catch { e.target.textContent = u; } };
   $('mejlForm').onsubmit = e => { e.preventDefault(); med($('mejlKnapp'), async () => {

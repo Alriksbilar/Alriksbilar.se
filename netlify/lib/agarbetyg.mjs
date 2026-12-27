@@ -20,7 +20,7 @@ export function granska(b, nu = new Date()) {
     s.modell = bil.id;
     const g = bil.gen.find(x => x.id === b.gen);
     s.gen = g ? g.id : null;
-    s.version = g ? ur(b.version, g.version || []) : null;
+    s.version = g ? ur(b.version, (g.version || []).map(v => v.namn)) : null;
     s.drivmedel = bil.drivmedel.length === 1 ? bil.drivmedel[0] : ur(b.drivmedel, bil.drivmedel);
     if (!s.drivmedel) return { fel: "Välj drivmedel." };
     if (bil.batterihyra) s.hyr = ur(b.hyr, ["Köpt", "Hyrt", "Vet inte"]);
@@ -127,7 +127,7 @@ export function statistik(svar) {
     ut.formanskostnad = omNog(varden(l, s => s.formanskostnad), median);
     ut.gen = grupper(l, "gen", b.gen.map(g => [g.id, g.namn]));
     // Räckvidd, förbrukning och pris skiljer för mycket mellan versionerna för att slås ihop. Finns det flera visas de bara var för sig.
-    const versioner = b.gen.flatMap(g => (g.version || []).map(v => ({ g, v })));
+    const versioner = b.gen.flatMap(g => (g.version || []).map(v => ({ g, v: v.namn })));
     if (versioner.length > 1) {
       for (const k of ["sommar", "vinter", "kwhSommar", "kwhVinter", "prisBeg", "vardetapp", "soh"]) ut[k] = null;
       ut.version = versioner.map(({ g, v }) => {
