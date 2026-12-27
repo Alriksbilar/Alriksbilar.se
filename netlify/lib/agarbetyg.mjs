@@ -40,7 +40,7 @@ export function granska(b, nu = new Date()) {
   if (s.nojd === null || !s.igen) return { fel: "Svara på om du skulle välja bilen igen och dra i reglaget." };
   s.istallet = s.igen === "Ja" ? null : text(b.istallet, 60);
   const ar = nu.getFullYear() + 1;
-  s.anv = ur(b.anv, ANVANDNING); s.varfor = flera(b.varfor, VARFOR);
+  s.anv = ur(b.anv, ANVANDNING); s.varfor = flera(b.varfor, VARFOR.filter(x => !x.bara || (x.bara === "el" ? el : s.kop === "Tjänstebil")).map(x => x.namn));
   s.artal = tal(b.artal, 1950, ar); s.mil = tal(b.mil, 0, 100000);
   if (el) { s.kwhSommar = deci(b.kwhSommar, 0.5, 6); s.kwhVinter = deci(b.kwhVinter, 0.5, 6); s.soh = tal(b.soh, 30, 100); }
   if (!ren) s.liter = deci(b.liter, 0.1, 4);
@@ -116,6 +116,12 @@ export function statistik(svar) {
     ut.rep = omNog(varden(l, s => s.rep), median);
     ut.omr = OMRADEN.map(o => ({ namn: o.namn, v: varden(l, s => s.omr?.[o.id]) })).filter(o => o.v.length >= MIN_SNITT).map(o => ({ namn: o.namn, n: o.v.length, snitt: snitt(o.v) })).sort((x, y) => y.snitt - x.snitt);
     ut.fel = omNog(l.map(s => s.fel || []).filter(f => f.length), v => Object.entries(procent(v, FEL)).filter(([, p]) => p > 0).sort((x, y) => y[1] - x[1]), MIN_PROCENT);
+    // Därför valde de bilen, och hur nöjda just de blev med den delen (höll det?).
+    const valt = l.filter(s => s.varfor?.length);
+    ut.varfor = valt.length < MIN_SNITT ? null : VARFOR.map(o => {
+      const d = valt.filter(s => s.varfor.includes(o.namn)), v = o.omr ? varden(d, s => s.omr?.[o.omr]) : [];
+      return { namn: o.namn, n: d.length, av: valt.length, holl: v.length >= MIN_SNITT ? snitt(v) : null };
+    }).filter(o => o.n).sort((x, y) => y.n - x.n).slice(0, 8);
     ut.kop = grupper(l, "kop", INNEHAV.map(x => [x, x]));
     ut.formanskostnad = omNog(varden(l, s => s.formanskostnad), median);
     ut.gen = grupper(l, "gen", b.gen.map(g => [g.id, g.namn]));

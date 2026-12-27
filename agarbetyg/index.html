@@ -97,6 +97,8 @@
   <p id="mejlKlart" class="ab-mejl" role="status" hidden><b>Tack! Jag hör av mig när testet är klart.</b></p>
 
   <form id="langForm" novalidate hidden>
+    <h2>Varför valde du just den?</h2><p class="ab-nb">Klicka i allt som stämmer.</p><div class="ab-val chip" id="varfor"></div>
+    <h2>Vad använder du bilen mest till?</h2><div class="ab-val chip" id="anv"></div>
     <h2>Det här önskar jag att jag hade vetat från början</h2>
     <label class="ab-sr" for="vet">Det här önskar jag att jag hade vetat från början</label><textarea id="vet" rows="3" maxlength="300"></textarea>
     <h2>Vad kostar den dig?</h2><p class="ab-nb" id="ekoNb">Fyll i så räknar jag ut vad bilen kostar dig i månaden. Ungefärliga siffror räcker. De visas bara sammanslagna, aldrig en och en.</p>
@@ -108,10 +110,8 @@
     <div class="ab-f"><label>Försäkring, kronor per månad<input id="forsakring" inputmode="numeric"></label><label>Service senaste året, kronor<input id="service" inputmode="numeric" placeholder="0 om ingen"></label><label>Reparationer senaste året, kronor<input id="rep" inputmode="numeric" placeholder="0 om inget har gått sönder"></label></div></div>
     <div id="kvarDel"><h3>Har du bilen kvar?</h3><div class="ab-val tre" id="kvar"></div>
     <div class="ab-f" id="saldDel" hidden><label>Vad sålde du den för, kronor<input id="saldfor" inputmode="numeric"></label><label>Året du sålde den<input id="saldar" inputmode="numeric"></label></div></div>
-    <h2>Vad använder du bilen mest till?</h2><div class="ab-val" id="anv"></div>
-    <h2>Varför valde du den?</h2><p class="ab-nb">Välj gärna flera.</p><div class="ab-val" id="varfor"></div>
     <h2>Sätt betyg på delarna</h2><p class="ab-nb">0 är missnöjd, 5 är supernöjd. Kom ihåg: samma ytterbetyg på allt raderas.</p><div id="omr"></div>
-    <h2>Vad har krånglat?</h2><p class="ab-nb">Kryssa i allt som har behövt åtgärdas under din tid med bilen.</p><div class="ab-val" id="fel"></div>
+    <h2>Vad har krånglat?</h2><p class="ab-nb">Klicka i allt som har strulat under din tid med bilen.</p><div class="ab-val chip" id="fel"></div>
     <h2>Lite om just din bil</h2>
     <div class="ab-f"><label>Året den togs i trafik<input id="artal" inputmode="numeric" placeholder="Till exempel 2021"></label><label>Mätarställning, mil<input id="mil" inputmode="numeric" placeholder="Till exempel 7 500"></label><label class="el">Verklig räckvidd sommar, mil<input id="sommar" inputmode="numeric"></label><label class="el">Verklig räckvidd vinter, mil<input id="vinter" inputmode="numeric"></label><label class="el">Batteriets hälsa, procent (SOH)<input id="soh" inputmode="numeric" placeholder="Bara om du har mätt"></label></div>
     <h2>Bäst och sämst</h2>

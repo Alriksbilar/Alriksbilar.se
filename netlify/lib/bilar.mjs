@@ -27,6 +27,7 @@ export const OMRADEN = [
   { id: "laddhemma", namn: "Laddning hemma", info: "Enkelt, snabbt nog och billigt?", el: "ja" },
   { id: "laddresa", namn: "Laddning på resa", info: "Fart, kontakt och köer längs vägen", el: "ja" },
   { id: "forbrukning", namn: "Bränsleförbrukning", info: "", el: "nej" },
+  { id: "design", namn: "Design", info: "Vänder du dig fortfarande om när du har parkerat?" },
   { id: "korgladje", namn: "Körglädje", info: "Lust, styrning och kraft" },
   { id: "komfort", namn: "Komfort", info: "Fjädring, stolar och ljudnivå" },
   { id: "utrymme", namn: "Utrymme", info: "Baksäte och bagage" },
@@ -36,10 +37,17 @@ export const OMRADEN = [
   { id: "verkstad", namn: "Verkstad och garanti", info: "Bemötande, väntetid och pris" },
   { id: "ekonomi", namn: "Totalekonomi", info: "Allt den kostar, även värdetappet" }
 ];
-export const FEL = ["Inget alls", "Mjukvara och uppdateringar", "Skärm och elektronik", "App", "12-voltsbatteriet", "Elbilsbatteriet", "Laddning", "Motor och drivlina", "Förarstöd", "Värme och klimat", "Bromsar", "Chassi och fjädring", "Lack och rost", "Inredning"];
+export const FEL = ["Inget alls", "Har lämnat mig stående", "Mjukvara och uppdateringar", "Skärm och elektronik", "App", "12-voltsbatteriet", "Elbilsbatteriet", "Laddning", "Motor och drivlina", "Förarstöd", "Värme och klimat", "Bromsar", "Chassi och fjädring", "Lack och rost", "Inredning"];
 export const FEL_EL = ["Elbilsbatteriet", "Laddning"]; // visas bara för elbil och laddhybrid
 export const ANVANDNING = ["Pendling", "Andrabil och ärenden", "Familjens enda bil", "Långresor", "Jobbet"];
-export const VARFOR = ["Priset", "Låg kostnad per mil", "Räckvidden", "Miljön", "Körglädjen", "Utseendet", "Storleken", "Nyfiken på elbil", "Lågt förmånsvärde"];
+// Varför man valde bilen. omr = området som visar om det höll vad det lovade. bara: "el" eller "tjanst" begränsar vem som ser valet.
+export const VARFOR = [
+  { namn: "Design", omr: "design" }, { namn: "Kvalitetskänsla", omr: "kvalitet" }, { namn: "Körglädje", omr: "korgladje" },
+  { namn: "Bra pris", omr: "ekonomi" }, { namn: "Låga driftkostnader", omr: "ekonomi" }, { namn: "Driftsäkerhet", omr: "driftsakerhet" },
+  { namn: "Räckvidd", omr: "rackvidd", bara: "el" }, { namn: "Komfort", omr: "komfort" }, { namn: "Utrymme", omr: "utrymme" },
+  { namn: "Säkerhet" }, { namn: "Teknik och skärm", omr: "skarm" }, { namn: "Miljön" }, { namn: "Nyfiken på elbil", bara: "el" },
+  { namn: "Märket" }, { namn: "Lågt förmånsvärde", bara: "tjanst" }
+];
 // Hur ägaren har bilen. Frågas först, och resultatet delas upp på det.
 export const INNEHAV = ["Köpt ny", "Köpt begagnad", "Privatleasing", "Tjänstebil"];
 export const DRIVMEDEL = ["El", "Laddhybrid", "Hybrid", "Bensin", "Diesel", "Annat"];
