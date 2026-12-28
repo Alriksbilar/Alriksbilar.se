@@ -1,6 +1,26 @@
 {
   "artiklar": [
     {
+      "slug": "volvo-slakt-med-kocken",
+      "rubrik": "Volvo är släkt med kocken. Ändå bränner man vid makaronerna",
+      "ingress": "I somras satt jag i en Volkswagen i Kina och skällde på Volvo. Nu har svaret kommit. Men bara på halva frågan.",
+      "datum": "2026-12-29",
+      "kategori": "Krönika",
+      "bild": "/img/artiklar/volvo-slakt-med-kocken/hero.jpg",
+      "marken": [
+        "Volvo",
+        "Volkswagen",
+        "Geely"
+      ],
+      "amnen": [
+        "Kina",
+        "elbil"
+      ],
+      "film": "HQ98SWYM1JY",
+      "filmdatum": "2026-12-29",
+      "publiceras": "2026-12-29 18:00"
+    },
+    {
       "slug": "bensinen-2027-sex-kronor-eller-5460",
       "rubrik": "Bensinen 2027 – sex kronor eller 5 460?",
       "ingress": "Från nyår kan en full tank bli sex kronor dyrare – men jämfört med i november kan bensinåret kosta över 5 000 kronor mer. För den som kör på el är det adressen som avgör vad milen kostar, och snabbladdar du kan det bli nästan lika dyrt som att köra bensinbil …",
