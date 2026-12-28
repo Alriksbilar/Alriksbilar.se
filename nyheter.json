@@ -1,38 +1,26 @@
 {
-  "uppdaterad": "2026-12-27",
-  "tema": "Nya bilar i världen",
+  "uppdaterad": "2026-12-28",
   "nyheter": [
     {
-      "rubrik": "Fem och en halv minut vid laddaren – om laddaren klarar 1,3 megawatt",
-      "betyder": "Zeekr öppnade förköpen av uppdaterade 001 i Kina på julafton. Med standardbatteriet på 95 kWh ska den gå från 10 till 80 procent på 5,5 minuter, med en laddeffekt på upp till 1,32 MW. Priset är inte satt, lanseringen i Kina är den 8 januari. Om uppdateringen kommer till Europa är inte sagt.",
-      "kalla": "CnEVPost",
-      "url": "https://cnevpost.com/2026/12/24/zeekr-starts-pre-sales-2027-001/",
-      "datum": "2026-12-24",
-      "land": "🇨🇳 Kina"
+      "rubrik": "117 kronor mer om året – för parkeringsplatser vid bostäder",
+      "betyder": "En statlig utredning föreslår att fordonsskattens grundbelopp höjs från 360 till 477 kronor om året från 2028. För elbilar, som bara betalar grundbeloppet, blir det 32,5 procent mer. Pengarna ska betala ett nytt bidrag när parkeringsplatser vid bostäder får moms. Inget är beslutat.",
+      "kalla": "Allt om Elbil",
+      "url": "https://alltomelbil.se/fordonsskatten-kan-hojas-med-325-procent-for-elbilar/",
+      "datum": "2026-12-26"
     },
     {
-      "rubrik": "Kinesisk elroadster ska byggas i Italien – och blir billigare för varje dag du väntar",
-      "betyder": "Förköpen av SC01 i Europa öppnade på juldagen. Lanseringsupplagan på 100 bilar kostar 75 000 euro och sjunker med 1 000 euro per dygn, ner till 60 000 euro som standardbilen kostar. Den väger 1 365 kg och har 320 kW och ett batteri på 60 kWh. Italienska FIPA ska montera den, leveranserna startar i maj 2027 och högst 1 000 bilar byggs det året.",
-      "kalla": "CarNewsChina",
-      "url": "https://carnewschina.com/2026/12/23/sc01-chinese-electric-roadster-opens-presales-in-europe-at-75000-eur/",
-      "datum": "2026-12-23",
-      "land": "🇮🇹 Italien"
+      "rubrik": "Bilen från 2017 fyller tio – och kamremmen kan kosta 35 000 kronor",
+      "betyder": "Många bilar från 2017 når tioårsgränsen för kamremsbyte under 2027, bland dem Volvos dieslar D3, D4 och D5. Peugeots och Citroëns 1,2 Puretech har bara sex år. Carup uppskattar bytet till 5 000–35 000 kronor, dyrast för Fords 1,0 Ecoboost. Kolla bilens serviceintervall – de kan ha ändrats sedan bilen byggdes.",
+      "kalla": "Carup",
+      "url": "https://carup.se/kamremmens-tidsgrans-gar-ut-2027-kan-kosta-35-000/",
+      "datum": "2026-12-26"
     },
     {
-      "rubrik": "Elpickupen för 24 950 dollar rullar ut ur fabriken – målet under 20 000 föll på vägen",
-      "betyder": "Amerikanska Slate har börjat bygga sin tvåsitsiga elpickup i Warsaw, Indiana. Grundpriset är 24 950 dollar, batteriet 65 kWh LFP och räckvidden upp till 330 km enligt Slate. Det ursprungliga målet under 20 000 dollar byggde på den federala elbilspremien på 7 500 dollar, som är borttagen. Någon export har inte presenterats.",
-      "kalla": "electrive",
-      "url": "https://electrive.com/2026/12/23/slate-begins-production-of-its-affordable-electric-pickup",
-      "datum": "2026-12-23",
-      "land": "🇺🇸 USA"
-    },
-    {
-      "rubrik": "Två säten, sängbotten och en motor på 0,66 liter – för under två miljoner yen",
-      "betyder": "Suzukis nya minivan Spacia Base började säljas i Japan den 21 december, från 1 975 600 yen. Baksätet är borta, och med skivorna och rören som ingår blir lastgolvet en liggyta. Med passagerarsätet nedfällt är lastlängden över 1,9 meter. Trecylindriga turbomotorn med mildhybrid ger 64 hk. Om den kommer till Europa är inte sagt.",
-      "kalla": "auto motor und sport",
-      "url": "https://www.auto-motor-und-sport.de/neuheiten/suzuki-spacia-base-2027-als-neuer-kei-car-van-so-klein-und-schon-so-nuetzlich/",
-      "datum": "2026-12-23",
-      "land": "🇯🇵 Japan"
+      "rubrik": "Tyskland sa ja före jul – i januari är det EU:s tur",
+      "betyder": "Tyskland godkände 22 december Teslas förarstöd Tesla Assisted Driving, i USA kallat FSD (Supervised). Det kräver Hardware 4, kostar 99 euro i månaden och föraren ansvarar hela tiden. EU-länderna röstade ja 15 december och kommissionen väntas besluta i januari. Ett EU-beslut gäller hela unionen, Sverige inräknat.",
+      "kalla": "eletric-vehicles.com",
+      "url": "https://eletric-vehicles.com/tesla/tesla-starts-fsd-rollout-in-germany-after-approval-ahead-of-eu-decision/",
+      "datum": "2026-12-22"
     }
   ]
 }
