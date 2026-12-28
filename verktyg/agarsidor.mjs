@@ -16,7 +16,7 @@ try {
   <div class="wrap">
     <div class="kicker"><a class="pb-etikett" href="/planboken/">Plånboken</a><a href="/agarbetyg/" style="text-decoration:none">Ägarbetyget</a></div>
     <h1>${b.namn}: så tycker ägarna</h1>
-    <p class="ab-in">Jag testar en bil i några veckor. De här har levt med den. Läs innan du köper.</p>
+    <p class="ab-in">Jag testar en bil i en vecka. De här har levt med den. Läs innan du köper.</p>
     <p class="ab-vag" style="margin:0"><a class="btn yellow" href="/agarbetyg/#${b.id}">Har du en? Sätt betyg!</a></p>
   </div>
 </div>
