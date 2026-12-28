@@ -1,152 +1,95 @@
 {
   "publicerad": true,
-  "vecka": 52,
-  "datum": "2026-12-23",
-  "marke": "Denza",
-  "modell": "Z",
-  "rubrik": "Så slog Denza Porsche på Nürburgring",
-  "ingress": "Kinesiska Denza slog Porsche med 4,6 sekunder på Nürburgring. Hästkrafterna är bara en del av svaret.",
-  "text": "Denza Z Racing klarade varvet på Nürburgring på 6.50,964, med tyske Frank Stippler bakom ratten. Det är nytt rekord för serietillverkade elbilar, 4,6 sekunder snabbare än den förra rekordhållaren: Porsche Taycan Turbo GT med Weissach-paket och Manthey Kit. Ungefär så lång tid tar det att säga hela namnet.\n\nDenza är BYD:s premiummärke. Z har tre elmotorer och 1 604 hästkrafter, nästan lika mycket som fjorton VW ID. Polo. Räckvidden? 41 mil på pappret. Brittiska Electrifying räknar med runt 30 mil i verkligheten. Laddningen ska gå desto fortare: fem minuter från 10 till 70 procent, enligt Denza. Men det kräver BYD:s egna laddare, Flash Charging, på upp till 1 500 kW. De ska komma till Sverige. Den första hoppas BYD ha på plats före årsskiftet.",
+  "vecka": 53,
+  "datum": "2026-12-30",
+  "marke": "Slate",
+  "modell": "Truck",
+  "rubrik": "USA:s billigaste elbil är en pickup med vevrutor",
+  "ingress": "Slate kostar 15 000 dollar mindre än en Tesla Model Y och blir en femsitsig SUV med en byggsats. Nu rullar de första bilarna i Indiana. Men priset blev inte det som lovades.",
+  "text": "Minns du när en bil var plåt, en motor och fyra hjul? Slate har byggt en elbil på samma idé. Stålfälgar, vevrutor, vred för värmen och en hållare för mobilen i stället för pekskärm. Resten köper du till – eller låter bli.\n\nDet gör den billigast i USA. Pickupen kostar 24 950 dollar, ca 262 000 kr omräknat – inte ett svenskt pris. En Chevrolet Bolt kostar 27 600 dollar och en Tesla Model Y 39 990. Rivians mindre R2 ska komma för 45 000 dollar, men först i slutet av 2027.\n\nVill du ha fem platser beställer du den som SUV från 29 950 dollar, eller bygger om pickupen efteråt. Färgen är en folie för under 500 dollar, i över 100 kulörer. Bilen byggs i ett gammalt tryckeri i Warsaw, Indiana, där produktionen startade 21 december. Den säljs bara i USA.\n\nElbilen för Bruce Springsteen, alltså? Born in the USA stämmer i alla fall.",
   "fakta": [
     {
       "etikett": "Land",
-      "varde": "🇨🇳 Kina"
+      "varde": "🇺🇸 USA"
     },
     {
       "etikett": "Pris från",
-      "varde": "680 000 yuan (ca 1 070 000 kr)"
+      "varde": "24 950 dollar (ca 262 000 kr)"
     },
     {
       "etikett": "Drivlina",
-      "varde": "Tre elmotorer, fyrhjulsdrift, 1 604 hk"
-    },
-    {
-      "etikett": "Nürburgring",
-      "varde": "6.50,964 (Porsche Taycan 6.55,533)"
-    },
-    {
-      "etikett": "Marktryck",
-      "varde": "Upp till 1 230 kg i 350 km/h"
+      "varde": "En elmotor bak, 184 hk"
     },
     {
       "etikett": "Batteri",
-      "varde": "76 kWh (exportversionen)"
+      "varde": "65 kWh litiumjärnfosfat"
     },
     {
       "etikett": "Räckvidd",
-      "varde": "ca 41 mil enligt WLTP"
+      "varde": "ca 33 mil (Slates uppskattning)"
     },
     {
       "etikett": "Snabbladdning",
-      "varde": "10–70 procent på 5 min (tillverkarens uppgift)"
-    },
-    {
-      "etikett": "0–100 km/h",
-      "varde": "2,25 s (Racing 1,96 s)"
+      "varde": "Upp till 120 kW, Teslas Superchargers"
     },
     {
       "etikett": "Längd",
-      "varde": "4,78 m (Racing 4,87 m)"
+      "varde": "4,43 m"
     },
     {
-      "etikett": "Bagage",
-      "varde": "250 liter"
+      "etikett": "SUV",
+      "varde": "Från 29 950 dollar, eller ombyggnad i efterhand"
+    },
+    {
+      "etikett": "Leverans",
+      "varde": "Nya beställare tidigast juli 2027"
     },
     {
       "etikett": "Till Sverige?",
-      "varde": "Ska visas i Stockholm före årsskiftet. Pris och leverans ej klara"
+      "varde": "Nej. Säljs bara i USA"
     }
   ],
-  "vadBetyder": "Först Polestar, sedan Porsche – frågan är vem som får flytta på sig härnäst.",
-  "alriksRad": "Det här handlar om relevans, berättigande. Hur kommer man från ingenstans för att direkt konkurrera med världens finaste varumärken och världens snabbaste bilar? Slår rekord givetvis. Denzas ännu finare systermärke Yangwang har världsrekordet för snabbaste produktionsbilen: U9 Xtreme har nått 503,17 km/h och nu är alltså Denza snabbaste serietillverkade elbil runt Nürburgring. Basmärket BYD sägs därtill förhandla om en plats i Formel 1.\n\nDet är självklart mycket imponerande, och fungerar säkert extremt bra som imageboost i Kina. Men i Europa? Här är resan längre, men kanske kan flashchargingtekniken, som kommer i vanliga BYD-bilar, vara det som sätter BYD på vanliga bilköpares lista över möjliga bilköp – för något annat än lågt pris?\n\nNär kommer europeiska smågrabbar börja drömma om en Denza? Som de faktiskt har gjort när det gäller Tesla …",
-  "bild": "/img/veckansbil/denza-z-v52.jpg",
-  "bildkalla": "Bild: Denza",
+  "vadBetyder": "Slate visar att en elbil kan bli billig genom att utrustning stryks – inte bara genom att den byggs i Kina.",
+  "alriksRad": "Här kommer äntligen bakåtsträvarnas drömelbil! Back to basics, inga förbannade skärmar, touchkontroller, konstiga handtag – bara en bil som dom gjordes när min pappa var ung. Tänk att få veva upp och ner sin ruta, ta fram skruvmejseln och byta ut en skärm man kört på något. Att den är eldriven, inte går så långt och laddar rätt långsamt – gör bara Slate mer ”rätt”. Ingen lack, stålfälgar och 17-tumsdäck, men välj gärna en av över 100 folieringar, köp till en stereo och lite snygga extraljus. Navigation? Ja, då får du sätta mobiltelefonen i hållaren … Och varför inte en byggsats så att den blir en SUV för fem personer? Omräknat i svenska pengar kostar SUV-versionen under 400 000 kronor. Visst, fortfarande mycket pengar, men så salt, så rätt, så befriande – enkel! För några år sedan körde jag Ford Lightning och gillade tanken på att USA skulle bli förälskat i elbilar, för bilen var läcker. Men superdyr, och trots det såldes varje bil med förlust. Det är ju dubbelfel. Hoppas verkligen att Slate kan göra det trendigt bland icke-elbilsälskare att köra en bil som är modern under skalet, och underbart omodern på alla andra vis. Exclusive Cars – importera den!",
+  "bild": "/img/veckansbil/slate-truck-v53.jpg",
+  "bildkalla": "Bild: Slate",
   "extraBilder": [
     {
-      "src": "/img/veckansbil/denza-z-v52-bak.jpg",
-      "alt": "Bakljus och bakvinge på en orange Denza Z"
+      "src": "/img/veckansbil/slate-truck-v53-bak.jpg",
+      "alt": "Slate Truck från sidan framför en vägg av korrugerad plåt"
     },
     {
-      "src": "/img/veckansbil/denza-z-v52-interior.jpg",
-      "alt": "Förarplatsen i Denza Z"
+      "src": "/img/veckansbil/slate-truck-v53-interior.jpg",
+      "alt": "Slate som pickup och som SUV i en gammal fabrikshall"
     }
   ],
-  "artikel": "/artiklar/denza-z-kina/",
+  "artikel": "/artiklar/slate-truck-usa/",
   "kallor": [
     {
-      "namn": "Electrek – rekordet och priserna",
-      "url": "https://electrek.co/2026/12/17/byd-denza-z-nurburgring-production-ev-record-porsche/"
+      "namn": "TechCrunch – produktionsstarten",
+      "url": "https://techcrunch.com/2026/12/21/slate-auto-starts-production-of-its-low-cost-analog-ev-pickup-truck/"
     },
     {
-      "namn": "electrive – versioner och Tyskland 2027",
-      "url": "https://www.electrive.com/2026/12/18/denza-z-marks-new-lap-record-on-the-nurburgring/"
+      "namn": "carc.com – billigaste elbilarna i USA",
+      "url": "https://www.carc.com/news/cheapest-new-evs-america-bolt-27600-november-2026"
     },
     {
-      "namn": "CnEVPost – priser i Kina och Storbritannien",
-      "url": "https://cnevpost.com/2026/07/13/byd-denza-z-electric-supercar-pre-sales-china/"
+      "namn": "Electrek – Rivian R2-priser",
+      "url": "https://electrek.co/2026/03/12/rivian-reveals-full-r2-lineup-pricing-rwd-model/"
     },
     {
-      "namn": "Motor1 – teknik och mått",
-      "url": "https://www.motor1.com/news/801102/denza-z-supercar-debut-china/"
-    },
-    {
-      "namn": "Electrifying – räckvidd och bagage",
-      "url": "https://www.electrifying.com/reviews/denza/z/review"
-    },
-    {
-      "namn": "Denza Autoclub – förberedelserna",
-      "url": "https://en.denza.autoclub.eu/article/denza-z-racing-new-production-electric-car-record-on-the-nurburgring-nordschleife-54"
-    },
-    {
-      "namn": "Allt om Elbil – rekordlistan",
-      "url": "https://alltomelbil.se/kinesisk-elbil-slar-porsches-rekord-pa-nurburgring/"
-    },
-    {
-      "namn": "Allt om Elbil – Flash Charging till Sverige",
-      "url": "https://alltomelbil.se/byd-tar-laddning-pa-1500-kw-till-norden-norge-ar-bara-borjan/"
-    },
-    {
-      "namn": "Dagens Teknik – Denza Z visas i Stockholm",
-      "url": "https://www.dagensteknik.se/denza-z-dream-car-carwow-sverige/"
-    },
-    {
-      "namn": "Dagens Teknik – Z9 GT i Sverige",
-      "url": "https://www.dagensteknik.se/byd-flash-charging-sverige-denza-z9gt-bao-5-priser/"
-    },
-    {
-      "namn": "Carup – Polestars lokal blir Denzas",
-      "url": "https://carup.se/polestar-slar-igen-butiken-da-tar-kinesiska-jatten-over/"
-    },
-    {
-      "namn": "Dagens Innovation – PK-huset",
-      "url": "https://www.dagensinnovation.se/kinesiska-lyxmarket-denza-etablerar-sig-i-pk-huset-i-stockholm/"
-    },
-    {
-      "namn": "Bilnytt.se – svenskt pris på Z9 GT",
-      "url": "https://www.bilnytt.se/denza-z9gt-pris-sverige/"
-    },
-    {
-      "namn": "CnEVPost – tekniken bakom rekordet",
-      "url": "https://cnevpost.com/2026/12/17/byd-reclaims-nurburgring-production-ev-lap-record-denza-z/"
-    },
-    {
-      "namn": "Rush – jämförelsen med Porsche och Yangwang",
-      "url": "https://www.rushmagazine.co.uk/post/denza-z-racing-nurburgring-ev-lap-record"
-    },
-    {
-      "namn": "Porsche – marktryck för Taycan med Manthey Kit",
-      "url": "https://newsroom.porsche.com/en/2026/products/porsche-taycan-turbo-gt-manthey-kit-record-nordschleife-42424.html"
-    },
-    {
-      "namn": "Autocar – så fungerar magnetdämpare",
-      "url": "https://autocar.co.uk/node/64630"
-    },
-    {
-      "namn": "Wise – yuan till krona",
-      "url": "https://wise.com/au/currency-converter/cny-to-sek-rate"
+      "namn": "EVXL – leveranser och priser",
+      "url": "https://evxl.co/2026/12/22/slate-truck-production-starts-new-orders-july-2027/"
     }
   ],
   "tidigare": [
+    {
+      "vecka": 52,
+      "datum": "2026-12-23",
+      "marke": "Denza",
+      "modell": "Z",
+      "rubrik": "Så slog Denza Porsche på Nürburgring"
+    },
     {
       "vecka": 51,
       "datum": "2026-12-14",
