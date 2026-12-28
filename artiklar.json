@@ -1,6 +1,27 @@
 {
   "artiklar": [
     {
+      "slug": "karl-wahlin-tesla-kostnad",
+      "rubrik": "Det är nu det roliga börjar",
+      "ingress": "Vad kostar det egentligen att äga en elbil? Efter tre år med min Tesla har jag facit. En post är större än alla andra tillsammans.",
+      "datum": "2027-01-05",
+      "publiceras": "2027-01-05 07:00",
+      "kategori": "Krönika",
+      "skribent": "Karl Wahlin",
+      "bild": "/img/artiklar/karl-wahlin-tesla-kostnad/hero.jpg",
+      "marken": [
+        "Tesla"
+      ],
+      "amnen": [
+        "elbil",
+        "bilekonomi",
+        "värdeminskning",
+        "begagnat",
+        "försäkring"
+      ],
+      "avdelning": "Plånboken"
+    },
+    {
       "slug": "bilen-overvakar-oss",
       "rubrik": "Bilen övervakar oss – och det är bra",
       "ingress": "Sedan i somras måste varje ny bil i EU hålla koll på var föraren tittar. Många ser övervakning. Karl Wahlin ser något annat.",
