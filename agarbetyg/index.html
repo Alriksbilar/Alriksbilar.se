@@ -69,11 +69,12 @@
   <p id="abFel" class="ab-fel" role="alert" hidden></p>
   <form id="abForm" novalidate hidden>
     <h2>Vilken bil har du?</h2>
-    <p class="ab-nb">Just nu vill jag veta vad ägarna till de här tre bilarna tycker, eftersom jag planerar ett begagnattest av dem. Har du en annan bil? Välj ”Min bil saknas” och sätt betyg ändå.</p>
-    <div class="ab-val" id="bil"></div>
+    <p class="ab-nb">Just nu vill jag veta vad ägarna till de här tre bilarna tycker, eftersom jag planerar ett begagnattest av dem. Har du en annan bil? Sök upp den och sätt betyg ändå.</p>
+    <div class="ab-f" style="margin:0 0 14px"><label>Sök din bil<input id="sokbil" type="search" maxlength="60" autocomplete="off" placeholder="Till exempel Tesla Model Y"></label></div>
+    <div class="ab-val" id="bil" aria-live="polite"></div>
     <div id="annanDel" hidden>
-      <p class="ab-nb">Sätt betyg ändå! Ditt svar sparas och räknas in när bilen läggs till. De mest önskade bilarna kommer först.</p>
-      <div class="ab-f"><label>Märke<input id="annanMarke" maxlength="30" placeholder="Till exempel Volvo"></label><label>Modell<input id="annanModell" maxlength="40" placeholder="Till exempel V70"></label></div>
+      <p class="ab-nb" id="annanInfo"></p>
+      <div class="ab-f" id="annanFalt"><label>Märke<input id="annanMarke" maxlength="30" placeholder="Till exempel Volvo"></label><label>Modell<input id="annanModell" maxlength="40" placeholder="Till exempel V70"></label></div>
       <h3>Drivmedel</h3><div class="ab-val" id="drivmedel"></div>
     </div>
     <div id="genDel" hidden><h2>Vilken av dem är din?</h2><div class="ab-val" id="gen"></div></div>

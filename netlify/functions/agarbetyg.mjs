@@ -2,7 +2,7 @@
 // Id:t är slumpat, sparas i läsarens webbläsare och fungerar som nyckel till det egna svaret.
 import { createHash, randomUUID } from "node:crypto";
 import { BILAR, OMRADEN, FEL, FEL_EL, ANVANDNING, VARFOR, DRIVMEDEL, INNEHAV, MIN_SNITT, MIN_PROCENT, ANKA_MINST } from "../lib/bilar.mjs";
-import { granska, statistik, arAnka, slaIhop, lopande } from "../lib/agarbetyg.mjs";
+import { granska, forslag, statistik, arAnka, slaIhop, lopande } from "../lib/agarbetyg.mjs";
 import { lager, allaSvar } from "../lib/agarlager.mjs";
 
 const PER_DYGN = 5; // nya svar per dygn från samma uppkoppling och webbläsare
@@ -27,9 +27,9 @@ async function forManga(l, req, context) {
 export default async (req, context) => {
   const l = lager();
   try {
-    if (req.method === "GET") return json({
-      bilar: BILAR.map(({ alias, ...b }) => b), omraden: OMRADEN, fel: FEL, felEl: FEL_EL, anvandning: ANVANDNING, varfor: VARFOR, drivmedel: DRIVMEDEL, innehav: INNEHAV,
-      granser: { snitt: MIN_SNITT, procent: MIN_PROCENT, anka: ANKA_MINST }, statistik: statistik(await allaSvar(l)) }, 200, true);
+    if (req.method === "GET") { const alla = await allaSvar(l); return json({
+      bilar: BILAR, forslag: forslag(alla), omraden: OMRADEN, fel: FEL, felEl: FEL_EL, anvandning: ANVANDNING, varfor: VARFOR, drivmedel: DRIVMEDEL, innehav: INNEHAV,
+      granser: { snitt: MIN_SNITT, procent: MIN_PROCENT, anka: ANKA_MINST }, statistik: statistik(alla) }, 200, true); }
 
     const ra = await req.text();
     if (ra.length > 8000) return json({ fel: "för mycket data" }, 413);

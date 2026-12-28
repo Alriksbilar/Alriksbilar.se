@@ -1,5 +1,6 @@
 // Kontroll och statistik för Ägarbetyget. Ren logik utan lagring, så att den går att testa (verktyg/test-agarbetyg.mjs).
 import { BILAR, OMRADEN, FEL, FEL_EL, ANVANDNING, VARFOR, DRIVMEDEL, INNEHAV, PRIS, MIN_SNITT, MIN_PROCENT, ANKA_MINST } from "./bilar.mjs";
+import { MODELLER, kanon, lika } from "./modeller.mjs";
 
 const text = (v, max) => typeof v === "string" ? v.replace(/[\u0000-\u001f\u007f]+/g, " ").trim().slice(0, max) || null : null;
 const tal = (v, min, max) => { const n = typeof v === "number" ? v : typeof v === "string" && v.trim() ? Number(v) : NaN; return Number.isFinite(n) && n >= min && n <= max ? Math.round(n) : null; };
@@ -29,6 +30,7 @@ export function granska(b, nu = new Date()) {
     s.modell = "annan";
     s.annan = { marke: text(a.marke, 30), modell: text(a.modell, 40), drivmedel: ur(a.drivmedel, DRIVMEDEL) };
     if (!s.annan.marke || !s.annan.modell || !s.annan.drivmedel) return { fel: "Fyll i märke, modell och drivmedel." };
+    Object.assign(s.annan, kanon(s.annan.marke, s.annan.modell)); // samma stavning för alla
     s.drivmedel = s.annan.drivmedel;
   } else return { fel: "Välj en bil." };
   const ren = s.drivmedel === "El", el = ren || s.drivmedel === "Laddhybrid";
@@ -97,7 +99,13 @@ const procent = (l, val) => Object.fromEntries(val.map(v => [v, Math.round(l.fil
 const grupper = (l, falt, namn) => namn.map(([id, n]) => { const d = l.filter(s => s[falt] === id); return { namn: n, n: d.length, nojd: d.length ? snitt(varden(d, s => s.nojd)) : null, ja: d.filter(s => s.igen === "Ja").length }; }).filter(g => g.n >= MIN_SNITT);
 
 // Vilken bil ett svar hör till. "Min bil saknas"-svar hittar hem via alias när bilen har lagts till.
-export const hemma = s => s.modell !== "annan" ? s.modell : BILAR.find(b => b.alias.includes(norm(s.annan?.marke + " " + s.annan?.modell)))?.id || null;
+export const hemma = s => s.modell !== "annan" ? s.modell : hittaBil(s.annan?.marke + " " + s.annan?.modell)?.id || null;
+function hittaBil(namn) { const n = lika(namn); return BILAR.find(b => [b.namn, ...b.alias].some(a => lika(a) === n)); }
+// Förslagen i sökfältet: kända modeller som inte har en egen sida än, och hur många som redan har satt betyg på dem.
+export function forslag(svar) {
+  const n = {}; for (const s of svar) if (s.modell === "annan" && !hemma(s)) { const k = kanon(s.annan.marke, s.annan.modell); if (k) { const id = k.marke + " " + k.modell; n[id] = (n[id] || 0) + 1; } }
+  return MODELLER.filter(m => !hittaBil(m.marke + " " + m.modell)).map(m => ({ ...m, n: n[m.marke + " " + m.modell] || 0 }));
+}
 
 export function statistik(svar) {
   return BILAR.map(b => {

@@ -56,6 +56,33 @@
       else { $('batDel').hidden = true; val.version = g.version?.[0] || null; visaDriv(); }
     });
   };
+  // Samma jämförelse som i netlify/lib/modeller.mjs: "modell y", "Model Y" och "tesla model-y" är samma bil.
+  const lika = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/volkswagen/g, 'vw').replace(/mercedes[- ]benz/g, 'mercedes').replace(/modell\b/g, 'model').replace(/[^a-z0-9+#]/g, '');
+  const antal = n => n === 1 ? '1 ägare har satt betyg' : `${n} ägare har satt betyg`;
+  const SAKNAS = { id: 'annan', namn: 'Min bil saknas', info: 'Skriv in den själv och sätt betyg direkt' };
+  // Berättar om bilen man skriver in redan finns, så att ingen tror att den är först.
+  const annanInfo = () => {
+    const n = lika($('annanMarke').value + $('annanModell').value), finns = n && D.bilar.find(b => [b.namn, ...b.alias].some(a => lika(a) === n)), f = n && D.forslag.find(x => lika(x.marke + x.modell) === n);
+    $('annanInfo').innerHTML = finns ? `<b>${esc(finns.namn)} finns redan.</b> <button type="button" class="ab-lank">Välj den här</button>` : f?.n ? `<b>${antal(f.n)} på ${esc(f.marke + ' ' + f.modell)}.</b> Ditt räknas till samma bil. När tillräckligt många har svarat får den en egen sida.` : f ? `<b>Du blir först med ${esc(f.marke + ' ' + f.modell)}.</b> När tillräckligt många har svarat får den en egen sida.` : 'Ditt svar sparas och räknas in när bilen läggs till. De bilar som flest har kommer först.';
+    if (finns) $('annanInfo').querySelector('button').onclick = () => { $('sokbil').value = finns.namn; visaBilar(); $('bil').children[0].click(); };
+  };
+  // Bilarna att välja på. Tomt sökfält: alla, eller de sex med flest svar när listan blir lång. Annars de som passar det man skrivit.
+  const visaBilar = () => {
+    const q = $('sokbil').value.split(/\s+/).map(lika).filter(Boolean), hel = lika($('sokbil').value), n = b => D.statistik.find(s => s.id === b.id)?.n || 0;
+    const passar = s => { const t = lika(s); return t.includes(hel) || q.every(o => t.includes(o)); }, egen = b => ({ ...b, info: n(b) ? antal(n(b)) : '' });
+    let l = D.bilar.map(egen);
+    if (hel) {
+      const traff = [...l.filter(b => passar([b.namn, ...b.alias].join(' '))), ...D.forslag.filter(f => passar(f.marke + ' ' + f.modell)).map(f => ({ ...f, id: 'forslag', namn: f.marke + ' ' + f.modell, info: f.n ? antal(f.n) : 'Bli först att sätta betyg' }))];
+      const rang = b => { const t = lika(b.namn); return t === hel ? 0 : t.endsWith(hel) ? 1 : 2; };
+      l = traff.sort((a, b) => rang(a) - rang(b)).slice(0, 8);
+    } else if (l.length > 8) l = [...l].sort((a, b) => n(b) - n(a)).slice(0, 6);
+    knappar('bil', [...l, SAKNAS], x => {
+      if (x.id !== 'annan') { $('annanMarke').value = x.marke; $('annanModell').value = x.modell || ''; }
+      else if (hel && !l.length) { const [m, ...r] = $('sokbil').value.trim().split(/\s+/); $('annanMarke').value = m; $('annanModell').value = r.join(' '); }
+      else $('annanMarke').value = $('annanModell').value = '';
+      valjBil(x.id === 'forslag' ? SAKNAS : x); if (bil.id === 'annan') { $('annanFalt').hidden = x.id === 'forslag'; annanInfo(); }
+    });
+  };
   const samla = () => ({
     id: minne[nyckel()], modell: bil.id, gen: val.gen?.id, version: val.version?.namn, drivmedel: drivs(), kop: val.kop, formanskostnad: siffra('formanskostnad'),
     annan: bil.id === 'annan' ? { marke: $('annanMarke').value, modell: $('annanModell').value, drivmedel: val.drivmedel } : undefined,
@@ -163,7 +190,9 @@
       $('resultat').innerHTML = kort(s) + citat(s) + (andra.length ? '<h2>Fler bilar</h2>' + andra.map(rad).join('') : '');
       return;
     }
-    knappar('bil', [...d.bilar.map(b => ({ ...b })), { id: 'annan', namn: 'Min bil saknas', info: 'Föreslå den och sätt betyg direkt' }], valjBil);
+    visaBilar(); $('annanMarke').oninput = $('annanModell').oninput = annanInfo;
+    $('sokbil').oninput = () => { visaBilar(); nollstall(); for (const i of ['annanDel', 'genDel', 'batDel', 'drivDel', 'kortDel']) $(i).hidden = true; };
+    $('sokbil').onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); if ($('sokbil').value.trim()) $('bil').children[0].click(); } };
     knappar('drivmedel', d.drivmedel); knappar('igen', ['Ja', 'Kanske', 'Nej'], x => { $('istalletDel').hidden = x === 'Ja'; }); knappar('kvar', ['Ja', 'Nej, såld'], x => { $('saldDel').hidden = x === 'Ja'; });
     reglage('nojd', [{ id: 'nojd', namn: 'Så nöjd är jag med bilen' }]);
     knappar('anv', d.anvandning); knappar('kop', d.innehav, x => { $('igenFraga').textContent = x.startsWith('Köpt') ? 'Med facit i hand: skulle du göra om köpet?' : 'Med facit i hand: skulle du välja samma bil igen?'; }); knappar('hyr', ['Köpt', 'Hyrt', VET], x => { $('hyrKr').hidden = x !== 'Hyrt'; });
@@ -183,6 +212,8 @@
       $('sortera').onchange = lista;
     }
     lista();
-    const nu = d.bilar.findIndex(b => '#' + b.id === location.hash); if (nu >= 0) $('bil').children[nu].click(); // länkbar: /agarbetyg/#renault-zoe
+    const nya = d.forslag.filter(f => f.n).sort((a, b) => b.n - a.n).slice(0, 8);
+    if (nya.length) $('lista').insertAdjacentHTML('afterend', `<p class="ab-nb"><b>På gång:</b> ${nya.map(f => `${esc(f.marke + ' ' + f.modell)} (${f.n} svar)`).join(', ')}. När tillräckligt många har svarat får bilen en egen sida.</p>`);
+    const nu = d.bilar.find(b => '#' + b.id === location.hash); if (nu) { if (d.bilar.length > 8) { $('sokbil').value = nu.namn; visaBilar(); } [...$('bil').children].find(k => k.querySelector('b').textContent === nu.namn).click(); } // länkbar: /agarbetyg/#renault-zoe
   }).catch(() => fel('Betygen gick inte att ladda. Försök igen om en stund.'));
 })();

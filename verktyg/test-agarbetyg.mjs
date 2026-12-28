@@ -1,7 +1,7 @@
 // Testar Ägarbetygets kontroller och statistik: node verktyg/test-agarbetyg.mjs
 import assert from "node:assert/strict";
 import { BILAR } from "../netlify/lib/bilar.mjs";
-import { granska, statistik, arAnka, hemma, slaIhop, lopande, vardetapp } from "../netlify/lib/agarbetyg.mjs";
+import { forslag, granska, statistik, arAnka, hemma, slaIhop, lopande, vardetapp } from "../netlify/lib/agarbetyg.mjs";
 const bas = { modell: "renault-zoe", gen: "g1", version: "41 kWh", kop: "Köpt begagnad", nojd: 4.5, igen: "Ja" };
 assert.equal(granska(bas).svar.version, "41 kWh");
 assert.ok(granska({ ...bas, nojd: 4.3 }).fel); assert.ok(granska({ ...bas, nojd: "5" }).fel); assert.ok(granska({ ...bas, modell: "__proto__" }).fel);
@@ -45,3 +45,12 @@ const vf = statistik(Array(12).fill(granska({ ...bas, varfor: ["Design", "Märke
 assert.deepEqual(vf, [{ namn: "Design", n: 12, av: 12, holl: 4.5 }, { namn: "Märket", n: 12, av: 12, holl: null }]);
 assert.deepEqual(granska({ ...bas, fel: ["12-voltsbatteriet", "Elbilsbatteriet"] }).svar.fel, ["12-voltsbatteriet", "Elbilsbatteriet"]); assert.deepEqual(v("Diesel", 1).concat(granska({ modell: "test-v70", drivmedel: "Diesel", kop: "Köpt ny", nojd: 4, igen: "Ja", fel: ["12-voltsbatteriet", "Elbilsbatteriet"] }).svar)[1].fel, ["12-voltsbatteriet"]);
 console.log("Ägarbetyget: alla tester gick igenom");
+
+// Samma bil hur den än stavas, och aldrig en ny bil för en som redan finns.
+{
+  const an = (marke, modell) => granska({ modell: "annan", annan: { marke, modell, drivmedel: "El" }, kop: "Köpt ny", nojd: 4, igen: "Ja" }).svar;
+  const y = [["Tesla", "Model Y"], ["tesla", "modell y"], ["TESLA", "model-y"], ["Tesla", "Tesla Model Y"]].map(x => an(...x));
+  assert.ok(y.every(s => s.annan.marke === "Tesla" && s.annan.modell === "Model Y")); assert.equal(forslag(y).find(f => f.modell === "Model Y").n, 4);
+  assert.equal(an("Volkswagen", "id4").annan.modell, "ID.4"); assert.equal(an("Citroen", "e-c4").annan.marke, "Citroën"); assert.equal(an("Trabant", "601").annan.modell, "601");
+  assert.equal(hemma(an("Renault", "ZOE")), "renault-zoe"); assert.ok(!forslag([]).some(f => f.modell === "Zoe" || f.modell === "Leaf"));
+}

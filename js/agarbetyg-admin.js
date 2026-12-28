@@ -91,7 +91,7 @@
     menyer(o); talrutor(); tabell(); lista();
     staplar('omr', Object.keys(OMR).map(k => [k, urval.map(s => s.omr?.[k]).filter(finns)]).filter(x => x[1].length).map(([k, l]) => [OMR[k], sn(l), dec(1)(sn(l))]).sort((a, b) => b[1] - a[1]), 5, '', 'Ingen i urvalet har betygsatt delarna.');
     for (const k of ['fel', 'varfor']) { const l = rakna(k); staplar(k, l, l[0]?.[1] || 1, '', 'Ingen i urvalet har svarat på det.'); }
-    const on = {}; svar.filter(s => s.modell === 'annan' && !s.hemma).forEach(s => { const n = `${s.bil} (${s.drivmedel})`, i = n.toLowerCase(); (on[i] ||= [n, 0])[1]++; });
+    const on = {}; svar.filter(s => s.modell === 'annan' && !s.hemma).forEach(s => { const n = s.bil, i = n.toLowerCase(); (on[i] ||= [n, 0])[1]++; });
     const l = Object.values(on).sort((a, b) => b[1] - a[1]).slice(0, 12); staplar('onskat', l.map(([n, v]) => [n, v, String(v)]), l[0]?.[1] || 1, '', 'Ingen har föreslagit en bil än.');
   };
 
