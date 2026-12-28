@@ -1,6 +1,29 @@
 {
   "artiklar": [
     {
+      "slug": "slate-truck-usa",
+      "rubrik": "USA:s billigaste elbil är en pickup med vevrutor",
+      "ingress": "Slate kostar 15 000 dollar mindre än en Tesla Model Y och blir en femsitsig SUV med en byggsats. Nu rullar de första bilarna i Indiana. Men priset blev inte det som lovades.",
+      "datum": "2026-12-30",
+      "publiceras": "2026-12-30 07:00",
+      "kategori": "Veckans nya bil",
+      "bild": "/img/artiklar/slate-truck-usa/hero.jpg",
+      "marken": [
+        "Slate",
+        "Tesla",
+        "Ford",
+        "Chevrolet",
+        "Rivian"
+      ],
+      "amnen": [
+        "elbil",
+        "USA",
+        "ny bil",
+        "pickup",
+        "SUV"
+      ]
+    },
+    {
       "slug": "volvo-slakt-med-kocken",
       "rubrik": "Volvo är släkt med kocken. Ändå bränner man vid makaronerna",
       "ingress": "I somras satt jag i en Volkswagen i Kina och skällde på Volvo. Nu har svaret kommit. Men bara på halva frågan.",
