@@ -34,6 +34,10 @@ Nya artiklar läggs in i `artiklar.json` (slug, rubrik, ingress, datum, kategori
 Efter att en ny artikel lagts in i `artiklar.json`: kör `python3 verktyg/seo.py`. Skriptet uppdaterar `sitemap.xml` och den strukturerade datan (JSON-LD) för artikel, film och brödsmulor på alla sidor. Valfria fält i `artiklar.json`: `uppdaterad` (datum då artikeln ändrats) och `filmdatum` (filmens publiceringsdatum på YouTube, annars används `datum`).
 
 
+## Gästkrönikan Wahlins vinkel
+
+Karl "Kalle" Wahlins krönikor har egen layout i `css/wahlin.css` (vinjett, porträtt med nummer 7, faktaruta). Mall: `artiklar/bilen-overvakar-oss/`. Ingen KVD-märkning. Sätt `"kategori": "Krönika"` och `"skribent": "Karl Wahlin"` i `artiklar.json`, så anges han som författare för Google.
+
 ## Tidsstyrd publicering
 
 En artikel kan läggas in i förväg med fältet `"publiceras": "2026-12-10 07:00"` i `artiklar.json` (svensk tid, format `ÅÅÅÅ-MM-DD TT:MM`). Sätt `datum` till samma dag. Tills tiden passerat syns artikeln inte någonstans på sajten: vid varje publicering kör Netlify först `node verktyg/publicering.mjs`, som i byggkopian tar bort posten ur `artiklar.json`, tar bort mappen `artiklar/<slug>/` och bygger om sitemap och strukturerad data med `verktyg/seo.py`. I GitHub ligger allt kvar. Ett ogiltigt datum gör att artikeln döljs (säkrast). Artiklar utan `publiceras` syns direkt som förut. Testa: `node verktyg/publicering.mjs --test`.

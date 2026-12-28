@@ -74,7 +74,9 @@ for a in artiklar:
         "description": meta(s, "description") or a["ingress"], "image": [bild],
         "datePublished": a["datum"], "dateModified": a.get("uppdaterad", a["datum"]),
         "inLanguage": "sv-SE", "articleSection": a["kategori"], "mainEntityOfPage": url,
-        "author": {"@id": PERSON["@id"], "@type": "Person", "name": PERSON["name"], "url": PERSON["url"]},
+        # "skribent" i artiklar.json = gästskribent (t.ex. Karl Wahlin), annars Alrik
+        "author": {"@type": "Person", "name": a["skribent"]} if a.get("skribent") else
+                  {"@id": PERSON["@id"], "@type": "Person", "name": PERSON["name"], "url": PERSON["url"]},
         "publisher": {"@id": ORG["@id"]},
     }
     graf = [art]

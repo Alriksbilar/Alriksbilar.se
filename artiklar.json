@@ -1,6 +1,55 @@
 {
   "artiklar": [
     {
+      "slug": "bilen-overvakar-oss",
+      "rubrik": "Bilen övervakar oss – och det är bra",
+      "ingress": "Sedan i somras måste varje ny bil i EU hålla koll på var föraren tittar. Många ser övervakning. Karl Wahlin ser något annat.",
+      "datum": "2027-01-12",
+      "publiceras": "2027-01-12 07:00",
+      "kategori": "Krönika",
+      "skribent": "Karl Wahlin",
+      "bild": "/img/artiklar/bilen-overvakar-oss/hero.jpg",
+      "marken": [],
+      "amnen": [
+        "säkerhet",
+        "teknik",
+        "integritet",
+        "EU"
+      ]
+    },
+    {
+      "slug": "basta-begagnade-elbilarna",
+      "rubrik": "De 7 bästa begagnade elbilarna – från 170 000 kronor",
+      "ingress": "Här är de sju bästa begagnade elbilsköpen – för familjen, pendlaren och den som vill ha mest bil för pengarna. Ett av dem tappar knappt 15 000 kronor om året i värde. Ett annat har en hake som kan kosta 120 000.",
+      "datum": "2027-01-03",
+      "kategori": "Guide",
+      "bild": "/img/artiklar/basta-begagnade-elbilarna/hero.jpg",
+      "film": "f2SaaMCIjvQ",
+      "marken": [
+        "Tesla",
+        "Audi",
+        "Hyundai",
+        "Kia",
+        "VW",
+        "Renault",
+        "Polestar",
+        "MG",
+        "Porsche"
+      ],
+      "amnen": [
+        "elbil",
+        "begagnat",
+        "bilekonomi",
+        "restvärde",
+        "batteri",
+        "privatleasing",
+        "elbilspremien"
+      ],
+      "publiceras": "2027-01-03 18:00",
+      "filmdatum": "2027-01-03",
+      "avdelning": "Plånboken"
+    },
+    {
       "slug": "slate-truck-usa",
       "rubrik": "USA:s billigaste elbil är en pickup med vevrutor",
       "ingress": "Slate kostar 15 000 dollar mindre än en Tesla Model Y och blir en femsitsig SUV med en byggsats. Nu rullar de första bilarna i Indiana. Men priset blev inte det som lovades.",
