@@ -1,12 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://alriksbilar.se/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://alriksbilar.se/artiklar/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://alriksbilar.se/privatleasing/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://alriksbilar.se/bilkostnad/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://alriksbilar.se/agarbetyg/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://alriksbilar.se/planboken/</loc><lastmod>2026-12-26</lastmod></url>
-  <url><loc>https://alriksbilar.se/hjulklapp/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://alriksbilar.se/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://alriksbilar.se/artiklar/</loc><lastmod>2027-01-12</lastmod></url>
+  <url><loc>https://alriksbilar.se/privatleasing/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://alriksbilar.se/bilkostnad/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://alriksbilar.se/agarbetyg/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://alriksbilar.se/planboken/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://alriksbilar.se/hjulklapp/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://alriksbilar.se/artiklar/bilen-overvakar-oss/</loc><lastmod>2027-01-12</lastmod>
+    <image:image><image:loc>https://alriksbilar.se/img/artiklar/bilen-overvakar-oss/hero.jpg</image:loc></image:image></url>
+  <url><loc>https://alriksbilar.se/artiklar/basta-begagnade-elbilarna/</loc><lastmod>2027-01-03</lastmod>
+    <image:image><image:loc>https://alriksbilar.se/img/artiklar/basta-begagnade-elbilarna/hero.jpg</image:loc></image:image></url>
+  <url><loc>https://alriksbilar.se/artiklar/slate-truck-usa/</loc><lastmod>2026-12-30</lastmod>
+    <image:image><image:loc>https://alriksbilar.se/img/artiklar/slate-truck-usa/hero.jpg</image:loc></image:image></url>
+  <url><loc>https://alriksbilar.se/artiklar/volvo-slakt-med-kocken/</loc><lastmod>2026-12-29</lastmod>
+    <image:image><image:loc>https://alriksbilar.se/img/artiklar/volvo-slakt-med-kocken/hero.jpg</image:loc></image:image></url>
+  <url><loc>https://alriksbilar.se/artiklar/bensinen-2027-sex-kronor-eller-5460/</loc><lastmod>2026-12-28</lastmod>
+    <image:image><image:loc>https://alriksbilar.se/img/artiklar/bensinen-2027-sex-kronor-eller-5460/hero.jpg</image:loc></image:image></url>
   <url><loc>https://alriksbilar.se/artiklar/tesla-kontroller-innan-garantin-gar-ut/</loc><lastmod>2026-12-29</lastmod>
     <image:image><image:loc>https://alriksbilar.se/img/artiklar/tesla-kontroller-innan-garantin-gar-ut/hero.jpg</image:loc></image:image></url>
   <url><loc>https://alriksbilar.se/artiklar/trippeltest-volvo-ex60-polestar-4-tesla-model-y/</loc><lastmod>2026-12-27</lastmod>
