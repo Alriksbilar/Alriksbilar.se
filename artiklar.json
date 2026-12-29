@@ -1,6 +1,26 @@
 {
   "artiklar": [
     {
+      "slug": "tesla-sjalvkorning-fel-dator",
+      "rubrik": "77 700 kronor för självkörning – men har din Tesla fel dator?",
+      "ingress": "Så mycket kostade tillvalet som skulle låta Teslan köra själv. I går sa Transportstyrelsen till slut ja till systemet. Men bland dem som har betalat finns ägare som blir utan – och svaret finns på en skärm i bilen …",
+      "datum": "2026-12-29",
+      "kategori": "Nyhet",
+      "bild": "/img/artiklar/tesla-sjalvkorning-fel-dator/hero.jpg",
+      "marken": [
+        "Tesla"
+      ],
+      "amnen": [
+        "FSD",
+        "Tesla Assisterad körning",
+        "elbil",
+        "förarstöd",
+        "begagnat",
+        "bilekonomi"
+      ],
+      "avdelning": "Plånboken"
+    },
+    {
       "slug": "bilen-overvakar-oss",
       "rubrik": "Bilen övervakar oss – och det är bra",
       "ingress": "Sedan i somras måste varje ny bil i EU hålla koll på var föraren tittar. Många ser övervakning. Karl Wahlin ser något annat.",
