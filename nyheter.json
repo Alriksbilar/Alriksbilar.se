@@ -1,26 +1,26 @@
 {
-  "uppdaterad": "2026-12-28",
+  "uppdaterad": "2026-12-29",
   "nyheter": [
     {
-      "rubrik": "117 kronor mer om året – för parkeringsplatser vid bostäder",
-      "betyder": "En statlig utredning föreslår att fordonsskattens grundbelopp höjs från 360 till 477 kronor om året från 2028. För elbilar, som bara betalar grundbeloppet, blir det 32,5 procent mer. Pengarna ska betala ett nytt bidrag när parkeringsplatser vid bostäder får moms. Inget är beslutat.",
+      "rubrik": "Från nyår räcker bankkortet vid fler snabbladdare – men inte vid alla",
+      "betyder": "Äldre publika snabbladdare på minst 50 kW längs de stora europavägarna måste ta vanligt bankkort från årsskiftet, med kortläsare eller kontaktlöst. En QR-kod räcker inte. Laddare utanför det utpekade vägnätet och under 50 kW slipper kravet, så appen behövs ett tag till.",
       "kalla": "Allt om Elbil",
-      "url": "https://alltomelbil.se/fordonsskatten-kan-hojas-med-325-procent-for-elbilar/",
+      "url": "https://alltomelbil.se/enklare-att-ladda-elbilen-nya-krav-pa-snabbladdare-vid-arsskiftet/",
+      "datum": "2026-12-27"
+    },
+    {
+      "rubrik": "Nio minuter till 97 procent – i Kina står laddaren nu vid 3 000 motorvägsstopp",
+      "betyder": "BYD har öppnat sin 3 000:e motorvägsstation för blixtladdning med upp till 1 500 kW. Enligt BYD tar 10–97 procent nio minuter, och 20–97 procent tolv minuter i 30 minusgrader. I december skrev BYD avtal om samma laddare i Storbritannien.",
+      "kalla": "CnEVPost",
+      "url": "https://cnevpost.com/2026/12/26/byd-opens-3000th-highway-flash-charging-station-china/",
       "datum": "2026-12-26"
     },
     {
-      "rubrik": "Bilen från 2017 fyller tio – och kamremmen kan kosta 35 000 kronor",
-      "betyder": "Många bilar från 2017 når tioårsgränsen för kamremsbyte under 2027, bland dem Volvos dieslar D3, D4 och D5. Peugeots och Citroëns 1,2 Puretech har bara sex år. Carup uppskattar bytet till 5 000–35 000 kronor, dyrast för Fords 1,0 Ecoboost. Kolla bilens serviceintervall – de kan ha ändrats sedan bilen byggdes.",
-      "kalla": "Carup",
-      "url": "https://carup.se/kamremmens-tidsgrans-gar-ut-2027-kan-kosta-35-000/",
-      "datum": "2026-12-26"
-    },
-    {
-      "rubrik": "Tyskland sa ja före jul – i januari är det EU:s tur",
-      "betyder": "Tyskland godkände 22 december Teslas förarstöd Tesla Assisted Driving, i USA kallat FSD (Supervised). Det kräver Hardware 4, kostar 99 euro i månaden och föraren ansvarar hela tiden. EU-länderna röstade ja 15 december och kommissionen väntas besluta i januari. Ett EU-beslut gäller hela unionen, Sverige inräknat.",
-      "kalla": "eletric-vehicles.com",
-      "url": "https://eletric-vehicles.com/tesla/tesla-starts-fsd-rollout-in-germany-after-approval-ahead-of-eu-decision/",
-      "datum": "2026-12-22"
+      "rubrik": "Elskatten sänks i februari – elbilsägaren sparar 75 öre i månaden",
+      "betyder": "Regeringen föreslår att elskatten går från 36,2 till 36,0 öre per kWh den 1 februari, så att indexeringen inte äter upp sänkningen från 2026. Med moms blir det 0,25 öre per kWh. Laddar du 300 kWh i månaden sparar du 75 öre. Riksdagen har inte beslutat.",
+      "kalla": "Regeringen",
+      "url": "https://www.regeringen.se/pressmeddelanden/2026/12/regeringen-foreslar-aterstalld-elskatt-fran-och-med-februari-2027/",
+      "datum": "2026-12-21"
     }
   ]
 }
