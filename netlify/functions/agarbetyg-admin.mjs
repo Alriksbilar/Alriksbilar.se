@@ -9,7 +9,8 @@ const hash = s => createHash("sha256").update(String(s)).digest();
 
 export default async (req) => {
   const ratt = process.env.AGARBETYG_NYCKEL || "";
-  if (ratt.length < 16) return json({ fel: "Nyckeln AGARBETYG_NYCKEL saknas i Netlify eller är kortare än 16 tecken." }, 503);
+  if (!ratt) return json({ fel: "Sajten hittar inget lösenord. Kontrollera i Netlify att variabeln heter exakt AGARBETYG_NYCKEL och att den gäller Functions och Production." }, 503);
+  if (ratt.length < 16) return json({ fel: "Lösenordet i Netlify är kortare än 16 tecken. Byt till ett längre." }, 503);
   if (!timingSafeEqual(hash(req.headers.get("x-nyckel") || ""), hash(ratt))) return json({ fel: "Fel nyckel." }, 401);
   const l = lager();
   if (req.method === "GET") return json({ omraden: Object.fromEntries(OMRADEN.map(o => [o.id, o.namn])), svar: (await allaSvar(l)).map(s => {
