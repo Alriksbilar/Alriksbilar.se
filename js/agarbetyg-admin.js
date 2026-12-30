@@ -18,12 +18,12 @@
 
   // Varje fält går att både filtrera och dela upp jämförelsen på. f ger ett värde eller en lista.
   const FALT = {
-    bil: ['Modell', s => s.bil], marke: ['Märke', s => s.marke], drivmedel: ['Drivmedel', s => s.drivmedel], kop: ['Hur de har bilen', s => s.kop],
+    bilar: ['Modell och årsmodell', s => s.bil + (finns(s.artal) ? ' ' + s.artal : '')], bil: ['Modell', s => s.bil], marke: ['Märke', s => s.marke], drivmedel: ['Drivmedel', s => s.drivmedel], kop: ['Hur de har bilen', s => s.kop],
     generation: ['Generation', s => s.generation && `${s.bil}, ${s.generation}`], version: ['Version', s => s.version && `${s.bil}, ${s.version}`], igen: ['Välja igen', s => s.igen], fel: ['Har krånglat', s => s.fel],
     varfor: ['Därför valde de den', s => s.varfor], anv: ['Används till', s => s.anv], artal: ['Årsmodell', s => finns(s.artal) ? String(s.artal) : null], milg: ['Mätarställning', milgrupp], kvar: ['Har bilen kvar', s => s.kvar],
     period: ['Svarade', s => [dagar(s) <= 7 && 'Senaste veckan', dagar(s) <= 30 && 'Senaste månaden'].filter(Boolean)], text: ['Ägarens egna ord', s => !harText(s) ? null : s.visa ? 'Visas på sajten' : 'Väntar på dig']
   };
-  const FORST = ['bil', 'marke', 'drivmedel', 'kop'], val = Object.fromEntries(Object.keys(FALT).map(k => [k, '']));
+  const FORST = ['bil', 'artal', 'marke', 'drivmedel', 'kop'], val = Object.fromEntries(Object.keys(FALT).map(k => [k, '']));
   const av = (s, k) => [].concat(FALT[k][1](s) ?? []);
   const KOL = [
     ['n', 'Svar', l => l.length, hel], ['nojd', 'Nöjdhet av 5', l => sn(tal(l, 'nojd')), dec(1)], ['igen', 'Väljer igen', l => l.filter(s => s.igen === 'Ja').length / l.length * 100, v => hel(v) + ' %'],
@@ -37,7 +37,7 @@
 
   const traff = (s, utom) => Object.keys(FALT).every(k => k === utom || !val[k] || av(s, k).includes(val[k]));
   const ord = () => $('sok').value.toLowerCase().split(/\s+/).filter(Boolean);
-  const text = s => [s.bil, s.marke, s.generation, s.version, s.exakt, s.istallet, s.vet, s.bast, s.samst, ...(s.fel || []), ...(s.varfor || []), s.kop, s.anv].filter(Boolean).join(' ').toLowerCase();
+  const text = s => [s.bil, s.artal, s.marke, s.generation, s.version, s.exakt, s.istallet, s.vet, s.bast, s.samst, ...(s.fel || []), ...(s.varfor || []), s.kop, s.anv].filter(Boolean).join(' ').toLowerCase();
   const satt = (k, v) => { val[k] = v; visade = 25; rita(); };
 
   // Menyerna visar bara val som finns i resten av urvalet, med antal svar bakom.
@@ -74,7 +74,7 @@
     const h = e('thead'); h.append(hr); $('tabell').replaceChildren(h, kropp); if (!rader.length) $('tabell').replaceChildren(e('caption', 'Inget svar passar det här urvalet.'));
   };
   const kort = s => {
-    const k = e('article', null, 'ab-kort da-svar'); k.append(e('h3', `${s.bil} · ${dec(1)(s.nojd)} av 5 · välja igen: ${s.igen}`), e('p', [s.version, s.kop, finns(s.mil) && hel(s.mil) + ' mil', s.skapad?.slice(0, 10)].filter(Boolean).join(' · '), 'ab-nb'));
+    const k = e('article', null, 'ab-kort da-svar'); k.append(e('h3', `${s.bil}${finns(s.artal) ? ' ' + s.artal : ''} · ${dec(1)(s.nojd)} av 5 · välja igen: ${s.igen}`), e('p', [s.version, s.kop, finns(s.mil) && hel(s.mil) + ' mil', s.skapad?.slice(0, 10)].filter(Boolean).join(' · '), 'ab-nb'));
     for (const [f, t] of [['vet', 'Önskar jag hade vetat'], ['bast', 'Bäst'], ['samst', 'Sämst']]) if (s[f]) { const p = e('p'); p.append(e('b', t + ': '), s[f]); k.append(p); }
     const d = e('details'), dl = e('dl'); d.append(e('summary', 'Alla uppgifter'), dl);
     const rad = (t, v) => { const x = e('div'); x.append(e('dt', t), e('dd', v)); dl.append(x); };

@@ -5,24 +5,26 @@
 // version: det som ägaren märker till vardags och känner igen utan att leta: batteri, räckvidd, motor eller drivning ("Long Range AWD", "T5").
 //   info: en ledtråd för den som inte vet (år, hästkrafter eller räckvidd som ny enligt WLTP). Högst sex per generation. Ta bara med det som ändrar räckvidd, förbrukning, prestanda eller pris. Utrustning (DL, R-Design) skriver
 //   ägaren själv i fritext ("exakt"). Kan utelämnas. Två likadana bilar i olika versioner blandas aldrig i räckvidd, förbrukning och pris.
+// fran, till: årsmodellerna som kan höra till generationen. Lägg på ett år åt varje håll vid skiften, så att ingen stängs ute. Passar bara en generation väljs den
+//   automatiskt, annars får ägaren välja. Betyg från olika generationer slås ALDRIG ihop. till utelämnas om bilen fortfarande säljs.
 // batterihyra: true visar frågan om batteriet är köpt eller hyrt.
 // alias: hur folk skriver bilen i "Min bil saknas". De svaren räknas in automatiskt när bilen läggs till här.
 export const BILAR = [
   { id: "mg-zs-ev", namn: "MG ZS EV", marke: "MG", drivmedel: ["El"], alias: ["mg zs ev", "mg zs electric", "mg zs el"],
     gen: [
-      { id: "g1", namn: "Första versionen", info: "Till och med ungefär 2021", version: [{ namn: "44,5 kWh" }] },
-      { id: "g1f", namn: "Efter ansiktslyftet", info: "Från ungefär 2022, ny front", version: [{ namn: "51 kWh (Standard Range)", info: "Upp till 32 mil som ny" }, { namn: "Drygt 70 kWh (Long Range)", info: "Upp till 44 mil som ny" }] }
+      { id: "g1", namn: "Första versionen", fran: 2019, till: 2022, info: "Till och med ungefär 2021", version: [{ namn: "44,5 kWh" }] },
+      { id: "g1f", namn: "Efter ansiktslyftet", fran: 2021, info: "Från ungefär 2022, ny front", version: [{ namn: "51 kWh (Standard Range)", info: "Upp till 32 mil som ny" }, { namn: "Drygt 70 kWh (Long Range)", info: "Upp till 44 mil som ny" }] }
     ] },
   { id: "nissan-leaf", namn: "Nissan Leaf", marke: "Nissan", drivmedel: ["El"], alias: ["nissan leaf", "nissan leaf e+"],
     gen: [
-      { id: "g1", namn: "Första generationen", info: "Ungefär 2011–2017", version: [{ namn: "24 kWh", info: "Enda batteriet till och med 2015" }, { namn: "30 kWh", info: "Kom 2016" }] },
-      { id: "g2", namn: "Andra generationen", info: "Ungefär 2018–2024", version: [{ namn: "40 kWh (senare kallat 39)", info: "150 hästkrafter" }, { namn: "62 kWh (senare kallat 59)", info: "Heter e+, 217 hästkrafter" }] },
-      { id: "g3", namn: "Tredje generationen", info: "Från 2026, suvliknande", version: [{ namn: "52 kWh", info: "Upp till 44 mil som ny" }, { namn: "75 kWh", info: "Upp till 62 mil som ny" }] }
+      { id: "g1", namn: "Första generationen", fran: 2010, till: 2018, info: "Ungefär 2011–2017", version: [{ namn: "24 kWh", info: "Enda batteriet till och med 2015" }, { namn: "30 kWh", info: "Kom 2016" }] },
+      { id: "g2", namn: "Andra generationen", fran: 2017, till: 2026, info: "Ungefär 2018–2024", version: [{ namn: "40 kWh (senare kallat 39)", info: "150 hästkrafter" }, { namn: "62 kWh (senare kallat 59)", info: "Heter e+, 217 hästkrafter" }] },
+      { id: "g3", namn: "Tredje generationen", fran: 2025, info: "Från 2026, suvliknande", version: [{ namn: "52 kWh", info: "Upp till 44 mil som ny" }, { namn: "75 kWh", info: "Upp till 62 mil som ny" }] }
     ] },
   { id: "renault-zoe", namn: "Renault Zoe", marke: "Renault", drivmedel: ["El"], batterihyra: true, alias: ["renault zoe", "renault zoe e-tech"],
     gen: [
-      { id: "g1", namn: "Före ansiktslyftet", info: "Ungefär 2013–2019", version: [{ namn: "22 kWh", info: "Enda batteriet till hösten 2016" }, { namn: "41 kWh", info: "Kom hösten 2016, kallas Z.E. 40" }] },
-      { id: "g1f", namn: "Efter ansiktslyftet", info: "Från slutet av 2019", version: [{ namn: "52 kWh" }] }
+      { id: "g1", namn: "Före ansiktslyftet", fran: 2012, till: 2020, info: "Ungefär 2013–2019", version: [{ namn: "22 kWh", info: "Enda batteriet till hösten 2016" }, { namn: "41 kWh", info: "Kom hösten 2016, kallas Z.E. 40" }] },
+      { id: "g1f", namn: "Efter ansiktslyftet", fran: 2019, info: "Från slutet av 2019", version: [{ namn: "52 kWh" }] }
     ] }
 ];
 
