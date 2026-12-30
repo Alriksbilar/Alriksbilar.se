@@ -1,26 +1,33 @@
 {
-  "uppdaterad": "2026-12-29",
+  "uppdaterad": "2026-12-30",
   "nyheter": [
     {
-      "rubrik": "Från nyår räcker bankkortet vid fler snabbladdare – men inte vid alla",
-      "betyder": "Äldre publika snabbladdare på minst 50 kW längs de stora europavägarna måste ta vanligt bankkort från årsskiftet, med kortläsare eller kontaktlöst. En QR-kod räcker inte. Laddare utanför det utpekade vägnätet och under 50 kW slipper kravet, så appen behövs ett tag till.",
+      "rubrik": "Volvo 245 från 1977? Från nyår slipper den besiktningen",
+      "betyder": "Bilar med fordonsår 1977 blir besiktningsfria när de fyller 50 år vid årsskiftet. Kravet är en godkänd besiktning från 2025 eller 2026, och har bilen körförbud följer det med in i det nya året. Transportstyrelsen sköter resten automatiskt.",
+      "kalla": "Carup",
+      "url": "https://carup.se/trader-i-kraft-pa-fredag-bilar-slipper-besiktning/",
+      "datum": "2026-12-29"
+    },
+    {
+      "rubrik": "Fel i växelriktaren – den här elbilen får inte köras alls",
+      "betyder": "Alpine förbjuder ägare att köra A390 GT och GTS från 2026, eftersom växelriktaren kan överhettas och i värsta fall orsaka brand i bakre motorn. Bilen ska bärgas till verkstad, och åtgärden är gratis. I Sverige gäller det ett fåtal bilar: tre var registrerade i slutet av november.",
+      "kalla": "Elbilen",
+      "url": "https://elbilen.se/nyheter/brandrisk-alpine-utfardar-korforbud-for-a390/",
+      "datum": "2026-12-29"
+    },
+    {
+      "rubrik": "Instängd i bilen? USA granskar nu 3,7 miljoner Teslor",
+      "betyder": "Den amerikanska trafiksäkerhetsmyndigheten NHTSA har utvidgat utredningen av Teslas elektriska dörrhandtag från 174 000 Model Y till alla modeller. 29 av 34 klagomål gäller personer som blivit instängda. Tesla planerar en uppdatering som sänker rutorna vid krock, och Kina vill förbjuda dolda dörrhandtag, möjligen från 2027.",
+      "kalla": "Al Jazeera/Reuters",
+      "url": "https://aljazeera.com/economy/2026/12/29/us-expands-tesla-door-handle-probe-to-almost-all-vehicles-in-the-country",
+      "datum": "2026-12-29"
+    },
+    {
+      "rubrik": "Norrmännen köper elbil i panik – på nyårsdagen blir den 37 500 norska kronor dyrare",
+      "betyder": "Norge har slagit sitt rekord från i fjol på 179 550 nya personbilar. Orsaken är att momsfriheten för elbilar halveras till 150 000 norska kronor den 1 januari, vilket gör en elbil för minst 300 000 kronor före moms 37 500 norska kronor dyrare. 2028 försvinner momsfriheten helt.",
       "kalla": "Allt om Elbil",
-      "url": "https://alltomelbil.se/enklare-att-ladda-elbilen-nya-krav-pa-snabbladdare-vid-arsskiftet/",
-      "datum": "2026-12-27"
-    },
-    {
-      "rubrik": "Nio minuter till 97 procent – i Kina står laddaren nu vid 3 000 motorvägsstopp",
-      "betyder": "BYD har öppnat sin 3 000:e motorvägsstation för blixtladdning med upp till 1 500 kW. Enligt BYD tar 10–97 procent nio minuter, och 20–97 procent tolv minuter i 30 minusgrader. I december skrev BYD avtal om samma laddare i Storbritannien.",
-      "kalla": "CnEVPost",
-      "url": "https://cnevpost.com/2026/12/26/byd-opens-3000th-highway-flash-charging-station-china/",
-      "datum": "2026-12-26"
-    },
-    {
-      "rubrik": "Elskatten sänks i februari – elbilsägaren sparar 75 öre i månaden",
-      "betyder": "Regeringen föreslår att elskatten går från 36,2 till 36,0 öre per kWh den 1 februari, så att indexeringen inte äter upp sänkningen från 2026. Med moms blir det 0,25 öre per kWh. Laddar du 300 kWh i månaden sparar du 75 öre. Riksdagen har inte beslutat.",
-      "kalla": "Regeringen",
-      "url": "https://www.regeringen.se/pressmeddelanden/2026/12/regeringen-foreslar-aterstalld-elskatt-fran-och-med-februari-2027/",
-      "datum": "2026-12-21"
+      "url": "https://alltomelbil.se/elbilar-driver-norge-till-historiskt-bilrekord-aldrig-salts-fler-nya-bilar/",
+      "datum": "2026-12-29"
     }
   ]
 }
