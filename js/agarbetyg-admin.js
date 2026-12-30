@@ -99,12 +99,16 @@
   Object.entries(FALT).filter(([k]) => !['period', 'text'].includes(k)).forEach(([k, [t]]) => $('grupp').append(new Option(t, k))); Object.keys(SORT).forEach(t => $('sort').append(new Option(t)));
   $('f').onsubmit = v => { v.preventDefault(); oppna(); }; $('hamta').onclick = oppna; $('grupp').onchange = tabell; $('sort').onchange = lista; $('fler').onclick = () => { visade += 25; lista(); };
   let vanta; $('sok').oninput = () => { clearTimeout(vanta); vanta = setTimeout(() => { visade = 25; rita(); }, 200); };
-  $('csv').onclick = () => {
+  // Gör en Excel-fil (csv) av en lista med svar.
+  const tillExcel = (lista, namn) => {
     const omr = Object.keys(OMR), f = ['id', 'marke', 'bil', ...DETALJ.map(x => x[0]), 'nojd', 'igen', 'vet', 'bast', 'samst'], rub = { id: 'Id', marke: 'Märke', bil: 'Modell', nojd: 'Nöjdhet', igen: 'Välja igen', vet: 'Önskar jag hade vetat', bast: 'Bäst', samst: 'Sämst', ...Object.fromEntries(DETALJ.map(([k, t, n]) => [k, t + (n ? ` (${n.trim()})` : '')])) };
     // Apostrof före = + - @ så att Excel aldrig tolkar en läsares text som en formel.
     const c = v => { let t = v == null ? '' : typeof v === 'number' ? String(v).replace('.', ',') : Array.isArray(v) ? v.join(', ') : String(v); if (typeof v !== 'number' && /^[=+\-@\t]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
-    const r = [[...f.map(k => rub[k]), ...omr.map(o => 'Betyg ' + OMR[o].toLowerCase())].map(c).join(';'), ...urval.map(s => [...f.map(k => s[k]), ...omr.map(o => s.omr?.[o])].map(c).join(';'))];
-    const a = e('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + r.join('\r\n')], { type: 'text/csv' })); a.download = `agarbetyg-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+    const r = [[...f.map(k => rub[k]), ...omr.map(o => 'Betyg ' + OMR[o].toLowerCase())].map(c).join(';'), ...lista.map(s => [...f.map(k => s[k]), ...omr.map(o => s.omr?.[o])].map(c).join(';'))];
+    const a = e('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + r.join('\r\n')], { type: 'text/csv' })); a.download = `${namn}-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
   };
+  $('csv').onclick = () => tillExcel(urval, 'agarbetyg');
+  // Säkerhetskopia: hämtar alla svar på nytt och sparar alla, oavsett filter och sökning.
+  $('kopia').onclick = async () => { fel(''); try { const d = await fraga({}); svar = d.svar; OMR = d.omraden; rita(); tillExcel(svar, 'agarbetyg-sakerhetskopia'); } catch (x) { fel(x.message); } };
   if (minne.las()) { $('n').value = minne.las(); oppna(); }
 })();
