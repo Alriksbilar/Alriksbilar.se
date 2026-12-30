@@ -794,7 +794,7 @@
     <div class="perks">
       <div class="perk"><i>🚫</i><h3>Helt reklamfritt</h3><p>Se filmerna utan avbrott.</p></div>
       <div class="perk"><i>⏩</i><h3>Filmerna före alla andra</h3><p>Du ser nya filmer tidigare – om det inte är embargo.</p></div>
-      <div class="perk"><i>🎬</i><h3>Över 100 exklusiva videor</h3><p>Filmer som bara medlemmar kan se.</p></div>
+      <div class="perk"><i>🎬</i><h3>Över 200 medlemsfilmer utan reklam</h3><p>Alla samlade i en egen spellista.</p></div>
       <div class="perk"><i>💬</i><h3>Prioriterade svar</h3><p>Dina kommentarer och frågor går först.</p></div>
       <div class="perk"><i>📣</i><h3>Inlägg bara för medlemmar</h3><p>Bakom kulisserna, nyheter och omröstningar.</p></div>
       <div class="perk"><i>😎</i><h3>Egna emojis och märken</h3><p>Visa att du är med i klubben.</p></div>
@@ -1184,7 +1184,7 @@ function spelaLista(p){
     // Fast första kort: medlemmarnas egen spellista (öppnas på YouTube, där medlemmarna är inloggade)
     const medlemKort = `
       <a class="spellista medlem" href="https://www.youtube.com/playlist?list=UUMO${KANAL_SUFFIX}" target="_blank" rel="noopener">
-        <div class="sb"><b>★</b><em>Medlemsfilmer utan reklam</em><i>100+ filmer bara för medlemmar</i></div>
+        <div class="sb"><b>★</b><em>Medlemsfilmer utan reklam</em><i>200+ filmer för dig som är medlem</i></div>
         <div class="st">Medlemsfilmer utan reklam<small>För dig som är kanalmedlem – öppnas på YouTube</small></div>
       </a>`;
     document.getElementById('spellistor').innerHTML = medlemKort + t.spellistor.map((p, i) => `
