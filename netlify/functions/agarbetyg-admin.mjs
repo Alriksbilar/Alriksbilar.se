@@ -1,7 +1,7 @@
 // /api/agarbetyg-admin – alla svar, för Alrik (sidan /agarbetyg/admin/). Kräver miljövariabeln AGARBETYG_NYCKEL i Netlify (minst 12 tecken).
 import { createHash, timingSafeEqual } from "node:crypto";
 import { lager, allaSvar } from "../lib/agarlager.mjs";
-import { hemma, lopande, vardetapp } from "../lib/agarbetyg.mjs";
+import { hemma, lopande, placera, vardetapp } from "../lib/agarbetyg.mjs";
 import { BILAR, OMRADEN } from "../lib/bilar.mjs";
 
 const json = (d, status = 200) => new Response(JSON.stringify(d), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
@@ -15,7 +15,7 @@ export default async (req) => {
   const l = lager();
   if (req.method === "GET") return json({ omraden: Object.fromEntries(OMRADEN.map(o => [o.id, o.namn])), svar: (await allaSvar(l)).map(s => {
     const h = hemma(s), b = BILAR.find(x => x.id === h);
-    return { ...s, lopande: lopande(s), vardetapp: vardetapp(s), hemma: h, marke: b?.marke || s.annan?.marke, bil: b?.namn || `${s.annan?.marke} ${s.annan?.modell}`, generation: b?.gen.find(g => g.id === s.gen)?.namn || null };
+    return { ...s, lopande: lopande(s), vardetapp: vardetapp(s), hemma: h, marke: b?.marke || s.annan?.marke, bil: b?.namn || `${s.annan?.marke} ${s.annan?.modell}`, generation: b?.gen.find(g => g.id === placera(s, b))?.namn || null };
   }) });
   if (req.method === "DELETE" || req.method === "POST") {
     const b = await req.json().catch(() => ({}));

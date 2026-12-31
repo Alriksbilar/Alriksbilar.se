@@ -18,12 +18,12 @@
 
   // Varje fält går att både filtrera och dela upp jämförelsen på. f ger ett värde eller en lista.
   const FALT = {
-    bil: ['Modell', s => s.bil], marke: ['Märke', s => s.marke], drivmedel: ['Drivmedel', s => s.drivmedel], kop: ['Hur de har bilen', s => s.kop],
+    bilar: ['Modell och årsmodell', s => s.bil + (finns(s.artal) ? ' ' + s.artal : '')], bil: ['Modell', s => s.bil], marke: ['Märke', s => s.marke], drivmedel: ['Drivmedel', s => s.drivmedel], kop: ['Hur de har bilen', s => s.kop],
     generation: ['Generation', s => s.generation && `${s.bil}, ${s.generation}`], version: ['Version', s => s.version && `${s.bil}, ${s.version}`], igen: ['Välja igen', s => s.igen], fel: ['Har krånglat', s => s.fel],
     varfor: ['Därför valde de den', s => s.varfor], anv: ['Används till', s => s.anv], artal: ['Årsmodell', s => finns(s.artal) ? String(s.artal) : null], milg: ['Mätarställning', milgrupp], kvar: ['Har bilen kvar', s => s.kvar],
     period: ['Svarade', s => [dagar(s) <= 7 && 'Senaste veckan', dagar(s) <= 30 && 'Senaste månaden'].filter(Boolean)], text: ['Ägarens egna ord', s => !harText(s) ? null : s.visa ? 'Visas på sajten' : 'Väntar på dig']
   };
-  const FORST = ['bil', 'marke', 'drivmedel', 'kop'], val = Object.fromEntries(Object.keys(FALT).map(k => [k, '']));
+  const FORST = ['bil', 'artal', 'marke', 'drivmedel', 'kop'], val = Object.fromEntries(Object.keys(FALT).map(k => [k, '']));
   const av = (s, k) => [].concat(FALT[k][1](s) ?? []);
   const KOL = [
     ['n', 'Svar', l => l.length, hel], ['nojd', 'Nöjdhet av 5', l => sn(tal(l, 'nojd')), dec(1)], ['igen', 'Väljer igen', l => l.filter(s => s.igen === 'Ja').length / l.length * 100, v => hel(v) + ' %'],
@@ -37,7 +37,7 @@
 
   const traff = (s, utom) => Object.keys(FALT).every(k => k === utom || !val[k] || av(s, k).includes(val[k]));
   const ord = () => $('sok').value.toLowerCase().split(/\s+/).filter(Boolean);
-  const text = s => [s.bil, s.marke, s.generation, s.version, s.exakt, s.istallet, s.vet, s.bast, s.samst, ...(s.fel || []), ...(s.varfor || []), s.kop, s.anv].filter(Boolean).join(' ').toLowerCase();
+  const text = s => [s.bil, s.artal, s.marke, s.generation, s.version, s.exakt, s.istallet, s.vet, s.bast, s.samst, ...(s.fel || []), ...(s.varfor || []), s.kop, s.anv].filter(Boolean).join(' ').toLowerCase();
   const satt = (k, v) => { val[k] = v; visade = 25; rita(); };
 
   // Menyerna visar bara val som finns i resten av urvalet, med antal svar bakom.
@@ -74,7 +74,7 @@
     const h = e('thead'); h.append(hr); $('tabell').replaceChildren(h, kropp); if (!rader.length) $('tabell').replaceChildren(e('caption', 'Inget svar passar det här urvalet.'));
   };
   const kort = s => {
-    const k = e('article', null, 'ab-kort da-svar'); k.append(e('h3', `${s.bil} · ${dec(1)(s.nojd)} av 5 · välja igen: ${s.igen}`), e('p', [s.version, s.kop, finns(s.mil) && hel(s.mil) + ' mil', s.skapad?.slice(0, 10)].filter(Boolean).join(' · '), 'ab-nb'));
+    const k = e('article', null, 'ab-kort da-svar'); k.append(e('h3', `${s.bil}${finns(s.artal) ? ' ' + s.artal : ''} · ${dec(1)(s.nojd)} av 5 · välja igen: ${s.igen}`), e('p', [s.version, s.kop, finns(s.mil) && hel(s.mil) + ' mil', s.skapad?.slice(0, 10)].filter(Boolean).join(' · '), 'ab-nb'));
     for (const [f, t] of [['vet', 'Önskar jag hade vetat'], ['bast', 'Bäst'], ['samst', 'Sämst']]) if (s[f]) { const p = e('p'); p.append(e('b', t + ': '), s[f]); k.append(p); }
     const d = e('details'), dl = e('dl'); d.append(e('summary', 'Alla uppgifter'), dl);
     const rad = (t, v) => { const x = e('div'); x.append(e('dt', t), e('dd', v)); dl.append(x); };
@@ -99,12 +99,16 @@
   Object.entries(FALT).filter(([k]) => !['period', 'text'].includes(k)).forEach(([k, [t]]) => $('grupp').append(new Option(t, k))); Object.keys(SORT).forEach(t => $('sort').append(new Option(t)));
   $('f').onsubmit = v => { v.preventDefault(); oppna(); }; $('hamta').onclick = oppna; $('grupp').onchange = tabell; $('sort').onchange = lista; $('fler').onclick = () => { visade += 25; lista(); };
   let vanta; $('sok').oninput = () => { clearTimeout(vanta); vanta = setTimeout(() => { visade = 25; rita(); }, 200); };
-  $('csv').onclick = () => {
+  // Gör en Excel-fil (csv) av en lista med svar.
+  const tillExcel = (lista, namn) => {
     const omr = Object.keys(OMR), f = ['id', 'marke', 'bil', ...DETALJ.map(x => x[0]), 'nojd', 'igen', 'vet', 'bast', 'samst'], rub = { id: 'Id', marke: 'Märke', bil: 'Modell', nojd: 'Nöjdhet', igen: 'Välja igen', vet: 'Önskar jag hade vetat', bast: 'Bäst', samst: 'Sämst', ...Object.fromEntries(DETALJ.map(([k, t, n]) => [k, t + (n ? ` (${n.trim()})` : '')])) };
     // Apostrof före = + - @ så att Excel aldrig tolkar en läsares text som en formel.
     const c = v => { let t = v == null ? '' : typeof v === 'number' ? String(v).replace('.', ',') : Array.isArray(v) ? v.join(', ') : String(v); if (typeof v !== 'number' && /^[=+\-@\t]/.test(t)) t = "'" + t; return '"' + t.replace(/"/g, '""') + '"'; };
-    const r = [[...f.map(k => rub[k]), ...omr.map(o => 'Betyg ' + OMR[o].toLowerCase())].map(c).join(';'), ...urval.map(s => [...f.map(k => s[k]), ...omr.map(o => s.omr?.[o])].map(c).join(';'))];
-    const a = e('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + r.join('\r\n')], { type: 'text/csv' })); a.download = `agarbetyg-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+    const r = [[...f.map(k => rub[k]), ...omr.map(o => 'Betyg ' + OMR[o].toLowerCase())].map(c).join(';'), ...lista.map(s => [...f.map(k => s[k]), ...omr.map(o => s.omr?.[o])].map(c).join(';'))];
+    const a = e('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + r.join('\r\n')], { type: 'text/csv' })); a.download = `${namn}-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
   };
+  $('csv').onclick = () => tillExcel(urval, 'agarbetyg');
+  // Säkerhetskopia: hämtar alla svar på nytt och sparar alla, oavsett filter och sökning.
+  $('kopia').onclick = async () => { fel(''); try { const d = await fraga({}); svar = d.svar; OMR = d.omraden; rita(); tillExcel(svar, 'agarbetyg-sakerhetskopia'); } catch (x) { fel(x.message); } };
   if (minne.las()) { $('n').value = minne.las(); oppna(); }
 })();

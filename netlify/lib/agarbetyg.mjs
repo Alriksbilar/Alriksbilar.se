@@ -12,15 +12,23 @@ export const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9åäö+]
 
 export const arAnka = omr => { const v = Object.values(omr || {}); return v.length >= ANKA_MINST && (v.every(x => x === 5) || v.every(x => x === 0)); };
 
+// Generationerna som en årsmodell kan höra till. Vid ett modellskifte kan det vara två.
+export const genFor = (bil, artal) => bil.gen.filter(g => artal >= (g.fran ?? 0) && artal <= (g.till ?? Infinity));
+// Generationen ett svar hör till: den ägaren valde, annars den enda som årsmodellen passar in på. null = går inte att avgöra.
+export const placera = (s, bil) => { const g = genFor(bil, s.artal); return g.find(x => x.id === s.gen)?.id || (g.length === 1 ? g[0].id : null); };
+
 // Släpper bara igenom kända fält med rimliga värden. Ger { svar } eller { fel }.
 export function granska(b, nu = new Date()) {
   if (!b || typeof b !== "object") return { fel: "ogiltig data" };
   const bil = BILAR.find(x => x.id === b.modell);
-  const s = {};
+  const s = {}, ar = nu.getFullYear() + 1;
+  s.artal = tal(b.artal, 1950, ar);
+  if (!s.artal) return { fel: "Välj årsmodell." }; // utan den går betyget inte att jämföra med något
   if (bil) {
     s.modell = bil.id;
-    const g = bil.gen.find(x => x.id === b.gen);
-    s.gen = g ? g.id : null;
+    if (!genFor(bil, s.artal).length) return { fel: "Årsmodellen stämmer inte med bilen." };
+    s.gen = placera({ artal: s.artal, gen: b.gen }, bil);
+    const g = bil.gen.find(x => x.id === s.gen);
     s.version = g ? ur(b.version, (g.version || []).map(v => v.namn)) : null;
     s.drivmedel = bil.drivmedel.length === 1 ? bil.drivmedel[0] : ur(b.drivmedel, bil.drivmedel);
     if (!s.drivmedel) return { fel: "Välj drivmedel." };
@@ -41,10 +49,9 @@ export function granska(b, nu = new Date()) {
   s.igen = ur(b.igen, ["Ja", "Kanske", "Nej"]);
   if (s.nojd === null || !s.igen) return { fel: "Svara på om du skulle välja bilen igen och dra i reglaget." };
   s.istallet = s.igen === "Ja" ? null : text(b.istallet, 60);
-  const ar = nu.getFullYear() + 1;
   s.anv = ur(b.anv, ANVANDNING); s.varfor = flera(b.varfor, VARFOR.filter(x => !x.bara || (x.bara === "el" ? el : s.kop === "Tjänstebil")).map(x => x.namn));
   s.exakt = text(b.exakt, 60);
-  s.artal = tal(b.artal, 1950, ar); s.mil = tal(b.mil, 0, 100000);
+  s.mil = tal(b.mil, 0, 100000);
   if (el) { s.kwhSommar = deci(b.kwhSommar, 0.5, 6); s.kwhVinter = deci(b.kwhVinter, 0.5, 6); s.soh = tal(b.soh, 30, 100); }
   if (!ren) s.liter = deci(b.liter, 0.1, 4);
   if (el) { s.sommar = tal(b.sommar, 1, 100); s.vinter = tal(b.vinter, 1, 100); }
@@ -103,16 +110,24 @@ export const hemma = s => s.modell !== "annan" ? s.modell : hittaBil(s.annan?.ma
 function hittaBil(namn) { const n = lika(namn); return BILAR.find(b => [b.namn, ...b.alias].some(a => lika(a) === n)); }
 // Förslagen i sökfältet: kända modeller som inte har en egen sida än, och hur många som redan har satt betyg på dem.
 export function forslag(svar) {
-  const n = {}; for (const s of svar) if (s.modell === "annan" && !hemma(s)) { const k = kanon(s.annan.marke, s.annan.modell); if (k) { const id = k.marke + " " + k.modell; n[id] = (n[id] || 0) + 1; } }
-  return MODELLER.filter(m => !hittaBil(m.marke + " " + m.modell)).map(m => ({ ...m, n: n[m.marke + " " + m.modell] || 0 }));
+  const n = {}, ar = {}; for (const s of svar) if (s.modell === "annan" && !hemma(s)) { const k = kanon(s.annan.marke, s.annan.modell); if (k) { const id = k.marke + " " + k.modell; n[id] = (n[id] || 0) + 1; if (s.artal) (ar[id] ||= []).push(s.artal); } }
+  return MODELLER.filter(m => !hittaBil(m.marke + " " + m.modell)).map(m => ({ ...m, n: n[m.marke + " " + m.modell] || 0, ...(ar[m.marke + " " + m.modell] ? { ar: ar[m.marke + " " + m.modell].sort() } : {}) }));
 }
 
+// En rad per bil, och under den en sammanställning per generation. Det finns med flit inget betyg för hela modellen: en Golf från 2005 och en
+// från 2022 har bara namnet gemensamt.
 export function statistik(svar) {
   return BILAR.map(b => {
-    const l = svar.filter(s => hemma(s) === b.id && !arAnka(s.omr)), ut = { id: b.id, n: l.length };
+    const l = svar.filter(s => hemma(s) === b.id && !arAnka(s.omr)).map(s => ({ ...s, gen: placera(s, b) })), ut = { id: b.id, n: l.length };
     // Ägarnas egna ord: bara det Alrik har godkänt på /agarbetyg/admin/. Visas från första svaret.
     ut.citat = l.filter(s => s.visa && (s.vet || s.bast || s.samst)).sort((x, y) => y.andrad.localeCompare(x.andrad)).slice(0, 30)
-      .map(s => ({ vet: s.vet, bast: s.bast, samst: s.samst, kop: s.kop, gen: b.gen.find(g => g.id === s.gen)?.namn || null, version: s.version, exakt: s.exakt }));
+      .map(s => ({ vet: s.vet, bast: s.bast, samst: s.samst, kop: s.kop, gen: b.gen.find(g => g.id === s.gen)?.namn || null, artal: s.artal, version: s.version, exakt: s.exakt }));
+    ut.gen = b.gen.map(g => ({ id: g.id, namn: g.namn, info: g.info, ...sammanstall(l.filter(s => s.gen === g.id), b, g) }));
+    return ut;
+  });
+}
+function sammanstall(l, b, g) {
+    const ut = { n: l.length };
     if (l.length < MIN_SNITT) return ut;
     ut.nojd = snitt(l.map(s => s.nojd));
     ut.igen = { ja: l.filter(s => s.igen === "Ja").length, procent: l.length >= MIN_PROCENT ? procent(l.map(s => s.igen), ["Ja", "Kanske", "Nej"]) : null };
@@ -133,14 +148,14 @@ export function statistik(svar) {
     }).filter(o => o.n).sort((x, y) => y.n - x.n).slice(0, 8);
     ut.kop = grupper(l, "kop", INNEHAV.map(x => [x, x]));
     ut.formanskostnad = omNog(varden(l, s => s.formanskostnad), median);
-    ut.gen = grupper(l, "gen", b.gen.map(g => [g.id, g.namn]));
+    ut.ar = grupper(l, "artal", [...new Set(l.map(s => s.artal))].sort().map(a => [a, String(a)]));
     // Räckvidd, förbrukning och pris skiljer för mycket mellan versionerna för att slås ihop. Finns det flera visas de bara var för sig.
-    const versioner = b.gen.flatMap(g => (g.version || []).map(v => ({ g, v: v.namn })));
+    const versioner = (g.version || []).map(v => v.namn);
     if (versioner.length > 1) {
       for (const k of ["sommar", "vinter", "kwhSommar", "kwhVinter", "prisBeg", "vardetapp", "soh"]) ut[k] = null;
-      ut.version = versioner.map(({ g, v }) => {
-        const d = l.filter(s => s.gen === g.id && s.version === v), m = k => omNog(varden(d, s => s[k]), median);
-        return { namn: v, gen: g.namn, n: d.length, nojd: d.length ? snitt(d.map(s => s.nojd)) : null, ja: d.filter(s => s.igen === "Ja").length,
+      ut.version = versioner.map(v => {
+        const d = l.filter(s => s.version === v), m = k => omNog(varden(d, s => s[k]), median);
+        return { namn: v, n: d.length, nojd: d.length ? snitt(d.map(s => s.nojd)) : null, ja: d.filter(s => s.igen === "Ja").length,
           sommar: m("sommar"), vinter: m("vinter"), kwhSommar: m("kwhSommar"), kwhVinter: m("kwhVinter"), soh: m("soh"),
           pris: omNog(varden(d.filter(s => s.kop === "Köpt begagnad"), s => s.pris), median), vardetapp: omNog(varden(d, vardetapp), median) };
       }).filter(x => x.n >= MIN_SNITT);
@@ -148,5 +163,4 @@ export function statistik(svar) {
     }
     ut.anv = grupper(l, "anv", ANVANDNING.map(x => [x, x]));
     return ut;
-  });
 }
