@@ -1,11 +1,10 @@
 {
-  "id": "2026-12-24-volvos-storsta-problem",
-  "fraga": "Vad är Volvos största problem just nu?",
+  "id": "2026-12-31-tesla-korstod-990",
+  "fraga": "Skulle du betala 990 kronor i månaden för att låta Teslan styra, bromsa och byta fil?",
   "alternativ": [
-    {"kort": "Fabriken", "text": "EX60 byggs inte i den takt kunderna vill"},
-    {"kort": "Modellerna", "text": "Resten av modellprogrammet är för gammalt"},
-    {"kort": "Geely", "text": "Samarbetet med ägaren fungerar inte"},
-    {"kort": "Kina", "text": "Försäljningen i Kina rasar"},
-    {"kort": "Svacka", "text": "Inget – Volvo klarar sig"}
+    {"kort": "Ja", "text": "Värt pengarna på långa resor"},
+    {"kort": "En månad", "text": "Jag testar en gång, sedan får vi se"},
+    {"kort": "Nej", "text": "Jag kör helst själv"},
+    {"kort": "Aldrig", "text": "Jag litar inte på tekniken"}
   ]
 }
