@@ -1,33 +1,30 @@
 {
-  "uppdaterad": "2027-01-01",
+  "uppdaterad": "2027-01-02",
+  "tema": "Nya bilar i världen",
   "nyheter": [
     {
-      "rubrik": "Rekordmånad i Kina – nu ska exporten mer än fördubblas",
-      "betyder": "Xpeng levererade 60 252 bilar i december, märkets bästa månad hittills, och sålde för första gången över 100 000 bilar utanför Kina under 2026. Märket säljs i Sverige, och vd He Xiaopeng vill mer än fördubbla försäljningen utanför Kina i år.",
-      "kalla": "CnEVPost",
-      "url": "https://cnevpost.com/2027/01/01/xpeng-deliveries-dec-2026/",
-      "datum": "2027-01-01"
+      "rubrik": "Ser ut som 1966 – kostar 299 500 dollar och bara 100 byggs",
+      "betyder": "Vintage Modern i Atlanta har visat Big Sky, en nytolkning av första generationens Ford Bronco på ett chassi från 2026 som företaget inte namnger. Motorn har kompressor och runt 350 hk enligt företagets egen uppskattning. Priset börjar på 299 500 dollar, ca 3,2 miljoner kronor omräknat, och 100 bilar byggs i år med leveranser i sommar. Någon försäljning utanför USA är inte nämnd.",
+      "kalla": "Carscoops",
+      "url": "https://www.carscoops.com/2357684/vintage-modern-big-sky-retro-ford-bronco-style-suv/",
+      "datum": "2026-12-30",
+      "land": "🇺🇸 USA"
     },
     {
-      "rubrik": "Stängt till 2042 – USA förbjuder kinesiska bilar i lag",
-      "betyder": "Lagen hindrar kinesiska bilföretag från att importera, sälja och bygga bilar i USA till minst 2042, med datainsamling om förarna som skäl. Den största västmarknaden är stängd, så Europa blir ännu viktigare för de kinesiska märkena.",
-      "kalla": "ABC News",
-      "url": "https://www.abc.net.au/news/2026-12-31/trump-signs-law-banning-chinese-cars-until-2042/107548260",
-      "datum": "2026-12-31"
+      "rubrik": "Kinas svar på Rolls-Royce Cullinan syns för första gången – på patentritningar",
+      "betyder": "Lyxmärket Maextro, som JAC och Huawei står bakom, visar sin första suv i patentbilder: halvdolda dörrhandtag, stort glastak och delad baklucka. Premiären är planerad till april 2027, pris och mått är inte kända. Märkets sedan S800 kostar 708 000–1 018 000 yuan i Kina. Om suven kommer till Europa är inte sagt.",
+      "kalla": "CarNewsChina",
+      "url": "https://carnewschina.com/2026/12/28/maextro-suv-from-jac-and-huawei-revealed-in-patent-images/",
+      "datum": "2026-12-28",
+      "land": "🇨🇳 Kina"
     },
     {
-      "rubrik": "Ny laddbox i garaget? Från i dag duger inte alla modeller",
-      "betyder": "Privata laddpunkter som installeras från 1 januari måste klara kommunikationsstandarden ISO 15118-20 enligt EU:s AFIR-regler, och flera vanliga boxar klarar inte kravet enligt tillverkare och återförsäljare. Den som har en fungerande box behöver inte byta.",
-      "kalla": "Carup",
-      "url": "https://carup.se/populara-laddboxar-forbjuds-fran-nyar-modellerna/",
-      "datum": "2026-12-26"
-    },
-    {
-      "rubrik": "75 kronor mer för körkortet – höjningen gäller från i dag",
-      "betyder": "Avgiften för nytt eller förnyat körkort går från 375 till 450 kronor, och den årliga vägtrafikregisteravgiften från 74 till 80 kronor per fordon. Sms-tjänsten Vem äger fordonet? kostar 50 öre per fråga från 1 februari.",
-      "kalla": "Transportstyrelsen",
-      "url": "https://www.transportstyrelsen.se/sv/om-oss/pressrum/nyhetsarkiv/2026/klart-med-nya-avgifter-fran-2027",
-      "datum": "2026-11-27"
+      "rubrik": "Liten elbil till bensinbilens pris – byggs i Kina för Japans kei-klass",
+      "betyder": "Nya märket EMTA, med bland andra Chery och batteritillverkaren Gotion som ägare, har visat de första skuggbilderna av sin elbil i japanskt kei-format. Målet är ett pris i nivå med bensindrivna kei-bilar utan bidrag, men siffror saknas. Bilen byggs i Yancheng i Kina, visas den 15 januari på Tokyo Auto Salon och ska börja säljas i Japan i vår. Några Europaplaner är inte nämnda.",
+      "kalla": "Global China EV",
+      "url": "https://www.globalchinaev.com/post/emta-teases-chery-backed-kei-ev-ahead-of-tokyo-debut",
+      "datum": "2026-12-25",
+      "land": "🇯🇵 Japan"
     }
   ]
 }
